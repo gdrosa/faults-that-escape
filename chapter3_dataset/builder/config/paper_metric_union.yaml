@@ -1,0 +1,382 @@
+schema_version: 1
+frozen_on: "2026-08-13"
+purpose: >-
+  Union contract for every metric declared by either DSN paper, plus fields
+  that were actually consumed by the released Python prediction run and the
+  issue/repair measures shipped with the characterization artifact.
+
+authoritative_sources:
+  python_paper:
+    title: "Will It Break in Production? A Metric-Driven Prediction for Residual Defects in Python Systems"
+    local_pdf: "mypapers/_DSN_2025__Will_It_Break_in_Production__Metric_Driven_Prediction_of_Residual_Defects_in_Python_Systems_FINAL_FILES (2).pdf"
+    zenodo_doi: "10.5281/zenodo.17816714"
+    archive: "material/source_archives/DSN2026_Python_rep_package.zip"
+    archive_md5: "890f91d68fcb89f326dcd9e02da41020"
+  characterization_paper:
+    title: "What Makes Software Bugs Escape Testing? Evidence from a Large-Scale Empirical Study"
+    local_pdf: "mypapers/_DSN_2026__What_Makes_Software_Bugs_Escape_Testing__Evidence_from_a_Large_Scale_Empirical_Study_def (1).pdf"
+    zenodo_doi: "10.5281/zenodo.19251318"
+    archive: "material/source_archives/DSN2026_C_CPP_Java_Artifact.zip"
+    archive_md5: "0b835a710fb0f80bcefaf8b7dfd6d9cb"
+  reference_semantics:
+    understand_metric_manual: "https://docs.scitools.com/metricsList.pdf"
+    note: >-
+      This manual is a definition reference only. The authoritative build must
+      use open custom parsers and formulas; no Understand executable, database,
+      API, or value may populate an authoritative column.
+
+semantic_policy:
+  nulls: >-
+    Missing, inapplicable, unresolved, and extraction-failed are distinct states.
+    None may be encoded as numeric zero. Each metric cell must carry family-level
+    extraction status and provenance.
+  source_revision: >-
+    Product metrics describe the faulty entity at observation_commit. Repair
+    metrics additionally describe fixed_commit. Process history is truncated at
+    observation_commit, inclusive; future commits are forbidden.
+  process_age: >-
+    process_age_days is floor((observation_commit_time - first_entity_touch_time)
+    / 86400). The released calculators instead used wall-clock extraction time;
+    that legacy value is non-reproducible and must only be retained in reference
+    comparison columns.
+  class_applicability: >-
+    Class metrics are structurally inapplicable for a C function or C++/Python
+    free function. Store null with status not_applicable, never a zero vector.
+  count_path_log: >-
+    round(log10(max(1, CountPath))) as defined by the primary metric manual.
+    The released custom Python fallback used log2 and is not definition-faithful.
+  repair_change: >-
+    Preserve signed delta = fixed - faulty and absolute delta = abs(fixed-faulty).
+    The characterization prose says signed delta, but its reported Cliff values
+    align with absolute-change comparisons. Both are therefore mandatory.
+
+metric_sets:
+  python_paper_declared_count: 83
+  python_released_model_feature_count: 83
+  characterization_candidate_count: 44
+  characterization_executed_count_per_language: 36
+  python_only_exclusions_for_cross_language_models:
+    - product_pymaxindent
+    - product_pymagicnumbers
+  paper_declared_but_omitted_from_python_released_model:
+    - entropy
+    - process_fix_commits
+    - process_total_modified_statements
+  used_by_python_released_model_but_not_declared_as_separate_table_i_metrics:
+    - product_countpathlog
+    - product_loc
+    - file_countpath
+  developmental_not_paper_features:
+    - sonar_code_smells_total
+    - sonar_code_smells_blocker
+    - sonar_code_smells_critical
+    - sonar_code_smells_major
+    - sonar_code_smells_minor
+    - sonar_code_smells_info
+    - sonar_code_smells_weighted
+    - sonar_effort_total_min
+    - sonar_rules_distinct
+    - sonar_tags_distinct
+
+released_column_aliases:
+  python_prediction_jsonl:
+    rule: "Lower-case product_*, file_*, class_*, and process_* names are already canonical unless listed below."
+    aliases:
+      bug_label: label_binary
+      commit_sha: observation_commit
+      github_url: repository_url_canonical
+      entropy: entropy
+      process_fix_commits: process_fix_commits
+      process_total_modified_statements: process_total_modified_statements
+  c_cpp_characterization_csv:
+    aliases:
+      ComponentReuse: product_componentreuse
+      CountEarlyExit: product_countearlyexit
+      CountExit: product_countexit
+      CountLine: product_countline
+      CountLineBlank: product_countlineblank
+      CountLineCodeDecl: product_countlinecodedecl
+      CountLineCodeExe: product_countlinecodeexe
+      CountLineComment: product_countlinecomment
+      CountPath: product_countpath
+      CountStmt: product_countstmt
+      CountStmtDecl: product_countstmtdecl
+      CountStmtExe: product_countstmtexe
+      Cyclomatic: product_cyclomatic
+      Fan_In: product_fan_in
+      Fan_Out: product_fan_out
+      HalsteadDifficulty: product_halsteaddifficulty
+      HalsteadDistinctOperands: product_halsteaddistinctoperands
+      HalsteadDistinctOperators: product_halsteaddistinctoperators
+      HalsteadEffort: product_halsteadeffort
+      HalsteadLength: product_halsteadlength
+      HalsteadMaintainIdx: product_halsteadmaintainidx
+      HalsteadTotalOperands: product_halsteadtotaloperands
+      HalsteadTotalOperators: product_halsteadtotaloperators
+      HalsteadVocabulary: product_halsteadvocabulary
+      HalsteadVol: product_halsteadvol
+      LOC: product_loc
+      MaxNesting: product_maxnesting
+      RatioCommentToCode: product_ratiocommenttocode
+      age_days: process_age_days
+      avg_developer_experience: process_avg_developer_experience
+      avg_method_loc_changes: process_avg_method_loc_changes
+      bug_density: process_bug_density
+      distinct_authors: process_distinct_authors
+      fix_commits: process_fix_commits
+      max_method_loc_changes: process_max_method_loc_changes
+      method_churn_added: process_method_churn_added
+      method_churn_deleted: process_method_churn_deleted
+      total_commits: process_total_commits
+      total_method_churn: process_total_method_churn
+      entropy: entropy
+  java_characterization_csv:
+    rule: "Strip Product_ and map the remaining legacy spelling to the canonical product_* name."
+    aliases:
+      Product_CountPath_estimated: product_countpath
+      Product_HalsteadMaintainIdx: product_halsteadmaintainidx
+      TIME_TO_CLOSE_ISSUE: issue_time_to_close_days
+      USERS_TO_CLOSE: issue_users_to_close
+      avg_developer_experience_issue: issue_avg_developer_experience
+  issue_fields_all_characterization_csvs:
+    aliases:
+      TIME_TO_CLOSE_ISSUE: issue_time_to_close_days
+      USERS_TO_CLOSE: issue_users_to_close
+      avg_developer_experience_issue: issue_avg_developer_experience
+  repair_fields:
+    rule: >-
+      Product_{LegacyName}_Faulty and Product_{LegacyName}_Fixed map to
+      {canonical_product_id}_faulty and {canonical_product_id}_fixed. Java's
+      unsuffixed Product_{LegacyName} is only a provisional faulty-side alias
+      and must be validated against code at observation_commit.
+
+shared_definitions:
+  halstead: &halstead >-
+    Tokenize the target entity with a versioned language grammar. Let n1/n2 be
+    distinct operators/operands and N1/N2 their totals. Vocabulary n=n1+n2;
+    length N=N1+N2; volume V=N*log2(n), or 0 when n=0; difficulty
+    D=(n1/2)*(N2/n2), or 0 when n2=0; effort E=D*V.
+  maintainability: &maintainability >-
+    max(0, (171 - 5.2*ln(V) - 0.23*Cyclomatic - 16.2*ln(LOC))*100/171),
+    with explicitly documented zero guards. The released Python fallback
+    incorrectly substituted 1 for Cyclomatic and Halstead length for LOC.
+  entity_history: &entity_history >-
+    Commits at or before observation_commit whose patch intersects the tracked
+    entity, following validated file/entity rename edges and stopping at the
+    physical entity introduction. Each distinct observation cutoff is queried
+    independently. Clean merges are transparent; a merge-only resolution is
+    compared with its first parent. Added/deleted counts are physical changed
+    lines inside the entity unless the metric says commit/file.
+  issue_users: &issue_users >-
+    Unique non-bot GitHub logins participating before closure as author,
+    assignee, commenter, closer, or actor in cross-reference/connected events;
+    paginate REST/GraphQL responses and preserve the actor-role evidence.
+
+# source values: PY=Python prediction paper Table I; PYRUN=released 83-feature
+# list; CJ=C/C++/Java characterization Table II or executed analysis; CJRQ3=RQ3.
+# feasibility values: direct, parser, project_index, git_history, kenlm,
+# github_api, derived, python_only, ambiguous.
+metrics:
+  # Method/function product metrics
+  - {id: product_cyclomatic, level: function, family: product_complexity, acronym: CC, sources: [PY, CJ, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "One plus the number of independent control-flow decision points in the target entity; language decision-node/operator policy is versioned."}
+  - {id: product_maxnesting, level: function, family: product_complexity, acronym: MND, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "Maximum nesting depth of control-flow constructs within the entity; the function declaration and lexical class nesting are not counted."}
+  - {id: product_countpath, level: function, family: product_complexity, acronym: NP, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "NPATH: number of unique normal paths through the entity, excluding abnormal exits and gotos; use arbitrary precision and record overflow rather than silently cap."}
+  - {id: product_countpathlog, level: function, family: product_complexity, acronym: NP-LOG, sources: [PYRUN], languages: [c, cpp, java, python], feasibility: derived, definition: "Rounded base-10 logarithm of product_countpath: round(log10(max(1, NP)))."}
+  - {id: product_halsteaddifficulty, level: function, family: product_complexity, acronym: HD, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: *halstead}
+  - {id: product_halsteadlength, level: function, family: product_complexity, acronym: HL, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: *halstead}
+  - {id: product_halsteadvocabulary, level: function, family: product_complexity, acronym: HV, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: *halstead}
+  - {id: product_halsteadvol, level: function, family: product_complexity, acronym: HVOL, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: *halstead}
+  - {id: product_halsteadeffort, level: function, family: product_complexity, acronym: HEFF, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: *halstead}
+  - {id: product_halsteadmaintainidx, level: function, family: product_complexity, acronym: HMI, sources: [PY, PYRUN, CJ_EXEC_JAVA], languages: [c, cpp, java, python], feasibility: derived, definition: *maintainability}
+  - {id: product_halsteaddistinctoperators, level: function, family: product_complexity, acronym: HDOP, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "n1: number of distinct operator tokens in the target entity under the frozen per-language operator taxonomy."}
+  - {id: product_halsteaddistinctoperands, level: function, family: product_complexity, acronym: HDND, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "n2: number of distinct operand tokens in the target entity under the frozen per-language operand taxonomy."}
+  - {id: product_halsteadtotaloperators, level: function, family: product_complexity, acronym: HTOP, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "N1: total occurrences of operator tokens in the target entity."}
+  - {id: product_halsteadtotaloperands, level: function, family: product_complexity, acronym: HTOA, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "N2: total occurrences of operand tokens in the target entity."}
+  - {id: product_countline, level: function, family: product_size, acronym: LOC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: direct, definition: "Total physical lines spanned by the entity, including declaration, code, comment, and blank lines; end points are inclusive."}
+  - {id: product_loc, level: function, family: product_size, acronym: LOC, sources: [PYRUN, CJ], languages: [c, cpp, java, python], feasibility: derived, definition: "Compatibility duplicate of method code lines in the released artifacts. Preserve separately, document whether it aliases product_countline or product_countlinecode, and test equality."}
+  - {id: product_countlineblank, level: function, family: product_size, acronym: BLOC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: direct, definition: "Physical lines in the entity containing no non-whitespace characters."}
+  - {id: product_countlinecodedecl, level: function, family: product_size, acronym: DLOC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "Physical source lines containing declarations; a line may also be executable and count in both categories."}
+  - {id: product_countlinecodeexe, level: function, family: product_size, acronym: ELOC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "Physical source lines containing executable code; declaration/executable categories may overlap."}
+  - {id: product_countlinecomment, level: function, family: product_documentation, acronym: COMLOC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: direct, definition: "Physical lines containing a comment within the entity; comment and code counts may overlap for trailing comments."}
+  - {id: product_countstmt, level: function, family: product_size, acronym: STMT, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "Number of language statements in the entity; each for-loop initializer/condition/update statement is counted according to the frozen grammar policy."}
+  - {id: product_countstmtdecl, level: function, family: product_size, acronym: DSTMT, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: parser, definition: "Number of declaration statements; a statement may also be executable where the language combines declaration and initialization."}
+  - {id: product_countstmtexe, level: function, family: product_size, acronym: ESTMT, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Number of executable statements; do not derive as STMT-DSTMT when categories overlap."}
+  - {id: product_countinput, level: function, family: product_size, acronym: NIN, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Formal input parameters plus referenced external data inputs under the frozen information-flow policy; Python self/cls are excluded."}
+  - {id: product_countoutput, level: function, family: product_size, acronym: NOUT, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Information-flow outputs (returned value, mutated by-reference/output parameters, assigned external data, and non-recursive calls) under the frozen language policy; not merely return-count."}
+  - {id: product_countexit, level: function, family: product_size, acronym: NE, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Count of control-flow exits from the entity or nested construct according to the frozen language policy (return/throw or raise, and loop break/continue where applicable)."}
+  - {id: product_countearlyexit, level: function, family: product_size, acronym: NEE, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Exit count excluding one final top-level normal exit when present; exact language constructs and final-statement rule are frozen in tests."}
+  - {id: product_ratiocommenttocode, level: function, family: product_documentation, acronym: CCR, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: derived, definition: "product_countlinecomment / physical code-line count; null when the denominator is zero. The ratio may exceed one if line categories overlap."}
+  - {id: product_countlinecommentwithbefore, level: function, family: product_documentation, acronym: CLWB, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Comment lines inside the entity plus the contiguous leading comment/doc block immediately associated with its declaration; blank-line attachment policy is frozen."}
+  - {id: product_ratiocommentswithbeforetocode, level: function, family: product_documentation, acronym: CCR-B, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: derived, definition: "product_countlinecommentwithbefore / physical code-line count; null when denominator is zero."}
+  - {id: product_fan_in, level: function, family: product_coupling, acronym: FI, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: project_index, definition: "Number of distinct resolved project entities that directly call/reference the target entity; unresolved/dynamic call fraction is reported."}
+  - {id: product_fan_out, level: function, family: product_coupling, acronym: FO, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: project_index, definition: "Number of distinct resolved project entities directly called/referenced by the target entity; unresolved/dynamic call fraction is reported."}
+  - {id: product_componentreuse, level: function, family: product_coupling, acronym: CR, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: project_index, definition: "Number of resolved incoming call/reference sites to the target function; repeated sites in one caller count repeatedly, unlike fan-in's distinct callers. This is the frozen cross-language operationalization of SciTools' C/C++ definition ('number of times a function or class is reused' through CallBy or Typedby references) needed to unify the three-language papers. Typedby is a class/type relation and does not apply to a function target. Unresolved/dynamic/ambiguous potential sites make the value a lower bound."}
+  - {id: product_pymaxindent, level: function, family: product_python_specific, acronym: PMI, sources: [PY, PYRUN], languages: [python], feasibility: python_only, definition: "Maximum leading-space indentation among nonblank, non-comment lines in the Python entity, after tabs are expanded with a frozen tab width."}
+  - {id: product_pymagicnumbers, level: function, family: product_python_specific, acronym: PMN, sources: [PY, PYRUN], languages: [python], feasibility: python_only, definition: "Count numeric literal AST nodes in the Python entity excluding -1, 0, and 1; avoid double-counting a signed literal's operand node."}
+
+  # File metrics
+  - {id: file_cyclomatic, level: file, family: product_complexity, acronym: F-CC, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Sum/aggregate file control-flow complexity using the frozen file-scope policy; record both executable top-level decisions and contained-entity aggregation provenance."}
+  - {id: file_maxnesting, level: file, family: product_complexity, acronym: F-MND, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Maximum control-flow nesting depth anywhere in the file; lexical class/function nesting is not itself control-flow nesting."}
+  - {id: file_countpath, level: file, family: product_complexity, acronym: F-NP, sources: [PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "File-scope NPATH under a frozen aggregation rule; because the papers do not state that rule, preserve per-function components and mark the aggregation policy."}
+  - {id: file_countpathlog, level: file, family: product_complexity, acronym: F-NPLOG, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: derived, definition: "Rounded base-10 logarithm of file_countpath: round(log10(max(1, F-NP)))."}
+  - {id: file_countline, level: file, family: product_size, acronym: F-TLOC, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: direct, definition: "Total physical lines in the source file."}
+  - {id: file_countlinecode, level: file, family: product_size, acronym: F-CLOC, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: direct, definition: "Physical file lines containing source code; may overlap comment lines."}
+  - {id: file_countlineblank, level: file, family: product_size, acronym: F-BLOC, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: direct, definition: "Physical blank/whitespace-only lines in the file."}
+  - {id: file_countstmt, level: file, family: product_size, acronym: F-STMT, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "All language statements in the file, including statements nested in entities."}
+  - {id: file_countstmtdecl, level: file, family: product_size, acronym: F-DSTMT, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Declaration statements in the file; categories may overlap executable statements."}
+  - {id: file_countstmtexe, level: file, family: product_size, acronym: F-ESTMT, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: parser, definition: "Executable statements in the file; compute directly rather than STMT-DSTMT."}
+  - {id: file_countlinecomment, level: file, family: product_documentation, acronym: F-COMLOC, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: direct, definition: "Physical file lines containing comments; may overlap code lines."}
+  - {id: file_ratiocommenttocode, level: file, family: product_documentation, acronym: F-CCR, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: derived, definition: "file_countlinecomment / file_countlinecode; null when denominator is zero."}
+
+  # Enclosing-class metrics
+  - {id: class_countline, level: class, family: product_size, acronym: CLLOC, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Total physical lines spanned by the enclosing class, inclusive."}
+  - {id: class_countlinecode, level: class, family: product_size, acronym: CCODE, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Physical code lines in the enclosing class, including members."}
+  - {id: class_countlinecodedecl, level: class, family: product_size, acronym: CDLOC, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Physical declaration lines in the enclosing class; may overlap executable lines."}
+  - {id: class_countlinecodeexe, level: class, family: product_size, acronym: CELOC, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Physical executable-code lines in the enclosing class; may overlap declaration lines."}
+  - {id: class_countdeclmethod, level: class, family: product_size, acronym: NOM, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Methods declared locally in the class, with constructor/synthetic/generated inclusion policy frozen by language."}
+  - {id: class_countdeclmethodall, level: class, family: product_size, acronym: NOM-A, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: project_index, definition: "Distinct local plus inherited methods reachable through the transitive base hierarchy; diamond inheritance is deduplicated."}
+  - {id: class_countdeclinstancevariable, level: class, family: product_size, acronym: NIV, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Instance fields declared by the class; static/class variables and local variables are excluded."}
+  - {id: class_countlinecomment, level: class, family: product_documentation, acronym: CCOM, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Physical lines containing comments in the enclosing class, including its attached documentation block under the frozen attachment policy."}
+  - {id: class_ratiocommenttocode, level: class, family: product_documentation, acronym: CCR-C, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: derived, definition: "class_countlinecomment / class_countlinecode; null when denominator is zero."}
+  - {id: class_maxinheritancetree, level: class, family: product_inheritance, acronym: DIT, sources: [PY, PYRUN, CJ], languages: [cpp, java, python], feasibility: project_index, definition: "Maximum number of inheritance edges from the class to a root; root depth is zero; unresolved external bases make the value lower-bounded and flagged."}
+  - {id: class_countclassbase, level: class, family: product_inheritance, acronym: BCs, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: parser, definition: "Number of distinct immediate base classes/interfaces declared for the class."}
+  - {id: class_countclassderived, level: class, family: product_inheritance, acronym: DCs, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: project_index, definition: "Number of distinct project classes that immediately inherit/implement the class."}
+  - {id: class_countclasscoupled, level: class, family: product_coupling, acronym: CBO, sources: [PY, PYRUN], languages: [cpp, java, python], feasibility: project_index, definition: "Distinct other classes whose type, data, or member is used by the class; exclude its base classes and nested classes, and count repeated couplings once."}
+
+  # Statistical naturalness
+  - {id: entropy, level: function, family: statistical, acronym: ENT, sources: [PY, CJ], languages: [c, cpp, java, python], feasibility: kenlm, definition: "90th percentile of per-normalized-line cross-entropy bits/token under a 5-gram KenLM trained only on fixed code outside the row's fold; comments removed, strings/numbers normalized, BOS/EOS included in token denominator."}
+
+  # Process/history metrics
+  - {id: process_age_days, level: function_history, family: process_temporal, acronym: AGE, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Whole days from first tracked entity touch to observation_commit time; history is truncated at observation_commit."}
+  - {id: process_bug_density, level: function_history, family: process_temporal, acronym: BD, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "process_fix_commits / process_total_commits; null when total commits is zero. Bug-fix classification uses the frozen message classifier and records its version."}
+  - {id: process_fix_commits, level: function_history, family: process_temporal, acronym: FC, sources: [PY, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Distinct entity-touching commits at/before observation_commit classified as bug fixes; refactor-only messages are excluded."}
+  - {id: process_avg_codechurn, level: function_history, family: process_churn, acronym: ACCH, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Mean per-touch absolute entity churn (added+deleted lines). Released analyzer aliases this to process_avg_method_loc_changes."}
+  - {id: process_max_codechurn, level: function_history, family: process_churn, acronym: MCCH, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Maximum per-touch absolute entity churn. Released analyzer aliases this to process_max_method_loc_changes."}
+  - {id: process_total_codechurn, level: function_history, family: process_churn, acronym: TCCH, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Sum of absolute entity churn across touches. Released analyzer aliases this to process_total_method_churn."}
+  - {id: process_total_modified_statements, level: function_history, family: process_churn, acronym: TMS, sources: [PY], languages: [c, cpp, java, python], feasibility: git_history, definition: "Across tracked commits, sum the maximum of the distinct old-side and new-side AST statement spans intersecting any non-equal entity diff opcode in that commit. A statement touched by several hunks and an edited old/new statement are counted once per commit. The released analyzer never increments this field and outputs zero; custom extraction is required."}
+  - {id: process_total_commits, level: function_history, family: process_commit, acronym: TC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: *entity_history}
+  - {id: process_commits_count, level: function_history, family: process_commit, acronym: CMC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: derived, definition: "Compatibility alias of process_total_commits in the released analyzer; equality is a validation invariant."}
+  - {id: process_max_commit_loc_changes, level: function_history, family: process_commit, acronym: MCLC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Maximum full-file/commit absolute churn (added+deleted lines) among entity-touching commits."}
+  - {id: process_avg_commit_loc_changes, level: function_history, family: process_commit, acronym: ACLC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Mean full-file/commit absolute churn among entity-touching commits."}
+  - {id: process_total_commit_churn, level: function_history, family: process_commit, acronym: TCC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: derived, definition: "process_commit_churn_added + process_commit_churn_deleted."}
+  - {id: process_commit_churn_added, level: function_history, family: process_commit, acronym: CCA, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Added lines in full-file diffs of entity-touching commits."}
+  - {id: process_commit_churn_deleted, level: function_history, family: process_commit, acronym: CCD, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Deleted lines in full-file diffs of entity-touching commits."}
+  - {id: process_change_pattern_count, level: function_history, family: process_commit, acronym: CPC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Number of distinct calendar year-month buckets containing an entity-touching commit, matching the released analyzer."}
+  - {id: process_method_churn_added, level: function_history, family: process_method, acronym: MCA, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Added physical lines inside the tracked entity over history."}
+  - {id: process_method_churn_deleted, level: function_history, family: process_method, acronym: MCD, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Deleted physical lines inside the tracked entity over history."}
+  - {id: process_total_method_churn, level: function_history, family: process_method, acronym: TMC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: derived, definition: "process_method_churn_added + process_method_churn_deleted."}
+  - {id: process_avg_method_loc_changes, level: function_history, family: process_method, acronym: AMLC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Mean absolute entity churn per entity-touching commit."}
+  - {id: process_max_method_loc_changes, level: function_history, family: process_method, acronym: MMLC, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Maximum absolute entity churn in one entity-touching commit."}
+  - {id: process_distinct_authors, level: function_history, family: process_developer, acronym: DA, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Number of canonicalized author identities among entity-touching commits; mailmap and alias evidence are preserved."}
+  - {id: process_avg_developer_experience, level: function_history, family: process_developer, acronym: ADE, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: git_history, definition: "Mean released-style developer score: .3*commit + .2*period + .2*recency + .2*method-churn + .1*commit-churn component, each normalized as specified in the artifact; cutoff is observation_commit."}
+  - {id: process_distinct_commit_names, level: function_history, family: process_developer, acronym: DCN, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: derived, definition: "Count of distinct tracked commit SHAs. In the released analyzer it aliases process_total_commits; equality is a validation invariant."}
+  - {id: process_avg_commits_per_author, level: function_history, family: process_developer, acronym: ACA, sources: [PY, PYRUN, CJ], languages: [c, cpp, java, python], feasibility: derived, definition: "process_total_commits / process_distinct_authors; null when no authors."}
+  - {id: process_avg_code_churn_per_author, level: function_history, family: process_developer, acronym: ACCA, sources: [PY, PYRUN], languages: [c, cpp, java, python], feasibility: derived, definition: "Intended: total entity churn / distinct authors. Released analyzer actually emits total commit churn / total commits; preserve that legacy value separately and use the intended formula for the authoritative field."}
+
+  # Issue effort and supplemental issue experience
+  - {id: issue_time_to_close_days, level: issue, family: effort, acronym: TTC, sources: [CJRQ3], languages: [c, cpp, java, python], feasibility: github_api, definition: "Floor((closed_at-created_at)/86400) for a closed linked issue; null for open/unlinked/unavailable issues. API timestamps and retrieval time are preserved."}
+  - {id: issue_users_to_close, level: issue, family: effort, acronym: UTC, sources: [CJRQ3], languages: [c, cpp, java, python], feasibility: github_api, definition: *issue_users}
+  - {id: issue_avg_developer_experience, level: issue, family: effort_supplemental, acronym: ADE-I, sources: [CJ_ARTIFACT], languages: [c, cpp, java, python], feasibility: git_history, definition: "Mean pre-closure repository commit count of the canonicalized issue participants. Deduplicate commits across email/name aliases and truncate history at issue closure; this artifact field is supplemental, not an RQ3 paper metric."}
+
+repair_protocol:
+  level: function_pair
+  sources: [CJRQ3]
+  applicability: "Rows with both faulty and fixed entity source matched exactly."
+  base_metric_ids:
+    - product_countline
+    - product_countlineblank
+    - product_countlinecomment
+    - product_countstmt
+    - product_countstmtdecl
+    - product_countstmtexe
+    - product_cyclomatic
+    - product_maxnesting
+    - product_ratiocommenttocode
+    - product_fan_out
+    - product_countlinecodedecl
+    - product_countlinecodeexe
+    - product_halsteaddistinctoperators
+    - product_halsteaddistinctoperands
+    - product_halsteadtotaloperators
+    - product_halsteadtotaloperands
+    - product_halsteadvocabulary
+    - product_halsteadlength
+    - product_halsteadvol
+    - product_halsteaddifficulty
+    - product_halsteadeffort
+    - product_halsteadmaintainidx
+    - product_loc
+  outputs_per_base:
+    - "{metric}_faulty"
+    - "{metric}_fixed"
+    - "delta_{metric}_signed"
+    - "delta_{metric}_absolute"
+  formulas:
+    signed: "fixed - faulty"
+    absolute: "abs(fixed - faulty)"
+  caveat: >-
+    The archive labels 23 fixed metrics, but C/C++ has 24 *_Faulty columns
+    because Product_LOC_Faulty is unpaired; Java uses unsuffixed Product_*
+    columns as the apparent faulty side. No repair-analysis script is shipped.
+
+controls_and_provenance:
+  required:
+    - row_id
+    - language
+    - label_binary
+    - label_text
+    - classification_reason
+    - split
+    - repository_url_canonical
+    - project
+    - observation_commit
+    - fixed_commit
+    - path_at_observation
+    - entity_qualified_name
+    - entity_kind
+    - enclosing_class_qualified_name
+    - faulty_source_sha256
+    - fixed_source_sha256
+    - issue_url_canonical
+    - issue_number
+    - source_retrieval_status
+    - entity_match_status
+    - product_extractor_version
+    - process_extractor_version
+    - entropy_model_manifest
+    - issue_snapshot_manifest
+    - metric_status_map
+  label_mapping:
+    residual: 1
+    post-release: 1
+    non-residual: 0
+    pre-release: 0
+  excluded_labels:
+    - unknown
+    - not-classified
+    - non-bug
+    - feature-request
+  unit_of_analysis: >-
+    Function/method rows. Multiple rows may share a fixing commit or issue and
+    are not independent logical bugs. Issue-level analyses must deduplicate to
+    canonical issue_url before inference, or explicitly model clustering.
+
+analysis_protocols:
+  characterization:
+    balanced_sampling: "Per-language balanced residual/non-residual sample; preserve the full population separately."
+    clustering: "Ward hierarchical clustering of metrics separately by language and label; the released archive ships reports but no clustering code, so distance/standardization must be frozen explicitly before rerun."
+    pca: "StandardScaler then PCA separately per language and label; report full loadings and components required for 80% and 95% variance. Do not silently complete-case away most rows."
+    univariate: "Two-sample KS plus signed Cliff delta and 95% CI; magnitudes: negligible <0.147, small <0.33, medium <0.474, large otherwise; report multiplicity-adjusted and raw p-values."
+    repair: "Compare absolute repair deltas between labels with KS and Cliff delta; retain signed-delta summaries too."
+    issue_effort: "Summarize unique issues, not repeated function rows; medians/modes and uncertainty by language and label."
+  prediction:
+    split: "Group-disjoint project/commit split; no row-level leakage across entity, commit, issue, or project."
+    preprocessing: "Fit missingness filter, imputer, scaler, and feature selection inside each training fold only; imputation must never use bug_label."
+    supervised: [RandomForest, XGBoost, CatBoost]
+    unsupervised: [IsolationForest, OneClassSVM, LocalOutlierFactor]
+    metrics: [accuracy, precision, recall, f1, roc_auc, specificity, confusion_matrix, bootstrap_95_ci]
+    explainability: [normalized_feature_importance, mean_absolute_shap, signed_mean_shap]
+    note: >-
+      The released Python supervised script uses true labels for class-wise
+      imputation of dev/test rows and preprocesses before CV. This must not be
+      copied; reproduce it only as an explicitly named legacy sensitivity run.

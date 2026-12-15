@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-08-13T10:24:00Z",
+  "kenlm": {
+    "source_repository": "/mnt/ssd/giuseppe/fault_pred/new_training/dataset/kenlm",
+    "executables": {
+      "lmplz": "/mnt/ssd/giuseppe/fault_pred/new_training/dataset/kenlm/build/bin/lmplz",
+      "build_binary": "/mnt/ssd/giuseppe/fault_pred/new_training/dataset/kenlm/build/bin/build_binary",
+      "query": "/mnt/ssd/giuseppe/fault_pred/new_training/dataset/kenlm/build/bin/query"
+    },
+    "runtime_library_directory": "material/experiments/full_population_metrics/tools/boost-1.83/usr/lib/x86_64-linux-gnu",
+    "runtime_debian_packages": [
+      {
+        "file": "material/experiments/full_population_metrics/tools/debs/libboost-program-options1.83.0_1.83.0-2.1ubuntu3_amd64.deb",
+        "sha256": "a72f5c27dc06d7cc5fffbbd818d71dec4316871adb1815394d716fd17c150088"
+      },
+      {
+        "file": "material/experiments/full_population_metrics/tools/debs/libboost-thread1.83.0_1.83.0-2.1ubuntu3_amd64.deb",
+        "sha256": "728f32df6b20fdc5994cd0a3c0a4c49dc333689d745d784b9f1a0752af4b409e"
+      }
+    ],
+    "smoke_test": "LD_LIBRARY_PATH=<runtime_library_directory> <lmplz> --help",
+    "smoke_test_passed": true
+  },
+  "forbidden": {
+    "scitools_understand": "No Understand executable, API, database, or numeric output may populate the authoritative build."
+  }
+}

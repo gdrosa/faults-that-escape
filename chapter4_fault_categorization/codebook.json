@@ -1,0 +1,340 @@
+{
+  "schema": "Text-derived residual-fault taxonomy",
+  "version": "2026-08-07.4",
+  "research_question": "What types of faults are most frequent among residual faults?",
+  "unit": "one residual fault identified by its fixing commit",
+  "input_evidence": [
+    "full_commit_message",
+    "linked_issue_or_pull_request",
+    "curated_fault_description",
+    "security_advisory"
+  ],
+  "general_rules": [
+    "Use natural-language evidence.",
+    "Do not inspect the source-code diff for classification unless necessary.",
+    "Classify the corrective mechanism stated by the evidence, not the observed failure symptom.",
+    "An explicit corrective operation is sufficient evidence when it unambiguously matches one mechanism and concerns the same fault; the report need not use the words cause or root cause.",
+    "A message describing only a crash, hang, timeout, wrong output, edge case, or other symptom does not determine the fault type.",
+    "Assign exactly one primary fault_type.",
+    "Apply the decision tree and boundary rules before assigning unknown; unknown is reserved for non-diagnostic or genuinely tied evidence, not used merely because the report is terse.",
+    "When two fault types remain equally plausible after applying the decision tree, assign unknown.",
+    "Do not infer security relevance from fault_type.",
+    "Every non-unknown label must be supported by a verbatim evidence quote."
+  ],
+  "facets": {
+    "fault_type": {
+      "question": "What kind of software fault is described by the available textual evidence?",
+      "labels": {
+        "state_or_resource_management": {
+          "definition": "The fault concerns the creation, initialization, assignment, update, reset, ownership, allocation, release, or lifetime of stored program state or resources.",
+          "indicators": [
+            "uninitialized variable or field",
+            "wrong or stale stored value",
+            "missing initialization or reset",
+            "incorrect state update",
+            "memory or resource leak",
+            "double free",
+            "use after free",
+            "resource not released",
+            "incorrect object lifetime"
+          ],
+          "examples": [
+            "Fix uninitialized session state",
+            "Release the buffer on the error path",
+            "Reset the connection flag after reconnecting"
+          ]
+        },
+        "checking_or_validation": {
+          "definition": "The fault is a missing or incorrect validation, guard, bounds check, state check, return-value check, or error-handling predicate whose purpose is to accept, reject, or protect an operation.",
+          "indicators": [
+            "missing null check",
+            "incorrect bounds check",
+            "missing input validation",
+            "incorrect validation or guard condition",
+            "return value not checked",
+            "error or exception not handled"
+          ],
+          "examples": [
+            "Validate the packet length before reading the payload",
+            "Check for null before dereferencing the result",
+            "Handle the error returned by the parser"
+          ]
+        },
+        "algorithm_or_logic": {
+          "definition": "The fault concerns an incorrect computation, algorithm, ordinary control flow, state-transition rule, loop, selection, parsing step, or local processing method.",
+          "indicators": [
+            "wrong calculation",
+            "incorrect algorithm",
+            "incorrect branch or control flow",
+            "wrong loop behavior",
+            "incorrect state transition",
+            "off-by-one logic",
+            "incorrect parsing or transformation logic"
+          ],
+          "examples": [
+            "Correct the checksum calculation",
+            "Use the previous state when processing the transition",
+            "Fix the loop that skips the final element"
+          ]
+        },
+        "interface_or_contract": {
+          "definition": "The causal fault is in what crosses or is interpreted at a function, module, API, protocol, file-format, schema, configuration, or component boundary.",
+          "indicators": [
+            "wrong or missing argument",
+            "incorrect return-value use",
+            "wrong API call",
+            "incorrect function signature",
+            "protocol mismatch",
+            "incorrect serialization format",
+            "schema or compatibility mismatch"
+          ],
+          "examples": [
+            "Pass the correct timeout argument to connect",
+            "Use the API return value instead of the input value",
+            "Encode the field using the protocol-required byte order"
+          ]
+        },
+        "concurrency_or_ordering": {
+          "definition": "The fault concerns synchronization, atomicity, locking, scheduling, serialization, or ordering of concurrent or asynchronous operations.",
+          "indicators": [
+            "race condition",
+            "missing or incorrect lock",
+            "deadlock",
+            "non-atomic operation",
+            "incorrect event ordering",
+            "concurrent access",
+            "callback or asynchronous ordering"
+          ],
+          "examples": [
+            "Protect the shared queue with the mutex",
+            "Avoid the race between shutdown and reconnect",
+            "Acquire the locks in a consistent order"
+          ]
+        },
+        "structure_or_capability": {
+          "definition": "The fault concerns a missing or incorrect required capability, class/component responsibility, object relationship, structural invariant, or design-level responsibility.",
+          "indicators": [
+            "missing previously required or promised functionality",
+            "incorrect class or component responsibility",
+            "missing relationship between entities",
+            "incorrect inheritance or ownership relationship",
+            "missing structural invariant",
+            "unsupported required case"
+          ],
+          "examples": [
+            "Restore required support for empty encrypted archives",
+            "Associate the child session with its parent connection",
+            "Preserve the required relationship between the two indexes"
+          ]
+        },
+        "not_a_fault": {
+          "definition": "The change does not correct incorrect behaviour of the program: it adds or removes functionality, restructures working code, or touches only documentation, tests, build files, or compiler and analyser warnings.",
+          "indicators": [
+            "new feature or added support for a new case",
+            "deprecation or removal of working functionality",
+            "refactoring, cleanup, renaming, or code style",
+            "documentation, comment, or changelog change",
+            "test-only change",
+            "build, packaging, dependency, or CI change",
+            "compiler warning or static-analysis finding with no described misbehaviour"
+          ],
+          "examples": [
+            "Add support for multiple sshkeys",
+            "Clean up flake8 warnings",
+            "Fix Sonar issues",
+            "Update the documentation and sample configuration",
+            "Deprecate the space-assignment syntax"
+          ]
+        },
+        "unknown": {
+          "definition": "The text does not identify the fault cause or does not distinguish among the available fault types.",
+          "examples": [
+            "Fix crash",
+            "Resolve issue in parser",
+            "Fix incorrect output",
+            "Handle edge case",
+            "Bug fix"
+          ]
+        }
+      },
+      "precedence_rules": [
+        "Choose not_a_fault when the evidence describes only adding optional functionality, removing working functionality, restructuring, documentation, tests, build work, or warnings and does not also identify an aligned corrected misbehaviour and mechanism.",
+        "Documentation, tests, cleanup, refactoring, or build work accompanying a functional correction do not override that correction; for example, a compilation failure caused by an API mismatch is interface_or_contract rather than build maintenance.",
+        "not_a_fault requires positive evidence of non-corrective intent, not merely the absence of a described fault: a change whose purpose is not stated is unknown.",
+        "First choose concurrency_or_ordering when the evidence explicitly identifies nondeterministic interleaving, simultaneous access, a race, deadlock, missing synchronization, atomicity failure, lock ordering, or concurrent serialization as the defect; asynchronous or threaded context alone is insufficient.",
+        "Otherwise choose interface_or_contract only when the causal error is the argument, return value, representation, protocol, schema, configuration, or other item crossing a named boundary; merely calling a library or API is not sufficient.",
+        "Otherwise choose checking_or_validation when the decisive correction adds or fixes a guard, validation, bounds/state check, return-value check, or error-handling predicate used to accept, reject, or protect an operation.",
+        "Otherwise choose state_or_resource_management when the decisive correction initializes, assigns, updates, resets, owns, allocates, releases, or changes the lifetime of stored state or a resource.",
+        "Otherwise choose structure_or_capability when the correction restores a required responsibility, relationship, invariant, or capability that the evidence says should already exist.",
+        "Otherwise choose algorithm_or_logic as the substantive fallback for an explicit computation, selection, iteration, parsing, transformation, state-transition rule, or ordinary control-flow correction not captured by a more specific mechanism.",
+        "Choose unknown only when the evidence gives no corrective operation or causal description, when it describes only a symptom, or when two labels remain tied after these rules."
+      ],
+      "boundary_rules": [
+        "State versus algorithm: assigning, initializing, resetting, retaining, owning, allocating, or releasing a named stored value, field, constant, or resource is state_or_resource_management; deriving a wrong result or locally choosing the wrong descriptor/object by selection logic, iteration, parsing, transformation, transition, or ordinary control flow is algorithm_or_logic. Calling something a side effect does not by itself establish stored-state management.",
+        "Checking versus algorithm: a predicate whose role is validation, guarding, bounds/state checking, return-value checking, detecting, rejecting, or reporting an invalid operation is checking_or_validation; an ordinary branch that selects computational behaviour is algorithm_or_logic.",
+        "When the evidence explicitly requires detecting later changes and reporting them as problematic, choose checking_or_validation regardless of an implementation action such as finalizing, freezing, or marking component state.",
+        "Interface versus local mechanism: interface_or_contract requires that the wrong item crosses or is interpreted at an API, configuration, schema, serialized representation, character encoding, file, protocol, callback, component-notification, function-signature, or version boundary; a local computation, check, descriptor choice, symbol rename, class/member modifier, or state update remains in its local mechanism even if it occurs near an API or protocol-named symbol.",
+        "Cross-version evidence that an older peer omits or represents a field differently is interface_or_contract; downstream random, null, or stale state caused by that mismatch does not replace the earlier boundary fault.",
+        "Ordering versus checking: an operation explicitly occurring before a file, object, callback, or asynchronous component is ready or loaded is concurrency_or_ordering; a merely null object or missing guard with no ordering statement is checking_or_validation or unknown as the remaining evidence dictates.",
+        "Structure versus not-a-fault: structure_or_capability requires evidence of a regression, previously supported behaviour, documented promise, structural invariant, or other pre-existing obligation; adding optional new behaviour, refactoring, maintenance, documentation, tests, build work, or warnings without such an obligation is not_a_fault.",
+        "Feature-like wording such as add support, allow selection, we need, or should is not_a_fault unless the evidence independently establishes a pre-existing obligation; a request or undesired outcome alone does not establish that obligation.",
+        "Explicitly adding support for a new type family, format, platform, or option is not_a_fault unless the evidence states regression, prior support, or a violated pre-existing contract; an explanation of why the old serializer or wrapper lacks that new support does not by itself establish an interface fault.",
+        "Test/fuzzer-only performance work is not_a_fault when the evidence positively states that the production program is unaffected; otherwise a performance problem is a symptom and cannot determine a mechanism.",
+        "A source-level rename or symbol-prefix cleanup is not_a_fault unless the evidence states an actual run-time, compile-time, boundary, or behavioural fault that it corrects.",
+        "A named exception, null value, input, platform, version, performance problem, or timeout is a trigger or symptom, not a mechanism or evidence of non-fault work by itself. Classify it only if the text also states the correction operation or causal defect."
+      ],
+      "evidence_rules": [
+        "A verb such as initialize, reset, release, validate, check, pass, return, encode, lock, synchronize, calculate, parse, iterate, or reorder can state the decisive corrective operation when it uniquely identifies the mechanism and is aligned with the reported failure; root-cause wording is not required.",
+        "Generic text such as fix crash, fix bug, wrong output, resolve parser issue, fix bug in resolving roots, handle edge case, or fix a performance problem is unknown when no corrective operation or causal description is present.",
+        "Use the commit message as the primary scope statement. A linked issue may resolve a generic commit message when it clearly describes the same fault, but not when it describes broader or different work.",
+        "The evidence quote and rationale must identify the operation or causal fact that decides the label; a generic symptom alone is not valid support.",
+        "When the evidence states a causal chain, list the explicit causal facts in order and classify the earliest software fault rather than a downstream symptom or incidental repair action. Record coequal independent faults in the multi-fault sidecar instead of forcing them into one mechanism.",
+        "For unknown, the rationale must state which qualifying correction or cause is absent; do not abstain merely because the report is terse when it already provides a diagnostic operation."
+      ],
+      "primary_scope_rules": [
+        "Rank evidence by diagnostic force: an explicit causal statement, then an explicit corrective operation, then a stated violated expectation, then a generic title or symptom.",
+        "Before labeling, identify the commit correction, the issue-aligned correction, and unrelated commit items. If a linked issue repeats one item from a multi-change commit, that repeated item defines the primary scope; otherwise a specific fault in the commit title does, followed by the earliest explicit substantive fault in the message.",
+        "When a commit contains maintenance or feature work plus an explicit run-time or compile-time fault correction, classify the fault correction rather than not_a_fault. Preserve additional coequal faults in the multi-fault sidecar.",
+        "For a genuinely multi-purpose commit not narrowed by the issue, use a specific title correction as primary and record the others in the multi-fault sidecar."
+      ],
+      "annotation_procedure": [
+        "Scope line: internally identify commit correction, issue-aligned correction, and unrelated items before selecting a label.",
+        "Interface challenge: identify producer, crossing item or representation, and consumer from the evidence. If all three cannot be identified, interface_or_contract is unavailable.",
+        "A statement that a named entity has JSON, serialization, or encoding mapping issues for a named field identifies the entity, crossing representation, and serializer/consumer and is sufficient for interface_or_contract even if it does not spell out the mapping repair.",
+        "Concurrency challenge: identify operation A, the required or observed ordering, and operation B. Asynchronous vocabulary alone is insufficient; explicit use before loading or readiness is sufficient.",
+        "Checking challenge: identify the predicate or validation, the protected operation, and its accept, reject, detect, or report effect. If these cannot be identified, checking_or_validation is unavailable.",
+        "Algorithm challenge: identify the incorrect calculation, selection, transformation, iteration, transition, parsing step, or ordinary control-flow operation. Words such as resolve, handle, process, or fix logic alone are insufficient.",
+        "Not-a-fault challenge: ask whether aligned text states corrected run-time or compile-time misbehaviour and a mechanism. If yes, classify that mechanism; if no and positive feature, test, refactor, build, documentation, or maintenance intent exists, choose not_a_fault; otherwise choose unknown.",
+        "Structure challenge: identify the regression, prior support, documented promise, required relationship, or structural invariant that establishes a pre-existing obligation. Without it, a new capability request is not_a_fault."
+      ]
+    },
+    "security": {
+      "question": "Is the fault reported or described as security-relevant?",
+      "labels": {
+        "security_relevant": {
+          "definition": "The evidence explicitly describes a vulnerability, advisory, exploit, attacker-controlled condition, or security-property violation.",
+          "indicators": [
+            "CVE, CWE, or GHSA identifier",
+            "security advisory",
+            "explicit vulnerability language",
+            "authentication or authorization bypass",
+            "privilege escalation",
+            "information disclosure",
+            "unauthorized modification",
+            "attacker-controlled denial of service",
+            "injection or path traversal",
+            "explicit exploit scenario"
+          ]
+        },
+        "not_reported_as_security": {
+          "definition": "Substantive evidence is available but does not report the fault as security-relevant."
+        },
+        "unknown": {
+          "definition": "No substantive textual evidence is available for assessing security relevance."
+        }
+      },
+      "rules": [
+        "Security relevance requires positive textual evidence.",
+        "Do not infer security relevance from the fault type alone.",
+        "The absence of a CVE does not determine the label.",
+        "not_reported_as_security means only that the examined sources contain no security indication."
+      ]
+    }
+  },
+  "prior_taxonomy": {
+    "source": "Duraes and Madeira, \"Emulation of Software Faults: A Field Data Study and a Practical Approach\", IEEE TSE 32(11), 2006 -- the G-SWFIT refinement of ODC. Each acronym's ODC family is the one that paper assigns it (sections 3.3.1-3.3.5).",
+    "note": "PyResBugs annotates every record with the G-SWFIT fault class that was reproduced (column Fault_Acronym). Where a record carries one, fault_type is taken from this crosswalk and is NOT asked of the model: the dataset already states it, and the record's generated descriptions name it verbatim, so a model answer would only be transcription. Only security relevance is classified from the textual evidence.",
+    "source_column": "Fault_Acronym",
+    "unstated_in_source": {
+      "WFCS, WFCD": "calling the wrong function: read as algorithm, because the paper puts the missing (MFC) and extraneous (EFC) members of the same function-call triad in algorithm (sec. 3.3.4), while its interface types are about what crosses the call -- parameters and return values. Moving them to interface shifts 614 of 5,006 PyResBugs rows, 12 percent of that corpus",
+      "WALL vs WALD, WALR": "section 3.3.5 observed only two function-class types, so the large-modification variant is read as function and the small/misplaced ones as algorithm",
+      "MLPA, MLPS, MLPL": "all algorithm: MLPA is named there explicitly and the function class had only two types",
+      "MCS, MBC, MEH, MECL, EEH": "switch, break and exception handling read as checking (incorrect conditional statements, missing validation)"
+    },
+    "odc_to_fault_type": {
+      "assignment": "state_or_resource_management",
+      "checking": "checking_or_validation",
+      "interface": "interface_or_contract",
+      "algorithm": "algorithm_or_logic",
+      "function": "structure_or_capability",
+      "timing_serialization": "concurrency_or_ordering"
+    },
+    "acronym_to_odc": {
+      "EEH": "checking",
+      "EFC": "algorithm",
+      "ELOC": "checking",
+      "EVAL": "assignment",
+      "EVAV": "assignment",
+      "MBC": "checking",
+      "MCA": "checking",
+      "MCS": "checking",
+      "MECL": "checking",
+      "MEH": "checking",
+      "MFC": "algorithm",
+      "MFCE": "algorithm",
+      "MFCT": "function",
+      "MIA": "checking",
+      "MIEA": "algorithm",
+      "MIEB": "algorithm",
+      "MIES": "algorithm",
+      "MIFS": "algorithm",
+      "MLAA": "assignment",
+      "MLAC": "checking",
+      "MLOA": "assignment",
+      "MLOC": "checking",
+      "MLOP": "interface",
+      "MLPA": "algorithm",
+      "MLPL": "algorithm",
+      "MLPS": "algorithm",
+      "MPFC": "interface",
+      "MPFC and WALL": "",
+      "MRS": "interface",
+      "MVAD": "assignment",
+      "MVAE": "assignment",
+      "MVAV": "assignment",
+      "MVIV": "assignment",
+      "WAEC": "checking",
+      "WAEP": "interface",
+      "WALD": "algorithm",
+      "WALL": "function",
+      "WALR": "algorithm",
+      "WFCD": "algorithm",
+      "WFCS": "algorithm",
+      "WIDI": "assignment",
+      "WIDIM": "assignment",
+      "WIDM": "assignment",
+      "WIDS": "assignment",
+      "WLEC": "checking",
+      "WLEC + MLAC": "",
+      "WLEC + WALR": "",
+      "WLEP": "interface",
+      "WPFL": "interface",
+      "WPFML": "interface",
+      "WPFO": "interface",
+      "WPFV": "interface",
+      "WPLA": "assignment",
+      "WPLC": "checking",
+      "WPLP": "interface",
+      "WRV": "interface",
+      "WSUC": "algorithm",
+      "WSUIT": "assignment",
+      "WVAE": "assignment",
+      "WVAL": "assignment",
+      "WVAM": "assignment",
+      "WVAV": "assignment",
+      "WVIV": "assignment"
+    }
+  },
+  "output": {
+    "fault_type": {
+      "label": "one fault_type label",
+      "evidence_quote": "verbatim text or null",
+      "evidence_source": "commit_message, issue, pull_request, description, advisory, or null"
+    },
+    "security": {
+      "label": "one security label",
+      "evidence_quote": "verbatim text or null",
+      "evidence_source": "commit_message, issue, pull_request, description, advisory, or null"
+    }
+  }
+}

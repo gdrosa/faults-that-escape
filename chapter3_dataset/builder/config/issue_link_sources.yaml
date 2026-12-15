@@ -1,0 +1,57 @@
+schema_version: 1
+frozen_on: "2026-08-13"
+policy:
+  natural_key: >-
+    Match taxonomy evidence to ledger rows by language, normalized repository
+    (normalized project only when no repository slug is available), exact
+    fixing commit, exact path when evidence supplies one, and exact normalized
+    function/class signature when evidence supplies one. A relaxed symbol-only
+    match is allowed only when it identifies one distinct ledger natural key;
+    otherwise the evidence record remains unmatched.
+  resolution: >-
+    Preserve every assertion. Resolve a row only when all eligible assertions
+    collapse to one canonical GitHub issue key. Multiple distinct keys are a
+    conflict and no issue is selected.
+  pull_requests: >-
+    Commit-evidence objects explicitly identified as pull requests are retained
+    as candidates but are not eligible to become a paper issue metric link
+    unless an eligible native issue assertion independently names the same key.
+  weak_numbers: >-
+    A bare linked_issue_number combined with the row repository is retained as
+    a weak inferred candidate but is not resolution-eligible. A direct URL,
+    issue_info URL, or complete final owner/repository/number tuple is eligible.
+
+taxonomy:
+  commit_evidence: "residual-taxonomy-labeling/data/commit_evidence.jsonl"
+  evidence_corpus: "residual-taxonomy-labeling/data_dist/evidence.jsonl.gz"
+
+native_sources:
+  cpp_dsn_residual:
+    path: "material/datasets/cpp/residual_post_release.csv"
+  cpp_local_nonresidual_candidates:
+    path: "material/datasets/pools/cppbugs_nores.csv"
+  cpp_released_nonresidual_sample_only:
+    path: "material/datasets/cpp/nonresidual_pre_release_sample.csv"
+  java_dsn_residual:
+    path: "material/datasets/java/residual_post_release.csv"
+  java_local_nonresidual_candidates:
+    path: "material/datasets/pools/JAVABUGS_ALL_NORES.csv"
+  java_released_nonresidual_sample_only:
+    path: "material/datasets/java/nonresidual_pre_release_sample.csv"
+
+native_candidate_fields:
+  direct_url: linked_issue_url
+  structured_blob: issue_info
+  final_components:
+    owner: linked_issue_owner_final
+    repository: linked_issue_repo_final
+    number: linked_issue_number_final
+  weak_number: linked_issue_number
+  repository_url: repo_url
+  provenance_columns:
+    - linked_issue_url_source
+    - linked_issue_body_source
+    - linked_issue_number
+    - linked_issue_number_final
+    - linked_issue_owner_final
+    - linked_issue_repo_final

@@ -1,0 +1,104 @@
+{
+  "cpp": {
+    "rows": 3041,
+    "source_corpus_by_label": {
+      "cpp_dsn_residual": {
+        "0": 0,
+        "1": 1525
+      },
+      "cpp_local_nonresidual_candidates": {
+        "0": 1516,
+        "1": 0
+      }
+    },
+    "source_corpus_collinear_with_label": true,
+    "function_name_length_mean": {
+      "0": 15.67150395778364,
+      "1": 15.14032786885246
+    },
+    "path_depth_mean": {
+      "0": 2.91754617414248,
+      "1": 2.737704918032787
+    },
+    "no_extension_rows": {
+      "0": 0,
+      "1": 0
+    },
+    "test_path_rate": {
+      "0": 0.0395778364116095,
+      "1": 0.043278688524590166
+    },
+    "method_recovery_rate": {
+      "0": 0.9947229551451188,
+      "1": 0.9967213114754099
+    }
+  },
+  "java": {
+    "rows": 3077,
+    "source_corpus_by_label": {
+      "java_dsn_residual": {
+        "0": 0,
+        "1": 1544
+      },
+      "java_local_nonresidual_candidates": {
+        "0": 1533,
+        "1": 0
+      }
+    },
+    "source_corpus_collinear_with_label": true,
+    "function_name_length_mean": {
+      "0": 43.4924983692107,
+      "1": 46.91645077720207
+    },
+    "path_depth_mean": {
+      "0": 9.249184605348988,
+      "1": 9.654145077720207
+    },
+    "no_extension_rows": {
+      "0": 0,
+      "1": 0
+    },
+    "test_path_rate": {
+      "0": 0.16373124592302674,
+      "1": 0.10103626943005181
+    },
+    "method_recovery_rate": {
+      "0": 0.7475538160469667,
+      "1": 0.9630829015544041
+    }
+  },
+  "python": {
+    "rows": 6134,
+    "source_corpus_by_label": {
+      "python_historical_comparison": {
+        "0": 3067,
+        "1": 0
+      },
+      "python_pyresbugs_public": {
+        "0": 0,
+        "1": 3067
+      }
+    },
+    "source_corpus_collinear_with_label": true,
+    "function_name_length_mean": {
+      "0": 11.809259863058363,
+      "1": 19.184219106618844
+    },
+    "path_depth_mean": {
+      "0": 2.6221062927942613,
+      "1": 2.3808281708509944
+    },
+    "no_extension_rows": {
+      "0": 0,
+      "1": 85
+    },
+    "test_path_rate": {
+      "0": 0.06455820019563091,
+      "1": 0.015976524290837953
+    },
+    "method_recovery_rate": {
+      "0": 0.9911966090642321,
+      "1": 0.9951092272579067
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-10-12T15:38:24.498934+00:00",
+  "selection": "All NVD Patch-tagged direct commit links from the new admitted cases to supported public upstream GitHub or Android Gitiles repositories",
+  "candidates": [
+    {
+      "cve_id": "CVE-2023-35674",
+      "patch_url": "https://android.googlesource.com/platform/frameworks/base/+/7428962d3b064ce1122809d87af65099d1129c9e"
+    },
+    {
+      "cve_id": "CVE-2023-4863",
+      "patch_url": "https://github.com/webmproject/libwebp/commit/902bc9190331343b2017211debcec8d2ab87e17a"
+    },
+    {
+      "cve_id": "CVE-2024-43093",
+      "patch_url": "https://android.googlesource.com/platform/frameworks/base/+/7f83c671626f9bf993581f4598c22482d87cba10"
+    },
+    {
+      "cve_id": "CVE-2025-48543",
+      "patch_url": "https://android.googlesource.com/platform/art/+/444fc40dfb04d2ec5f74c443ed3a4dd45d3131f2"
+    },
+    {
+      "cve_id": "CVE-2026-85046",
+      "patch_url": "https://github.com/v8/v8/commit/e0562d87ad9c17042b581582c99237d798572e67"
+    }
+  ],
+  "supported_upstreams": [
+    "webmproject/libwebp",
+    "v8/v8",
+    "android.googlesource.com/platform/frameworks/base",
+    "android.googlesource.com/platform/art"
+  ],
+  "extraction": "Production source files; full first-parent and fixed source; lizard methods overlapping replacement/deletion lines or interior insertion points",
+  "interpretation": "Recoverable source linked to the CVE fix, not new thesis training labels or a proof of which particular method caused the CVE",
+  "input_sha256": {
+    "script": "ff30bb5033f80bcab46f680efb4a5fa17c7ce36990bccfe69fbc6cc62b35cb89",
+    "catalogue": "3a57d90d9343daacef2651f3e5e62daa971338ef8358b9ced7d271234ef09a24"
+  }
+}

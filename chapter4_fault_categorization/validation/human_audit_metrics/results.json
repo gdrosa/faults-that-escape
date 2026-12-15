@@ -1,0 +1,126 @@
+{
+  "scope": "Algebraic inference from original human aggregate results; not a new audit or AI-imputed human labels.",
+  "identity_assumption": "The archived seed-2026080804 400-record sample is the sample underlying the reported human aggregate results. Its language and route counts match those results exactly. No record-level human reference labels are available or imputed here.",
+  "inputs_sha256": {
+    "residual-taxonomy-labeling/consensus_remediation/validation_sample_400.jsonl": "b95dfee4198e2b48c258b83b373eab7d7b08919a1973455fbe06ca5bceeb7303",
+    "material/experiments/human_audit_metrics_20261003/human_summary.json": "c45afb8a000c1b3eea742724a8fd1edb1d7a9ad82c42cd47305a04bb231b2d71",
+    "overleaf/mainmatter/3/taxonomy.tex": "3018d0ab66c0a740e6e6d24104f18e1fc8dbfad76c68a97e17360add5422886a",
+    "overleaf/mainmatter/3/tables/independent_audit.tex": "1689a0f92d53036765c830f57258112af8c77a57492a60a1baf637bd3078ccfa"
+  },
+  "sample_cells": {
+    "cpp:non_residual:independent_text_classification": 73,
+    "cpp:residual:independent_text_classification": 46,
+    "java:non_residual:independent_text_classification": 70,
+    "java:residual:independent_text_classification": 76,
+    "python:non_residual:independent_text_classification": 61,
+    "python:residual:pyresbugs_odc_crosswalk": 74
+  },
+  "exactly_derived": {
+    "python_residual_mapping": {
+      "matches": 74,
+      "n": 74,
+      "agreement": 1.0,
+      "wilson_95": [
+        0.950650220603614,
+        1.0000000000000002
+      ],
+      "derivation": "All mapped cases are Python residual cases; reported mapping matches = 74/74."
+    },
+    "python_non_residual_text": {
+      "matches": 49,
+      "n": 61,
+      "agreement": 0.8032786885245902,
+      "wilson_95": [
+        0.6869005942449246,
+        0.8837219776857282
+      ],
+      "derivation": "(123 - 74) / (135 - 74) = 49/61; no new decisions."
+    },
+    "full_routing_micro_f1": {
+      "value": 0.855,
+      "condition": "Single-label eight-outcome evaluation, including unknown and not_a_fault; micro precision, recall and F1 equal full-routing accuracy. Not an extra validation."
+    }
+  },
+  "partial_identification_bounds_not_confidence_intervals": {
+    "cpp:residual": {
+      "n": 46,
+      "matches_min": 24,
+      "matches_max": 46,
+      "agreement_bounds": [
+        0.5217391304347826,
+        1.0
+      ]
+    },
+    "cpp:non_residual": {
+      "n": 73,
+      "matches_min": 51,
+      "matches_max": 73,
+      "agreement_bounds": [
+        0.6986301369863014,
+        1.0
+      ]
+    },
+    "java:residual": {
+      "n": 76,
+      "matches_min": 52,
+      "matches_max": 76,
+      "agreement_bounds": [
+        0.6842105263157895,
+        1.0
+      ]
+    },
+    "java:non_residual": {
+      "n": 70,
+      "matches_min": 46,
+      "matches_max": 70,
+      "agreement_bounds": [
+        0.6571428571428571,
+        1.0
+      ]
+    },
+    "pooled:residual": {
+      "n": 196,
+      "matches_min": 150,
+      "matches_max": 196,
+      "agreement_bounds": [
+        0.7653061224489796,
+        1.0
+      ]
+    },
+    "pooled:non_residual": {
+      "n": 204,
+      "matches_min": 146,
+      "matches_max": 192,
+      "agreement_bounds": [
+        0.7156862745098039,
+        0.9411764705882353
+      ]
+    }
+  },
+  "number_of_feasible_class_error_allocations": 575,
+  "nonidentifiability_witnesses_hypothetical_not_observed": [
+    {
+      "cpp:residual": 46,
+      "cpp:non_residual": 51,
+      "java:residual": 76,
+      "java:non_residual": 46,
+      "python:residual": 74,
+      "python:non_residual": 49
+    },
+    {
+      "cpp:residual": 24,
+      "cpp:non_residual": 73,
+      "java:residual": 52,
+      "java:non_residual": 70,
+      "python:residual": 74,
+      "python:non_residual": 49
+    }
+  ],
+  "not_identified": [
+    "Original human eight-category confusion matrices",
+    "Category-specific precision/recall/macro-F1",
+    "Unique C/C++ and Java lifecycle-specific agreements",
+    "Record-level human reference decisions"
+  ],
+  "historical_results_changed": false
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "protected_input_hashes_checked": 10,
+  "unique_candidates": 472,
+  "primary_tracker_cases": 411,
+  "overlap": 7,
+  "nvd_feed_hashes_verified": 13,
+  "nvd_records_verified": 411,
+  "version_evidence_statements_checked": 4456,
+  "nvd_confirmed_cves": 451,
+  "cna_confirmed_cves": 2,
+  "primary_rca_confirmed_cves": 1,
+  "confirmed_cves": 454,
+  "unresolved_cves": 18,
+  "recovered_methods_checked": 19,
+  "recovered_case_count": 5,
+  "source_linked_confirmed_case_count": 71,
+  "original_datasets_and_overlays_unchanged": true,
+  "no_taxonomy_or_prediction_relabeling": true
+}

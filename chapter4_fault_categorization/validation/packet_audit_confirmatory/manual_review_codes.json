@@ -1,0 +1,40 @@
+{
+  "reviewer_count": 1,
+  "review_blinding": "Campaign labels were not inspected.",
+  "review_procedure": [
+    "Compare the exact classifier packet with the complete admissible commit and issue evidence.",
+    "Review sentence-selection omissions for all 400 records.",
+    "Review structural-removal candidates separately for all 400 records.",
+    "Apply the frozen decision-scoped-v2 rubric and resolve uncertainty conservatively as insufficient."
+  ],
+  "complete_default": "All decision-relevant semantics for the requested facets are retained; omissions are redundant or non-decisive context.",
+  "sufficient_but_partial_default": "The packet supports the same labels, confidence, primary scope, rationale, and abstention, but omits a non-redundant detail about the same fault.",
+  "insufficient_default": "An omission can change a requested label, confidence, primary scope, rationale, or abstention.",
+  "sufficient_but_partial_indices": [
+    371
+  ],
+  "insufficient_indices": [
+    31,
+    43,
+    50,
+    102,
+    188,
+    250,
+    344
+  ],
+  "medium_confidence_indices": [
+    31,
+    188,
+    371
+  ],
+  "notes": {
+    "31": "The omitted issue sentence says that the change produces runtime warnings, while the retained title says that it avoids warnings. This changes the stated operation and its rationale.",
+    "43": "The packet drops the earliest substantive correction: incorrect popup bounds after an orientation change. The omission changes the primary scope selected from this multi-fix commit.",
+    "50": "The packet drops the solution that separates multi-column conditions and runs them after dictionary-to-string conversion. The decisive algorithmic correction is therefore absent.",
+    "102": "The packet drops the direct corrective operation: retaining PKCS11 slots when a reader is removed. The remaining fragments lower confidence in the fault decision.",
+    "188": "The packet drops both the ABI-extraction failure that triggers the fallback and the hook added to report it. The remaining fragments do not fully state the correction.",
+    "250": "The packet drops the negative vertical size of the quick-action button, which is the only stated causal value rather than a symptom.",
+    "344": "The packet drops the corrected behavior for NULL input: one IPv4 function throws an exception and the other returns zero. That behavior is needed to distinguish the fault decision.",
+    "371": "The packet preserves the unsafe-semaphore evidence and the resulting concurrency decision, but omits the non-redundant GCD-to-Mach replacement."
+  }
+}

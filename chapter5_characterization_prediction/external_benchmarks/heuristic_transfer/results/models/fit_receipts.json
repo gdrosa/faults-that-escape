@@ -1,0 +1,182 @@
+[
+  {
+    "language": "cpp",
+    "regime": "event",
+    "fold": 2,
+    "fits": 17
+  },
+  {
+    "language": "cpp",
+    "regime": "event",
+    "fold": 4,
+    "fits": 17
+  },
+  {
+    "language": "cpp",
+    "regime": "event",
+    "fold": 1,
+    "fits": 17
+  },
+  {
+    "language": "cpp",
+    "regime": "event",
+    "fold": 3,
+    "fits": 17
+  },
+  {
+    "language": "cpp",
+    "regime": "event",
+    "fold": 0,
+    "fits": 17
+  },
+  {
+    "language": "cpp",
+    "regime": "project",
+    "fold": 0,
+    "fits": 15
+  },
+  {
+    "language": "cpp",
+    "regime": "project",
+    "fold": 4,
+    "fits": 16
+  },
+  {
+    "language": "cpp",
+    "regime": "project",
+    "fold": 1,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "event",
+    "fold": 1,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "event",
+    "fold": 0,
+    "fits": 17
+  },
+  {
+    "language": "cpp",
+    "regime": "project",
+    "fold": 3,
+    "fits": 16
+  },
+  {
+    "language": "cpp",
+    "regime": "project",
+    "fold": 2,
+    "fits": 16
+  },
+  {
+    "language": "java",
+    "regime": "event",
+    "fold": 2,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "event",
+    "fold": 4,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "event",
+    "fold": 3,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "project",
+    "fold": 1,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "project",
+    "fold": 2,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "project",
+    "fold": 0,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "project",
+    "fold": 3,
+    "fits": 17
+  },
+  {
+    "language": "java",
+    "regime": "project",
+    "fold": 4,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "event",
+    "fold": 1,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "event",
+    "fold": 0,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "event",
+    "fold": 2,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "event",
+    "fold": 3,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "event",
+    "fold": 4,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "project",
+    "fold": 4,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "project",
+    "fold": 0,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "project",
+    "fold": 1,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "project",
+    "fold": 2,
+    "fits": 17
+  },
+  {
+    "language": "python",
+    "regime": "project",
+    "fold": 3,
+    "fits": 17
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "seed": 20260906,
+  "inputs": {
+    "/home/giuseppe/characterization/repro_outputs/fullpop_characterization_analysis/fullpop_cohort.parquet": "e2aabbb776c2af879dbd6ca0af3cb24f5f0ca6a0448aa8724db3e6b7266d51e4",
+    "/home/giuseppe/tesi-process-metrics-distributed/data/interim/source_record_ledger.parquet": "13ade963591ed342f309ae0d6a502edd1138d6ddd587cdf4978468e179cb414b",
+    "/home/giuseppe/characterization/ood_benchmarks/manybugs_extracted_v3.jsonl": "a99c3f928b42c3d1867ad0189cdabe3b5aaf451892813f6e0ac5387e2dc238fc",
+    "/home/giuseppe/characterization/ood_benchmarks/defects4j_extracted_v3.jsonl": "19bc0b26b98fe0217040b1a015b34a83eeb593504fc3fc1fd7c98aa64f2c1337",
+    "/home/giuseppe/characterization/repro_outputs/faulty_product_recompute/input_python_repaired.parquet": "6985477cafebe1b9839300ede38339841868b6a9f0d2808baa64dff141212fd3",
+    "/home/giuseppe/characterization/python_rep_package/rep_package/dataset/BugsInPy_classified.jsonl": "5e97f916e0112e69d5b2bee2e8f1efe44e85c973b6df506b4d058d14befdfa8d"
+  },
+  "languages": {
+    "cpp": {
+      "full_population": 67267,
+      "excluded_for_external_overlap": 0,
+      "balanced_source_n": 3050,
+      "projects": 23,
+      "events": 1371,
+      "development_n": 2438,
+      "test_n": 612,
+      "partition_labels": {
+        "0": {
+          "development": 1248,
+          "test": 277
+        },
+        "1": {
+          "development": 1190,
+          "test": 335
+        }
+      },
+      "external_n": 92,
+      "external_labels": {
+        "1": 92
+      },
+      "external_events": 92,
+      "old_external_rows_sharing_train_commit": 0,
+      "old_test_rows_sharing_train_hash": 63,
+      "old_test_rows_sharing_train_commit": 242,
+      "python_source_parse_status": null,
+      "python_target_parse_status": null,
+      "source_product_complete": 0.9990163934426229,
+      "source_process_complete": 0.8140983606557377,
+      "external_product_complete": 1.0,
+      "external_process_complete": 0.9130434782608695
+    },
+    "java": {
+      "full_population": 68871,
+      "excluded_for_external_overlap": 271,
+      "balanced_source_n": 3092,
+      "projects": 64,
+      "events": 1804,
+      "development_n": 2552,
+      "test_n": 540,
+      "partition_labels": {
+        "0": {
+          "development": 1277,
+          "test": 269
+        },
+        "1": {
+          "development": 1275,
+          "test": 271
+        }
+      },
+      "external_n": 532,
+      "external_labels": {
+        "1": 532
+      },
+      "external_events": 532,
+      "old_external_rows_sharing_train_commit": 0,
+      "old_test_rows_sharing_train_hash": 11,
+      "old_test_rows_sharing_train_commit": 203,
+      "python_source_parse_status": null,
+      "python_target_parse_status": null,
+      "source_product_complete": 0.842496765847348,
+      "source_process_complete": 0.6659120310478654,
+      "external_product_complete": 1.0,
+      "external_process_complete": 0.6710526315789473
+    },
+    "python": {
+      "full_population": 135742,
+      "excluded_for_external_overlap": 283,
+      "balanced_source_n": 6134,
+      "projects": 15,
+      "events": 4467,
+      "development_n": 4916,
+      "test_n": 1218,
+      "partition_labels": {
+        "0": {
+          "development": 2429,
+          "test": 638
+        },
+        "1": {
+          "development": 2487,
+          "test": 580
+        }
+      },
+      "external_n": 505,
+      "external_labels": {
+        "1": 284,
+        "0": 221
+      },
+      "external_events": 300,
+      "old_external_rows_sharing_train_commit": 345,
+      "old_test_rows_sharing_train_hash": 4,
+      "old_test_rows_sharing_train_commit": 302,
+      "python_source_parse_status": {
+        "matched_exact": 5184,
+        "not_attempted_parse_error": 883,
+        "entity_evidence_conflict": 67
+      },
+      "python_target_parse_status": {
+        "matched_exact": 467,
+        "not_attempted_parse_error": 38
+      },
+      "source_product_complete": 0.8451255298337137,
+      "source_process_complete": 0.6581349853276818,
+      "external_product_complete": 0.9247524752475248,
+      "external_process_complete": 0.998019801980198
+    }
+  },
+  "historical_hash_count_note": "Validated counts exclude empty identifiers; Java count is 11, not the unfiltered count of 18."
+}

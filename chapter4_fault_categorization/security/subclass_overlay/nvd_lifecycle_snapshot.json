@@ -1,0 +1,114 @@
+{
+  "schema": "dessert-nvd-lifecycle-overlay-v1",
+  "generated_at_utc": "2026-08-07T22:39:26.760768+00:00",
+  "generated_by": "security_subclass/fetch_nvd_lifecycle.py",
+  "dessert_source": "/mnt/ssd/giuseppe/tesi/material/datasets/zeroday/cpp/zeroday_cpp.csv",
+  "dessert_source_sha256": "d8cde41fedaee48d1e0035e6cb722b953fa09bcb92874c722f829b0039d1525e",
+  "nvd_feed_manifest": {
+    "2012": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2012.json.gz",
+      "last_modified": "2026-08-06T03:02:56-04:00",
+      "uncompressed_sha256": "f5a371150224f074710bd18a5bd821daaa4bad8591bf54bb333f3c17403528f3",
+      "compressed_bytes": 4864063,
+      "uncompressed_bytes": 54356768
+    },
+    "2013": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2013.json.gz",
+      "last_modified": "2026-08-01T03:02:40-04:00",
+      "uncompressed_sha256": "d8fc5dd841f34d0daa5546ee6cc7ae7444b8ae6469d6dcde1bf38713130f0ce7",
+      "compressed_bytes": 5798352,
+      "uncompressed_bytes": 59654622
+    },
+    "2014": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2014.json.gz",
+      "last_modified": "2026-07-14T03:02:51-04:00",
+      "uncompressed_sha256": "f3e408c1442afce3153c96fba9983bd29c9f046ebef21abf083da0e7780717c3",
+      "compressed_bytes": 4546303,
+      "uncompressed_bytes": 55250799
+    },
+    "2015": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2015.json.gz",
+      "last_modified": "2026-08-04T03:03:30-04:00",
+      "uncompressed_sha256": "f73ea44dff125fe2f8a255710a882f9182c2e5a43a5aadbb1402ce2e93f0a2dd",
+      "compressed_bytes": 4190045,
+      "uncompressed_bytes": 55160517
+    },
+    "2016": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2016.json.gz",
+      "last_modified": "2026-07-24T03:03:15-04:00",
+      "uncompressed_sha256": "51fc1977b6bffbcefccb5b1dbef3734d5c71fe81fad933f790c4b9960856c169",
+      "compressed_bytes": 5159096,
+      "uncompressed_bytes": 70181212
+    },
+    "2017": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2017.json.gz",
+      "last_modified": "2026-08-06T03:02:48-04:00",
+      "uncompressed_sha256": "f5c4ca4d13b281cf6f8870dcc26b8c10daa27f443c384689db41a38251116865",
+      "compressed_bytes": 7706425,
+      "uncompressed_bytes": 101751612
+    },
+    "2018": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.json.gz",
+      "last_modified": "2026-07-25T03:03:20-04:00",
+      "uncompressed_sha256": "9b555e48a5a82a93d3eb1516b06e43c755e1fd7beab12605e307cbe73516b8c9",
+      "compressed_bytes": 8264377,
+      "uncompressed_bytes": 108674978
+    },
+    "2019": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.json.gz",
+      "last_modified": "2026-08-06T03:02:36-04:00",
+      "uncompressed_sha256": "47e9e096ae64631e6f3a535260705ddb745e975851d13f378b78a883898e19be",
+      "compressed_bytes": 10171058,
+      "uncompressed_bytes": 125816109
+    },
+    "2020": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.json.gz",
+      "last_modified": "2026-08-07T03:02:19-04:00",
+      "uncompressed_sha256": "f5131216d76fb6a274899f5a1b46a68f002143aaf7db61ffb738c8bbf28e8352",
+      "compressed_bytes": 13960211,
+      "uncompressed_bytes": 165061697
+    },
+    "2021": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.json.gz",
+      "last_modified": "2026-08-06T03:02:18-04:00",
+      "uncompressed_sha256": "2e7b4c8aed664cae7f3f17093f8845062bbd0e8b30619b867e286e5ab8fc230d",
+      "compressed_bytes": 16852651,
+      "uncompressed_bytes": 198002027
+    },
+    "2022": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.json.gz",
+      "last_modified": "2026-08-07T03:01:58-04:00",
+      "uncompressed_sha256": "7f1c3668a874f664753e10defc3c61605580d52bdd6f885a9d924dbe1b2e3517",
+      "compressed_bytes": 18332622,
+      "uncompressed_bytes": 216417772
+    },
+    "2023": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.json.gz",
+      "last_modified": "2026-08-07T03:01:35-04:00",
+      "uncompressed_sha256": "4d51240c801a7b2b836472d504a2af4b1da4e75d6fe6fd6a5a667408a162f227",
+      "compressed_bytes": 20145654,
+      "uncompressed_bytes": 247122654
+    }
+  },
+  "counts": {
+    "dessert_source_asserted_zero_day_cves": 68,
+    "nvd_records_found": 68,
+    "release_affected_zero_day_cves": 65,
+    "version_level_unverified_cves": 3
+  },
+  "version_evidence_coverage": {
+    "numerator": 65,
+    "denominator": 68,
+    "proportion": 0.9558823529411765,
+    "wilson_95": [
+      0.8781280481750361,
+      0.9848833802919585
+    ],
+    "interpretation": "Coverage of the fixed DESSERT CVE collection by explicit NVD affected-version evidence; not a population-sampling interval."
+  },
+  "classification_rule": "DESSERT source-asserted zero-day provenance plus at least one NVD vulnerable CPE with a concrete version or explicit version boundary.",
+  "lifecycle_label_invariant": {
+    "existing_labels_modified": false,
+    "statement": "This external overlay does not read or rewrite the inherited residual/prerelease label files."
+  }
+}

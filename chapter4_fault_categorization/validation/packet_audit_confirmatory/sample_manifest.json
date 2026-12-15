@@ -1,0 +1,68 @@
+{
+  "estimands": {
+    "decision_sufficiency": "proportion that retain enough information to support the same decisions and confidence as the complete admissible evidence",
+    "semantic_completeness": "proportion of packets that retain every semantic proposition needed to determine the requested labels, confidence, primary scope, ambiguity, and abstention"
+  },
+  "inputs": {
+    "evidence": {
+      "path": "data/evidence_augmented.jsonl",
+      "sha256": "564752ed27d902ad4c9a8cdab7594b129f73a3ea1af0077ba0c3fa8aadbb9408"
+    },
+    "excluded_sample": {
+      "path": "semantic_packet_audit_iid400/sample_400.jsonl",
+      "sha256": "fa965936f710e5bdb6df954700a8fdf199620ed8b228031655c721f076185b48"
+    },
+    "prompts": {
+      "path": "data/prompts_augmented.jsonl",
+      "sha256": "7bd82f3aa3d9cfa687dc108e27eb792eb7d79d4890f5826d10a98d78dd511f5c"
+    }
+  },
+  "outputs": {
+    "review_template_at_sampling": {
+      "path": "semantic_packet_reaudit_iid400/review.tsv",
+      "sha256": "6dc4c8586a02c7882365e7017835245603dc4e9ec74e35aad0be4343b8e4069f"
+    },
+    "sample": {
+      "path": "semantic_packet_reaudit_iid400/sample_400.jsonl",
+      "sha256": "0a4d6a4573cedf33c28bc451049ce1af22ab9cd893a0ce66bb84eab7023d9e3b"
+    }
+  },
+  "predeclared_adequacy_rule": {
+    "decision_sufficiency_point_estimate_at_least": 0.95,
+    "decision_sufficiency_wilson_lower_bound_at_least": 0.9
+  },
+  "protocol": "decision-scoped-v2",
+  "rubric": {
+    "complete": "all decision-relevant semantic propositions are retained; omitted repetition, examples, reproduction detail, symptoms, and background do not count as semantic loss",
+    "decision_sufficient": "complete or sufficient_but_partial",
+    "insufficient": "an omission can change a label, confidence, primary scope, rationale, or abstention; uncertainty is coded conservatively as insufficient",
+    "sufficient_but_partial": "a non-redundant semantic detail about the same fault is omitted, but the labels, confidence, primary scope, rationale, and abstention do not change"
+  },
+  "sampling": {
+    "design": "uniform simple random sample without replacement",
+    "excluded_prior_sample_n": 400,
+    "population_n": 22493,
+    "requested_facets": {
+      "fault_type+security": 339,
+      "security": 61
+    },
+    "sample_n": 400,
+    "sampling_fraction": 0.018105282216086545,
+    "sampling_frame_n": 22093,
+    "seed_fixed_before_draw": 2026081102,
+    "strata": {
+      "non_residual:cpp": 115,
+      "non_residual:java": 131,
+      "non_residual:python": 63,
+      "residual:cpp": 12,
+      "residual:java": 18,
+      "residual:python": 61
+    },
+    "worst_case_95_percent_margin_with_fpc": 0.048554601101522696
+  },
+  "schema": "manual-semantic-packet-audit-srswor-v1",
+  "scope": {
+    "excluded": "unknown-lifecycle records and deterministic ODC records with no classifier evidence packet",
+    "included": "residual and non-residual commit-level records with a non-empty classifier request"
+  }
+}

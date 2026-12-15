@@ -1,0 +1,158 @@
+schema_version: 1
+extractor_id: custom-github-issue-lifecycle
+extractor_version: "1.1.1"
+frozen_on: "2026-08-13"
+metric_contract: paper_metric_union.yaml
+
+unit_of_extraction:
+  issue_key: >-
+    Lower-case GitHub owner/repository plus the decimal issue number, parsed
+    from a normalized https://github.com/{owner}/{repository}/issues/{number}
+    URL. Query strings, fragments, trailing slashes, and /pull/ aliases are
+    removed. Function rows are never used as the API request unit.
+  deduplication: >-
+    Fetch and calculate once per issue_key, then join back to the immutable
+    ledger row_id with a validated many-to-one merge. Completion order is not
+    a row identifier.
+
+time_to_close:
+  timestamps: "GitHub issue created_at and closed_at, parsed as timezone-aware UTC instants."
+  seconds: "closed_at - created_at in exact whole seconds; negative durations are invalid."
+  days_exact: "issue_time_to_close_seconds / 86400 without rounding."
+  paper_days: >-
+    floor(issue_time_to_close_seconds / 86400), retained in the canonical
+    issue_time_to_close_days field required by paper_metric_union.yaml.
+  open_issue: "All time-to-close values are null with status issue_open."
+
+participants:
+  cutoff: "Include evidence whose timestamp is no later than closed_at."
+  included_roles:
+    - issue author at created_at
+    - assignees established by an assigned timeline event
+    - commenters from every comments page
+    - closer from closed_by or the closed timeline event
+    - actors in cross-referenced timeline events
+    - actors in connected timeline events
+  static_assignees: >-
+    Current assignees in the issue snapshot are accepted only when a complete
+    timeline establishes assignment no later than closure. Otherwise user-count
+    completeness is false rather than silently assuming the assignment time.
+  bots: >-
+    Exclude API users whose type is Bot or whose login ends in [bot]. Preserve
+    excluded-user evidence in the snapshot record.
+  pagination: >-
+    Comments and timeline use per_page=100 and continue through the Link next
+    relation (or sequential full pages when Link metadata is unavailable).
+    Missing, conflicting, malformed, or truncated pages make the metric null.
+
+developer_experience:
+  definition: >-
+    Unweighted mean of each canonical issue participant's unique repository
+    commit count at or before issue closure.
+  repository_history: >-
+    Read complete local Git history only. Shallow, missing, partial, or invalid
+    repositories make the metric unavailable; the extractor never clones and
+    disables promisor-object lazy fetching. If a cutoff .mailmap is listed in
+    the tree but its blob is absent locally, the metric remains null.
+  cutoff: "Committer timestamp is less than or equal to closed_at."
+  aliases: >-
+    Normalize names and emails with Unicode NFKC and case folding. Apply the
+    .mailmap from the latest repository commit available at the closure cutoff.
+    Match GitHub logins exactly against noreply login, email-local-part, and
+    punctuation-insensitive name keys. Substring/fuzzy matching is forbidden.
+  commit_count: >-
+    Union commit SHAs across all matched raw and canonical aliases before
+    counting. The same commit can contribute at most once per participant.
+  unresolved_identity: >-
+    If any non-bot participant cannot be mapped unambiguously, the mean is null;
+    absence of an identity match is not encoded as zero commits.
+
+cache:
+  lookup: >-
+    Discover response files recursively and index them by the request URL stored
+    inside each JSON envelope (url, request_url, or request.url), never by the
+    hashed filename. A body-level API url is only a compatibility fallback.
+  legacy_cache: >-
+    residual-taxonomy-labeling/data/.github_cache is read-only. Its url/body
+    envelopes lack response headers and retrieval timestamps; those provenance
+    gaps remain explicit.
+  new_cache: >-
+    Online collection, when explicitly enabled later, writes immutable envelopes
+    under cache/github_api with request URL, final URL, HTTP status, selected
+    headers, retrieval timestamp, and a body digest.
+  conflicts: >-
+    Multiple different bodies for one normalized request URL are ambiguous and
+    must not be selected silently within the selected cache-priority root. A
+    complete current response takes priority over a different lower-priority
+    legacy body; the cross-root change is counted as refresh provenance rather
+    than treated as a same-snapshot conflict.
+  transfers: >-
+    When an issue has been transferred, body.url and comments_url define the
+    canonical endpoint identity. Timeline pagination follows the repository and
+    number in body.url rather than retrying an obsolete source-repository URL.
+
+completion_gate:
+  main: >-
+    A retrievable issue main response must be a current HTTP 200 envelope with
+    retrieval timestamp and complete provenance. Legacy main bodies may support
+    an interim value but do not pass the final gate until refreshed.
+  pagination: >-
+    Every retrievable closed issue must have complete comments and timeline
+    pagination. Current HTTP 404, 410, or 451 evidence is an explicit permanent
+    terminal; all other missing/error responses remain retryable.
+  dense_rows: >-
+    The row output must preserve every ledger row_id exactly once and carry an
+    explicit status for each of the three issue metrics. A status of ok requires
+    a non-null numeric value; missing evidence is never zero-filled.
+  complete: >-
+    complete=true only when all issue endpoint gates are satisfied, no
+    retrievable network request remains, and the dense row/status gate passes.
+
+history_cache:
+  author_table: >-
+    Persist one author-commit table per repository and full-ref fingerprint.
+    Each table and its manifest are SHA-256 bound. A changed ref set invalidates
+    reuse and builds a new table atomically.
+  failures: >-
+    A failed local history traversal is memoized per repository for the run.
+    Promisor/missing-object failures use partial_promisor_history and are never
+    retried once per linked issue.
+  mailmap: >-
+    Cutoff mailmap results are cached by revision plus repository ref and local
+    object-state fingerprints. This includes explicit missing-blob statuses, so
+    a later object materialization invalidates an earlier failure.
+
+statuses:
+  ok: "Metric and all required provenance are complete."
+  ok_legacy_cache_provenance_incomplete: >-
+    The value is calculable from a legacy body, but retrieval timestamp, HTTP
+    status, or response headers are absent; it is not completion-gate ready.
+  missing_issue_url: "The ledger row has no linked issue; numeric fields are null."
+  invalid_issue_url: "The linked value is not a supported GitHub issue/pull URL."
+  conflicting_issue_links: >-
+    More than one eligible canonical issue key is asserted for the row; no
+    candidate is selected and all metric values are null.
+  ineligible_issue_candidates: >-
+    Candidate links exist, but none is eligible for an issue-lifecycle metric
+    (for example, every candidate is explicitly a pull request or a weak bare-number inference).
+  cache_miss: "No cached main issue response exists and networking was disabled."
+  cached_unavailable: "A cached response records an unavailable resource."
+  terminal_http_404: "A current endpoint response proves permanent HTTP 404 unavailability."
+  terminal_http_410: "A current endpoint response proves permanent HTTP 410 unavailability."
+  terminal_http_451: "A current endpoint response proves permanent HTTP 451 unavailability."
+  cache_conflict: "Different cached bodies claim the same normalized request URL."
+  issue_open: "The issue has no closed_at timestamp."
+  invalid_timestamp: "Required timestamps are absent, naive, malformed, or negative."
+  incomplete_participant_evidence: "Comments or timeline pagination is incomplete."
+  missing_repository: "No complete local repository maps to the issue."
+  participant_identity_unresolved: "At least one participant lacks an unambiguous Git identity."
+  partial_shallow_history: "Repository history is shallow and cannot establish commit counts."
+  partial_promisor_history: "A non-shallow partial clone lacks a required local history object."
+
+invariants:
+  - no SciTools Understand executable, database, API, or value is used
+  - source_record_ledger.row_id is unique and its order is preserved in row output
+  - issue-level output has exactly one row per canonical issue_key
+  - every row-level merge validates many rows to one issue result
+  - numeric zero is never substituted for missing, unresolved, or failed evidence
+  - the legacy GitHub cache is never modified

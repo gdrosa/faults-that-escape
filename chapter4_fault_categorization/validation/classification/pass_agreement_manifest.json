@@ -1,0 +1,42 @@
+{
+  "schema": "two-blind-pass-agreement-v1",
+  "first_pass": {
+    "manifest": {
+      "path": "remediation_iid400/classification_batches_manifest.json",
+      "sha256": "7287096f817a4742450ac760b83754b80e16d46446962f76f1699c3a424b0b42"
+    },
+    "records": 4568,
+    "tree_sha256": "cbc5e2c19086c3c10a3d541af2a254938091e396dc77a1fe08177a193255dc8e"
+  },
+  "second_pass": {
+    "manifest": {
+      "path": "consensus_remediation/classification_batches_manifest.json",
+      "sha256": "cce2c0d6f7e308268e5aab578a5d99242683f64066a1a5be38c1820bfd524c08"
+    },
+    "records": 4568,
+    "tree_sha256": "4034c3bc4c5e761e4e7d5cab4310b8c452c721e5e99cbe91b42716183fcb86c8"
+  },
+  "agreement": {
+    "matches": 3541,
+    "disagreements": 1027,
+    "rate": 0.7751751313485113
+  },
+  "outputs": {
+    "agreements": {
+      "path": "consensus_remediation/pass_agreements.jsonl",
+      "sha256": "72ed2a77e9ccb3d3d7023078b132f3614c8b5aaf950c00e6cc784128fb3e6f88"
+    },
+    "disagreements": {
+      "path": "consensus_remediation/pass_disagreements.jsonl",
+      "sha256": "8c7329e9197038fd53b63527a13408c031cccdc55e15ff9be7f473cef19cbe34"
+    },
+    "adjudication_system": {
+      "path": "consensus_remediation/adjudication_system.txt",
+      "sha256": "7429879d19090cf79ecbf94c8c6052c053a9c64df60b970185d79fbc305c7d49"
+    },
+    "adjudication_batches": {
+      "path": "consensus_remediation/adjudication_batches_manifest.json",
+      "sha256": "b58dfef512e00acc4990d258fb570b92d51c77afedc1e428c49b067b6b354973"
+    }
+  }
+}

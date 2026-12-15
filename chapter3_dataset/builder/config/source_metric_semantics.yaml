@@ -1,0 +1,220 @@
+schema_version: 1
+engine: custom_static_metrics
+purpose: >-
+  Frozen, open implementation policy for source metrics in
+  paper_metric_union.yaml. These definitions are used where the papers name a
+  metric but do not publish enough detail to reproduce a proprietary analyzer.
+  No value from Understand or from a released metric column is an input.
+
+source_scope:
+  authoritative: full_file_at_observation_commit
+  entity_snippet: >-
+    A standalone entity snippet may produce function metrics only. File and
+    class metrics remain null with source_scope_insufficient status.
+  byte_identity: >-
+    Local/cache sources are opened as raw bytes. SHA-256, byte size,
+    tree-sitter offsets, matched-entity half-open byte spans, and entity hashes
+    are all computed from those unchanged bytes. Text decoding is a separate
+    display/line-profile view and never defines source identity.
+  decoding: >-
+    Python honors tokenize.detect_encoding/PEP 263 and requires exact decoding;
+    C, C++, and Java use a UTF-8 surrogateescape text view while tree-sitter
+    parses the original bytes. CRLF and invalid UTF-8 bytes are preserved.
+
+physical_lines:
+  total: inclusive source span
+  blank: original line has no non-whitespace characters
+  comment: line overlaps a lexer/parser comment token
+  code: line retains a non-whitespace token after comment spans are masked
+  overlap: comment and code line sets may overlap
+  attached_comment: >-
+    The maximal contiguous run of comment-only lines immediately preceding the
+    declaration. A blank or code-containing line breaks attachment.
+  product_loc: >-
+    Physical code lines in the matched entity after comment masking. It is
+    therefore not an alias of product_countline, which includes comments and
+    blanks.
+
+statements:
+  c_cpp_java:
+    declaration: declaration-statement nodes, including local declarations and the target declaration but excluding parameter declarations
+    executable: control-flow and simple statement nodes, excluding blocks and empty statements
+    total: union of declaration and executable node identities; overlapping categories count once
+  python:
+    declaration: function/class definitions and import statements
+    executable: AST stmt nodes other than definitions/imports and a leading docstring expression
+    total: union of declaration and executable node identities
+  nested_entities: >-
+    Function metrics exclude statements and decisions in nested functions or
+    classes. File metrics include every declaration exactly once.
+
+cyclomatic:
+  baseline: 1 per function
+  decisions:
+    common: [if, for, while, catch_or_except, conditional_expression]
+    c_cpp_java: [non_default_switch_case, logical_and, logical_or]
+    python: [assert, comprehension_for, comprehension_if, match_case_after_first, boolean_short_circuit]
+  boolean_short_circuit: "A boolean chain with k values contributes k-1."
+  file_aggregation: "sum of each function's cyclomatic value plus top-level decision contributions"
+
+npath:
+  integer: arbitrary_precision
+  sequence: "product of child statement paths; an empty sequence has one path"
+  simple_statement: 1
+  if: "condition_alternatives * (then_paths + else_paths), with a missing else contributing one"
+  loop: "condition_alternatives * body_paths + one zero-iteration path"
+  switch_or_match: "sum of branch paths, plus one when there is no default branch"
+  try: "try-body paths plus handler paths, multiplied by finally paths when present"
+  condition_alternatives: "one plus the number of short-circuit boolean operators"
+  function: "paths through the direct function body; nested entities are excluded"
+  file_aggregation: "sum of function NPATH values plus top-level executable NPATH; zero only for an empty file"
+  log: "round(log10(max(1, NPATH))) using half-away-from-zero integer rounding"
+
+halstead:
+  lexical_source: versioned Python tokenize or tree-sitter leaf tokens
+  excluded: [comments, whitespace, indentation, newline, encoding, endmarker]
+  operands: [identifiers, numeric_literals, string_literals, character_literals, boolean_literals, null_literals]
+  operators: >-
+    Language keywords and punctuation/operators in the frozen engine tables.
+    Pure grouping punctuation and separators (parentheses, brackets, braces,
+    comma, semicolon) are excluded.
+  formulas:
+    vocabulary: n1 + n2
+    length: N1 + N2
+    volume: "N * log2(n), or 0 when n is 0"
+    difficulty: "(n1 / 2) * (N2 / n2), or 0 when n2 is 0"
+    effort: D * V
+    maintainability: >-
+      max(0, (171 - 5.2*ln(V) - 0.23*cyclomatic - 16.2*ln(code_lines))*100/171),
+      using ln(max(V,1)) and ln(max(code_lines,1)) as explicit zero guards
+
+information_flow:
+  countinput: >-
+    Formal parameters (excluding Python self/cls) plus distinct syntactically
+    referenced external data identifiers. External means read in the entity but
+    not bound as a parameter/local; call callee identifiers and language/type
+    keywords are excluded. This is a syntactic approximation: unresolved
+    attributes and bindings can either overcount or undercount, and the status
+    records that limitation.
+  countoutput: >-
+    Return-with-value sites, distinct non-recursive call targets, and distinct
+    parameters/external data targets assigned or mutated in the entity. Dynamic
+    dispatch and unresolved bindings make this a syntactic approximation, not
+    a monotone lower bound.
+
+exits:
+  count: [return, throw_or_raise, break, continue]
+  early: >-
+    Exit count minus one only when the function body's final direct statement is
+    return or throw/raise. A final exit inside a conditional is still early.
+
+file_aggregation:
+  countpath: sum_function_and_top_level_npath
+  cyclomatic: sum_function_baselines_and_top_level_decisions
+  status: exact_under_frozen_aggregation
+
+project_index_metrics:
+  authoritative_columns:
+    - product_fan_in
+    - product_fan_out
+    - product_componentreuse
+    - class_countdeclmethodall
+    - class_countclassderived
+    - class_countclasscoupled
+    - class_maxinheritancetree
+  policy: >-
+    The within-file engine never substitutes a local approximation into these
+    columns. It emits null plus project_index_required only for an exact
+    full-source entity binding. Non-exact rows emit
+    exact_full_source_binding_required (and the class-specific equivalent),
+    including the frozen cross-language ComponentReuse operationalization for
+    C/C++/Java/Python.
+    Syntactic callees and within-file inheritance lower bounds are emitted only
+    as explicitly suffixed diagnostic fields for a later project/revision index pass.
+
+class_applicability:
+  free_function: "all class metrics null with not_applicable"
+  missing_declaration: "all class metrics null with class_declaration_not_in_file"
+  direct_metrics: >-
+    Class span, line profiles, local method count, local instance-field count,
+    and immediate declared base count are exact from the matched class node.
+  immediate_bases: >-
+    Count one top-level declared base/interface expression after removing type
+    arguments and access/virtual/annotation modifiers; qualified name
+    components and generic arguments do not create additional bases.
+  python_instance_fields: >-
+    Count distinct literal self.<name> assignment targets in direct methods and
+    literal names in __slots__. Receiver aliases, properties, and ordinary
+    class annotations are not guessed; status is
+    syntactic_approximation_dynamic_python.
+
+matching:
+  normalization: "comment-free lexical token sequence; no fuzzy similarity"
+  java_cpp_identifier_normalization: >-
+    Callable parameter signatures are removed before comparison. A requested
+    Java package or C++ namespace/class prefix may be absent only when the
+    remaining requested qualified name is an exact dot-component suffix of the
+    parsed candidate. Requested enclosing classes use the same exact component
+    suffix rule. An outer class is not equivalent to a nested candidate class,
+    and substring, subsequence, or inferred-ancestor matches are forbidden.
+  java_artifact_whitespace_elision: >-
+    After ordinary exact-token matching fails, Java alone may compare a
+    released snippet with a parsed full-file candidate after removing comments
+    and Unicode whitespace outside string, character, and text-block literals.
+    Literal contents remain exact. Acceptance requires character-for-character
+    equality under that transform, the same exact simple name, every supplied
+    qualified/class constraint under the component-suffix rule, and exactly
+    one candidate. Unterminated lexical states, no match, identifier conflict,
+    and duplicate matches remain explicit terminal statuses. This recovery is
+    forbidden for C/C++ because whitespace can interact with preprocessing.
+  priority:
+    - exact qualified entity name plus exact enclosing class
+    - exact qualified entity name
+    - exact simple name plus exact enclosing class
+    - exact normalized full-entity or body token sequence
+    - unique exact simple name when no conflicting class/body evidence exists
+  ambiguity: >-
+    More than one remaining candidate is an error status. The engine never
+    selects the first, last, nearest, or most textually similar candidate.
+  conflicting_snippet: >-
+    When a nonempty side-specific snippet has normalized tokens, an accepted
+    candidate must equal its full-declaration or body tokens (Python may use an
+    undecorated declaration variant). Any name/class candidate with mismatching
+    snippet evidence is null with entity_evidence_conflict; identifier
+    uniqueness cannot override it.
+  evidence_tiers:
+    exact_full_source_entity: >-
+      Exact code plus identity evidence in the retrieved full file. This is the
+      only tier eligible for project, process-history, and entropy entity joins.
+    artifact_snippet_function_only: >-
+      When full-source matching is terminal, a side-specific released snippet
+      may independently provide function metrics only if it parses without
+      recovery and contains exactly one exact requested entity. Values carry an
+      _artifact_snippet status suffix and a separate snippet hash, size, exact
+      relative span, entity hash, parser status, and match evidence. Full-file
+      file metrics remain unchanged; class and project metrics remain null. This
+      tier never creates canonical full-source entity provenance.
+    identifier_only_source_sensitivity: >-
+      Java only, full source parsed without recovery, explicit enclosing class
+      required, and exactly one declaration satisfies every exact requested
+      name/class component while the snippet contradicts its code. Direct
+      within-file function/class values may be retained as sensitivity values
+      with an _identifier_only_code_conflict status suffix and a separate
+      evidence-entity span/hash. Canonical matched spans remain null and this
+      tier is excluded from project, process-history, and entropy joins.
+  python_entity_boundary: >-
+    Decorators plus the declaration/body form the authoritative entity for
+    byte/line spans, SHA-256, physical lines, indentation, and Halstead. Exact
+    matching records whether authoritative decorated, undecorated declaration,
+    or body tokens matched.
+
+parse_recovery:
+  root: parsed_with_recovery when the tree-sitter root contains an error node
+  direct_raw_file_metrics: [file_countline, file_countlineblank]
+  policy: >-
+    Direct raw total/blank counts remain ok. Parser-derived file values are
+    parsed_with_recovery whenever root recovery occurred. Function/class values
+    may be exact only when their own node has no error and exact token evidence
+    selected the entity; name-only matching under recovery is rejected because
+    candidates may have been lost. Values whose own scope contains an error and
+    every derivative of them are parsed_with_recovery.

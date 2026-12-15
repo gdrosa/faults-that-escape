@@ -1,0 +1,164 @@
+{
+  "schema": "fresh-remediated-campaign-vs-adjudicated-reference-v1",
+  "estimand": "exact fault_type accuracy on the previously unseen complement of the frozen balanced thesis subset",
+  "confidence_method": "two-sided 95% Wilson score interval for a binomial proportion",
+  "sampling": {
+    "design": "uniform simple random sample without replacement",
+    "seed_fixed_before_draw": 2026080804,
+    "target_ledger_n": 5568,
+    "population_n": 5168,
+    "sample_n": 400,
+    "sampling_fraction": 0.07739938080495357,
+    "duplicate_record_ids": 0,
+    "overlap_with_excluded_ids": 0,
+    "strata": {
+      "non_residual:cpp": 73,
+      "non_residual:java": 70,
+      "non_residual:python": 61,
+      "residual:cpp": 46,
+      "residual:java": 76,
+      "residual:python": 74
+    }
+  },
+  "development_exclusion": {
+    "path": "remediation_iid400/validation_sample_400.jsonl",
+    "sha256": "0234337fa582eecbe36f0acdf7f20af96619b2a06a0d4cf4900801ea6a63da86",
+    "n": 400,
+    "reason": "previously scored pilot records reserved for protocol development"
+  },
+  "remediated_manifest": {
+    "path": "consensus_remediation/remediated_manifest.json",
+    "sha256": "11077f21cd3afca354c4c596a275409197e73789f09e778675002dcd59ba7d2a"
+  },
+  "frozen_ledger": {
+    "path": "consensus_remediation/frozen_remediated_ledger.jsonl",
+    "sha256": "706afb8eb7191806938ef8971eb4b8f64627fc7b6b2f750c70c1404f7b9e666d"
+  },
+  "reference_manifest": {
+    "path": "consensus_remediation/final_reference_manifest.json",
+    "sha256": "2d40c6ea09fdc8fa050ab4e4caede6400c440f3007a7f1ba77e74e26cb637305"
+  },
+  "overall": {
+    "n": 400,
+    "matches": 342,
+    "errors": 58,
+    "accuracy": 0.855,
+    "wilson_95_interval": [
+      0.8171167606818923,
+      0.8861295103407572
+    ]
+  },
+  "by_language": {
+    "cpp": {
+      "n": 119,
+      "matches": 97,
+      "errors": 22,
+      "accuracy": 0.8151260504201681,
+      "wilson_95_interval": [
+        0.7359201390242527,
+        0.8746229196467938
+      ]
+    },
+    "java": {
+      "n": 146,
+      "matches": 122,
+      "errors": 24,
+      "accuracy": 0.8356164383561644,
+      "wilson_95_interval": [
+        0.7670494253514148,
+        0.886975173523256
+      ]
+    },
+    "python": {
+      "n": 135,
+      "matches": 123,
+      "errors": 12,
+      "accuracy": 0.9111111111111111,
+      "wilson_95_interval": [
+        0.8510523827041098,
+        0.9484206345259253
+      ]
+    }
+  },
+  "by_residuality": {
+    "non_residual": {
+      "n": 204,
+      "matches": 170,
+      "errors": 34,
+      "accuracy": 0.8333333333333334,
+      "wilson_95_interval": [
+        0.7761333532056823,
+        0.878211553588529
+      ]
+    },
+    "residual": {
+      "n": 196,
+      "matches": 172,
+      "errors": 24,
+      "accuracy": 0.8775510204081632,
+      "wilson_95_interval": [
+        0.8242692724242672,
+        0.9163177953112202
+      ]
+    }
+  },
+  "by_route": {
+    "independent_text_classification": {
+      "n": 326,
+      "matches": 268,
+      "errors": 58,
+      "accuracy": 0.8220858895705522,
+      "wilson_95_interval": [
+        0.7768922840886164,
+        0.8597772260173239
+      ]
+    },
+    "pyresbugs_odc_crosswalk": {
+      "n": 74,
+      "matches": 74,
+      "errors": 0,
+      "accuracy": 1.0,
+      "wilson_95_interval": [
+        0.950650220603614,
+        1.0000000000000002
+      ]
+    }
+  },
+  "criteria": {
+    "point_estimate_at_least_90_percent": false,
+    "point_estimate_at_least_95_percent": false,
+    "wilson_lower_bound_at_least_90_percent": false,
+    "wilson_lower_bound_at_least_95_percent": false
+  },
+  "confusions": {
+    "algorithm_or_logic -> interface_or_contract": 4,
+    "algorithm_or_logic -> not_a_fault": 2,
+    "algorithm_or_logic -> state_or_resource_management": 1,
+    "algorithm_or_logic -> unknown": 2,
+    "checking_or_validation -> not_a_fault": 1,
+    "checking_or_validation -> structure_or_capability": 1,
+    "checking_or_validation -> unknown": 3,
+    "concurrency_or_ordering -> interface_or_contract": 1,
+    "concurrency_or_ordering -> state_or_resource_management": 1,
+    "interface_or_contract -> algorithm_or_logic": 1,
+    "interface_or_contract -> not_a_fault": 3,
+    "interface_or_contract -> state_or_resource_management": 5,
+    "interface_or_contract -> structure_or_capability": 1,
+    "interface_or_contract -> unknown": 2,
+    "not_a_fault -> interface_or_contract": 3,
+    "not_a_fault -> unknown": 2,
+    "state_or_resource_management -> checking_or_validation": 1,
+    "state_or_resource_management -> interface_or_contract": 1,
+    "structure_or_capability -> algorithm_or_logic": 1,
+    "structure_or_capability -> interface_or_contract": 2,
+    "structure_or_capability -> state_or_resource_management": 1,
+    "unknown -> algorithm_or_logic": 4,
+    "unknown -> interface_or_contract": 5,
+    "unknown -> not_a_fault": 3,
+    "unknown -> state_or_resource_management": 7
+  },
+  "scored_records": {
+    "path": "consensus_remediation/final_scored_records.jsonl",
+    "sha256": "8bf2168cd01d80307adecb403c461ef8076c297ff8ba50212e2808910c0a91cc"
+  }
+}

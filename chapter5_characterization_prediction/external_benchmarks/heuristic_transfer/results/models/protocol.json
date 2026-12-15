@@ -1,0 +1,27 @@
+{
+  "seed": 20260908,
+  "threshold": 0.5,
+  "candidates": [
+    "source_full",
+    "source_no_age",
+    "joint1_no_age",
+    "joint4_no_age",
+    "target_no_age"
+  ],
+  "learner": "HistGradientBoostingClassifier",
+  "parameters": {
+    "max_iter": 200,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 10,
+    "l2_regularization": 10,
+    "early_stopping": false
+  },
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "selection": "maximize minimum then mean of accuracy,recall,F1,specificity",
+  "strict_selection_labels": "source only",
+  "hybrid_selection_labels": "source and outer-training target",
+  "python_labels": "unchanged historical BugsInPy",
+  "cpp_java_labels": "balanced portable DSN heuristic",
+  "warning": "Conditional on heuristic target and inherited source assignments; not independent lifecycle validation."
+}

@@ -1,0 +1,12 @@
+{
+  "python": "3.11.16 (main, Aug 27 2026, 14:44:21) [GCC 14.3.0]",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "3.0.5",
+    "sklearn": "1.5.2",
+    "xgboost": "2.0.3",
+    "catboost": "1.2.10"
+  },
+  "script_sha256": "2ba203386706e17db0c37af09fd51b6b3a781c7b6b0d62c5bdc3b594c4805ada",
+  "protocol_sha256": "572af2271df496e9a0af3fd5cfa353520ff9a6a842f0f47da3b0fb5935b688a2"
+}

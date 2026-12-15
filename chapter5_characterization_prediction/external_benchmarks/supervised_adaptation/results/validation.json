@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "cpp: 98 successful candidates; source/target and all-alias fix separation; predictions reproduce results",
+    "java: 98 successful candidates; source/target and all-alias fix separation; predictions reproduce results",
+    "python: 98 successful candidates; source/target and all-alias fix separation; predictions reproduce results",
+    "Python adaptation: all six strategies/budgets verified; each row tested once; no calibration/test fix overlap"
+  ],
+  "final_script_sha256": "bfc4d81a11da4ae44bbf2facabecbf85025026e9bde3705f7f68295021cfdf42",
+  "executed_script_sha256": "1fb57a733e7de9905134081ace500d07045c7fd73c205df9f1059538c66b8c55"
+}

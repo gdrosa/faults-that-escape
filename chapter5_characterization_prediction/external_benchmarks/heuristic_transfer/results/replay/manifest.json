@@ -1,0 +1,42 @@
+{
+  "input_sha256": {
+    "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/dsn_frozen.py": "576bfb553c0ee86d5bdfaea75234281b9b52dcc68ddafa199f5bc471fb2d4dc1",
+    "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/protocol.md": "35823d32edb30be550747f3fec619971c489772dcc4827b57a7faa1d9db88f3c",
+    "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/adapt.py": "cc4fa7e17c18c8cf5044a34667afeef01d006d302ae0953f460fedec983e2418",
+    "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/collect.py": "421234a386a23120a785e7bc1167858cd7878dd978092e9fd67c0e48b14bfa13",
+    "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/enrich.py": "1f93ecd1cfe7a5b5aef427e7632ad701cb1b0838b919f09cbbaac7b9f72e61cd",
+    "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/replay.py": "50187c044fceec0371d19a5e7238f62f193d5751255ce5fa6677438ee01791fe",
+    "/home/giuseppe/characterization/repro_outputs/rq4_heuristic_benchmarks_20260908/catalogue.json": "147ba68a3f6ecab3352baf1112f31f6c90b1e71ab8950c7e183f632fe3f2fbda",
+    "/home/giuseppe/characterization/repro_outputs/rq4_heuristic_benchmarks_20260908/github_releases.json": "d28b7ca2a1847f971f4e20a61048aa23e9cdd19cbc7dbeb19f933a1dee6cd764",
+    "/home/giuseppe/characterization/repro_outputs/rq4_heuristic_benchmarks_20260908/github_contributors.json": "10cec448561c5dc28082012258fe00fff685939ebf049443a2e7e1e814dde318",
+    "/home/giuseppe/characterization/repro_outputs/rq4_heuristic_benchmarks_20260908/github_contributor_status.json": "20ac1887ec370d1d08b605dc9bfc9930a776cbba49ca7122c3a2a42903eeba3b",
+    "/home/giuseppe/characterization/repro_outputs/rq4_heuristic_benchmarks_20260908/portable_releases.json": "fb0e8f90a1366080ef594145b270701e86102fe6c821d03a6331d37817e5acdc",
+    "/home/giuseppe/characterization/ood_benchmarks/manybugs_extracted_v3.jsonl": "a99c3f928b42c3d1867ad0189cdabe3b5aaf451892813f6e0ac5387e2dc238fc",
+    "/home/giuseppe/characterization/ood_benchmarks/defects4j_extracted_v3.jsonl": "19bc0b26b98fe0217040b1a015b34a83eeb593504fc3fc1fd7c98aa64f2c1337"
+  },
+  "output_sha256": {
+    "defects4j_metrics_balanced.csv": "f0819937332e6cfe8a5784304344ce9e6d5e35247da37a8daf715259af356dd2",
+    "manybugs_catalogue_full.csv": "249530f1bf6d72cd8a3bef172ca2421501b24a0a3e38a8f6086d6f16bf310e55",
+    "classifier_inputs.json": "e3fc8c45b4b0fc55e102dfe0e285af09ea161cbdbaf94e57b15712f594ef43cb",
+    "defects4j_catalogue_full.csv": "9acc3d8af8a80409a34187a75f0aece183999ac75a1e20a296b9e4159eb36638",
+    "manybugs_metrics_full.csv": "1ac9f157232f59c3bb614274b14ccf1147dc1316b7a0f5573c93061c801bf990",
+    "manybugs_catalogue_balanced.csv": "a4f6eb23b4c68d32564cf661c3712fab32bbf72fd5570df5c3527472bfafcdde",
+    "summary.csv": "35b284ff5e8505cabf96e3e135f4b24978e18896411cffa8239eac1cc574972d",
+    "defects4j_metrics_balanced.jsonl": "014b4c9db5e1402109594cf2e3534f8d1a8582646fd39b11363b6bd9139ed16b",
+    "metric_overlay.csv": "b8891ec24c9597a311534ce3c05b62ddf84e60e06f8b8aac63da4837a8249040",
+    "defects4j_metrics_full.jsonl": "5627bcc663f84da5b576ea8a4671a14ef71bf05e141d98fb122bdb4d4146c00d",
+    "manual_diagnostic.csv": "0bb2bf6ae74c08de9609fb6690e5fd5fe7f4adc7b960e99f42feadef5446a512",
+    "catalogue_overlay.csv": "a277625bfcedfae2c3df31bbdbda772a4ec7410928d971f34a7d33a76e068fa4",
+    "manybugs_metrics_full.jsonl": "e77d2da0c9207c668be8b3417660daecc232724499aac43c40a1eaab90386fcb",
+    "manybugs_metrics_balanced.jsonl": "2c1cc1373cb386edc826f455ef1326b8a589a7416d2d770a37a82eeeed008ebf",
+    "defects4j_catalogue_balanced.csv": "eecae04cdd25aa47ec6f91c8233e5508835519649ede32a00b1289879956c37e",
+    "defects4j_metrics_full.csv": "12e8590b698acb5090d75a96d0231fca196b84110189d3b37920848c08ff73cd",
+    "manybugs_metrics_balanced.csv": "6c08f5f4d0bd427a635f97160223c70f4afedcac4ca83b571ca0a7e8ef5f2656"
+  },
+  "originals_modified": false,
+  "source_extractions": 0,
+  "model_fits": 0,
+  "all_catalogue_rows_preserved": true,
+  "historical_bugsinpy_changed": false,
+  "warning": "Heuristic labels; no claim of manually established lifecycle truth."
+}

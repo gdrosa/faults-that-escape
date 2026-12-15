@@ -1,0 +1,16 @@
+{
+  "provenance": "Human-audit aggregate results reported in the thesis and confirmed by the author; not reconstructed from archived agent decisions.",
+  "source_text": "overleaf/mainmatter/3/taxonomy.tex, Fault-type validation",
+  "source_table": "overleaf/mainmatter/3/tables/independent_audit.tex",
+  "overall": {"n": 400, "matches": 342},
+  "by_language": {
+    "cpp": {"n": 119, "matches": 97},
+    "java": {"n": 146, "matches": 122},
+    "python": {"n": 135, "matches": 123}
+  },
+  "by_route": {
+    "independent_text_classification": {"n": 326, "matches": 268},
+    "pyresbugs_odc_crosswalk": {"n": 74, "matches": 74}
+  },
+  "identity_assumption": "The archived seed-2026080804 400-record sample is the sample underlying the reported human aggregate results. Its language and route counts match those results exactly. No record-level human reference labels are available or imputed here."
+}

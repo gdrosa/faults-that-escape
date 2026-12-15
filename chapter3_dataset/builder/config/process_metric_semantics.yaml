@@ -1,0 +1,217 @@
+schema_version: 1
+extractor_id: custom-git-entity-history
+extractor_version: "2.1.0"
+understand_used: false
+released_numeric_metrics_used: false
+frozen_on: "2026-08-13"
+metric_contract: paper_metric_union.yaml
+
+cutoff:
+  rule: >-
+    Resolve faulty_revision to one commit and start every history query from that
+    commit. Only commits reachable from that commit are eligible. The repository
+    worktree, its HEAD, wall-clock extraction time, and later commits are never
+    consulted for a metric value.
+  timestamp: committer_timestamp_utc
+  age_days: "floor((observation_committer_time - first_touch_committer_time) / 86400)"
+
+history:
+  unit: function_method_or_explicit_class_entity_lifetime
+  traversal: >-
+    Production uses exact path replay. For each repository/path lineage, an
+    independent zero-context raw patch stream is rooted at every distinct
+    observation cutoff. A later cutoff is never filtered to derive an older
+    cutoff because Git path simplification is cutoff-sensitive. The
+    authoritative entity span is mapped backward through each hunk, and only
+    commits with a physical before/after entity change are retained. Explicit
+    rename boundaries continue from the validated first-parent edge and old
+    path. Entity state propagates independently through Git's path-rewritten
+    reachable DAG: a physical introduction stops only that ancestor branch,
+    never a sibling. Replay stops at the physical entity introduction,
+    preventing a same-named older entity from entering the lifetime. The legacy
+    Git -L implementation is retained solely as an independently implemented
+    validation baseline.
+  merges: >-
+    The papers do not define merge handling, while every released process
+    analyzer enumerates the ordinary reachable history and compares a touching
+    commit to parents[0]. Production therefore traverses the exact-cutoff
+    reachable DAG rather than a first-parent-only mainline. Reachable non-merge
+    commits are retained. A merge whose entity result equals any parent is
+    transparent; otherwise it is retained as a conflict-resolution edit and
+    churn/TMS are measured against the first parent. A side-parent path record
+    exposed after an explicit first-parent rename boundary is transparent
+    because it is not an edge in the currently tracked path segment.
+  file_renames:
+    detector: >-
+      Custom DAG-aware raw-tree edge walker whose rename candidates are proven
+      on first-parent tree edges, with Git lazy fetching disabled.
+      It accepts a unique exact blob-OID predecessor or bulk-materializes only
+      the bounded add/delete candidate OIDs (at most 2,048 per tree edge, read
+      in 128-object transport batches) and requires a bidirectionally
+      unique token-similarity match >=0.50 with >=0.01 runner-up margin. It never
+      calls git --follow or diffcore rename detection; ambiguity fails closed.
+    pure_rename_is_touch: false
+  entity_renames: >-
+    Ordinary continuation requires the identical qualified or simple entity
+    identity. Similarity may only disambiguate candidates with that identity.
+    A cross-name predecessor is permitted solely on an exact first-parent diff
+    edge, inside the exact hunk-mapped old line window, when it is the unique
+    best same-kind token match with similarity >=0.60 and margin >=0.05. The
+    score and margin are recorded; global cross-name search is forbidden.
+  shallow_repository_policy: >-
+    A shallow repository cannot establish a complete lifetime. Authoritative
+    metric cells are null with partial_shallow_history status.
+
+execution_equivalence:
+  production_history_mode: path-replay
+  repository_object_store_coordination: >-
+    Process extraction holds an exclusive advisory lease on
+    data/interim/repository_object_store_access.lock because missing historical
+    blobs may be fetched in bounded object-ID batches. A production launcher
+    owns one lease for all shard processes and passes the same open file
+    description explicitly; this preserves parallel shard execution while
+    preventing project inventory/index readers or a different blob-fetch writer
+    from racing the shared Git object stores. Stale unlocked lock files do not
+    block work. Legacy source-resolver locks are checked separately until those
+    pre-contract writers have exited.
+  path_replay_equivalence: >-
+    Synthetic cutoff, churn, author, alias, rename, deletion/reintroduction,
+    and merge tests must pass. On stratified real repositories, every touch
+    reported by the independent Git -L baseline must be present with identical
+    per-touch churn and statement values. Extra replay touches are permitted
+    only when their exact before/after entity blobs prove a physical change;
+    this captures documented Git -L range-following omissions rather than
+    weakening entity-history semantics.
+  persistent_path_cache: >-
+    Raw-v7 stream cache keys contain the exact repository namespace, full
+    cutoff, ancestry exclusion boundary, literal path, and cache schema
+    version. Records carry a canonical-payload SHA-256 and are atomically
+    published. They are reused only for the identical cutoff, exclusion
+    boundary, and path; reachability and timestamps never derive another
+    cutoff.
+  authoritative_entity_map: >-
+    When --entity-map is supplied, only selected_unique_exact faulty rows are
+    consumed. The complete file SHA-256 and byte size, entity byte span and
+    SHA-256, and derived line span must all match the exact Git observation
+    blob before the span can seed history. A mismatch yields null process
+    metrics with entity_map_validation_failed; it never falls back silently to
+    a name or snippet match. When an entity map is supplied, rows without a
+    selected_unique_exact entry receive null metrics and entity_map_not_exact.
+    Parser/name/snippet resolution exists only for validation runs that omit
+    --entity-map and is forbidden in canonical production.
+  shard_key: >-
+    All requests sharing the exact repository slug, faulty revision expression,
+    path, and language are assigned to the same shard. This also co-locates all
+    duplicate process request IDs and changes scheduling only, never history
+    eligibility.
+  observation_batch: >-
+    Co-located requests are executed by one worker so their exact observation
+    blob, parsed entity set, rename chain, and commit metadata can be reused.
+  cache_keys: >-
+    Blob cache keys are exact (revision,path); parser cache keys are exact
+    (language,path,SHA-256(content)); rename keys are exact (revision,path); and
+    line-history keys are exact (revision,path,start_line,end_line). No result
+    is reused across a differing cutoff, path, content, or entity span.
+  bounded_memory: >-
+    In-memory caches are bounded LRU caches. Eviction can only cause exact
+    recomputation and therefore cannot change a metric value.
+  checkpoints: >-
+    Each resumable unit contains one evidence row and every duplicate ledger row
+    for the same request/entity-map selection. The transaction binds the current
+    extractor script, metric contract, semantics, entity map, history mode, and
+    six semantic policies, and carries a SHA-256 over the complete evidence and
+    metric payload. Torn transactions are discarded and recomputed; complete
+    stale or modified transactions fail closed.
+
+churn:
+  line_unit: physical_line_without_line_ending
+  diff_algorithm: "Python difflib.SequenceMatcher, autojunk disabled"
+  entity_added_deleted: >-
+    Added and deleted physical lines in the before/after entity slices for each
+    entity-touching commit.
+  commit_added_deleted: >-
+    Added and deleted physical lines in the complete tracked-file before/after
+    slices for each entity-touching commit. Other files changed by the same Git
+    commit are intentionally excluded, matching the paper artifact's file diff.
+  codechurn_alias: >-
+    total/average/maximum code churn are exact compatibility aliases of their
+    method-churn counterparts and are validated for equality.
+  modified_statements: >-
+    Parse statements on both sides of each entity diff. Within one commit, union
+    all old statement spans intersecting non-equal opcodes and all new statement
+    spans intersecting non-equal opcodes, then count the maximum of the two
+    distinct-span cardinalities. A multi-line statement touched by several hunks
+    and an edited old/new statement are each counted once. Per-commit counts are
+    summed. If either side cannot be parsed, only TMS is null with
+    statement_parse_incomplete.
+
+source_bytes:
+  policy: >-
+    Git blobs are cached and hashed as raw bytes. Byte-span validation operates
+    on those bytes. UTF-8 surrogateescape supplies only a reversible parser/text
+    view; invalid UTF-8 bytes are never replaced or ignored.
+
+bug_fix_classifier:
+  version: "bug-message-v1"
+  positive_regex: >-
+    (?i)\b(fix(?:e[ds]?|ing)?|bug(?:s|fix(?:es|ed)?)?|issue|error|crash|problem|fail(?:ed|ure|ing)?|defect|patch|correct(?:ed|ion|ive)?)\b
+  refactor_regex: >-
+    (?i)\b(refactor(?:ing|ed)?|rename(?:d|s|ing)?|move[ds]?|moving|reorgani[sz](?:e|ed|ing|ation)|restructur(?:e|ed|ing)|clean[ -]?up|reformat(?:ted|ting)?|rewrite|rewor(?:k|ked|king))\b
+  policy: >-
+    A positive token is required. A message that also has a refactor token is
+    excluded only when its positive evidence is limited to generic fix, patch,
+    or correct wording; explicit bug, issue, error, crash, problem, failure, or
+    defect evidence remains a bug fix.
+
+authors:
+  identity_timestamp: observation_revision
+  mailmap: >-
+    Read .mailmap from the observation commit, not the worktree. Apply standard
+    email and name/email aliases, preserve raw-to-canonical evidence, normalize
+    email and names with Unicode NFKC plus case folding, and prefer canonical
+    email as the identity key.
+  avg_commits_per_author: "total_commits / distinct_authors; null for zero authors"
+  avg_code_churn_per_author: "total_method_churn / distinct_authors; null for zero authors"
+  released_acca_sensitivity: >-
+    process_avg_code_churn_per_author_released = total_commit_churn / total_commits,
+    matching the released Python analyzer's misnamed emitted feature. It is a
+    separately statused sensitivity field and never replaces authoritative ACCA.
+
+developer_experience:
+  aggregation: "unweighted mean of per-author scores rounded to three decimals"
+  commit_score: "min(author_commits / (2 * mean_commits_per_author), 1)"
+  period_score: "(floor((last_touch-first_touch)/86400)+1) / max(age_days, 1)"
+  recency_score: "1 - floor((observation_time-last_touch)/86400) / (max(age_days,1)*0.5)"
+  method_churn_score: >-
+    min((author_method_churn/author_commits) /
+    (total_method_churn/total_commits), 1), with zero denominator mapped to 0
+  commit_churn_score: >-
+    min((author_file_churn/author_commits) /
+    (total_file_churn/total_commits), 1), with zero denominator mapped to 0
+  weighted_score: >-
+    clip(0.3*commit_score + 0.2*period_score + 0.2*recency_score +
+    0.2*method_churn_score + 0.1*commit_churn_score, 0, 1)
+
+statuses:
+  ok: "All history and all 25 process metrics are complete."
+  ok_statement_metric_unavailable: "All metrics except total_modified_statements are complete."
+  ok_author_metrics_unavailable: >-
+    History and churn are complete, but unsupported .mailmap syntax prevents
+    authoritative identity-dependent developer metrics.
+  missing_repository: "No valid local repository was mapped; no metrics are emitted."
+  invalid_observation_revision: "The ledger revision does not resolve to a commit."
+  invalid_path: "The ledger path is empty, unsafe, or absent at the observation commit."
+  entity_not_found: "The target entity cannot be resolved uniquely at the cutoff."
+  entity_map_validation_failed: >-
+    The selected static entity file/span/hash did not validate against the exact
+    Git observation blob; no history or partial metric values are emitted.
+  entity_map_not_exact: >-
+    The dense canonical faulty source map has no selected_unique_exact entity
+    for this row. All process metrics are null; name/snippet fallback is forbidden.
+  partial_shallow_history: "The repository is shallow, so lifetime metrics are null."
+  line_history_failed: "Git line-history traversal failed; partial values are not emitted."
+  history_blob_fetch_failed: >-
+    One or more promised historical blobs could not be materialized in a bounded
+    repository object-ID fetch; no partial values are emitted.
+  history_resolution_failed: "At least one reported entity-touch commit could not be resolved."
+  extractor_exception: "An unexpected extractor failure was captured; no partial metrics are emitted."

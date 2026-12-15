@@ -1,0 +1,94 @@
+{
+  "decision_sufficiency": {
+    "estimate": 0.9825,
+    "successes": 393,
+    "total": 400,
+    "wilson_95_percent": [
+      0.964322927074442,
+      0.991497708892962
+    ]
+  },
+  "descriptive_breakdown": {
+    "by_language": {
+      "cpp": {
+        "decision_sufficient": 124,
+        "n": 127,
+        "outcomes": {
+          "complete": 123,
+          "insufficient": 3,
+          "sufficient_but_partial": 1
+        }
+      },
+      "java": {
+        "decision_sufficient": 145,
+        "n": 149,
+        "outcomes": {
+          "complete": 145,
+          "insufficient": 4
+        }
+      },
+      "python": {
+        "decision_sufficient": 124,
+        "n": 124,
+        "outcomes": {
+          "complete": 124
+        }
+      }
+    },
+    "by_residuality": {
+      "non_residual": {
+        "decision_sufficient": 304,
+        "n": 309,
+        "outcomes": {
+          "complete": 303,
+          "insufficient": 5,
+          "sufficient_but_partial": 1
+        }
+      },
+      "residual": {
+        "decision_sufficient": 89,
+        "n": 91,
+        "outcomes": {
+          "complete": 89,
+          "insufficient": 2
+        }
+      }
+    }
+  },
+  "manifest": {
+    "path": "semantic_packet_reaudit_iid400/sample_manifest.json",
+    "sha256": "6b26e084c514f195deab4533a0f3afb455b57cc8902d23d684f4713e81dde6b5"
+  },
+  "predeclared_adequacy_rule_met": true,
+  "protocol": "decision-scoped-v2",
+  "review": {
+    "confidence": {
+      "high": 397,
+      "medium": 3
+    },
+    "manual_codes_path": "semantic_packet_reaudit_iid400/manual_review_codes.json",
+    "manual_codes_sha256": "3f4a0c2196227b20afcd255cc99313f0017f5de4e0c3fc6b3a9a1ff9d23cf243",
+    "outcomes": {
+      "complete": 392,
+      "insufficient": 7,
+      "sufficient_but_partial": 1
+    },
+    "path": "semantic_packet_reaudit_iid400/review.tsv",
+    "sha256": "c87e0fdf66fc958b409cf5a39a8b97c72870e30e37566464fa43bdb405382538"
+  },
+  "sample": {
+    "n": 400,
+    "path": "semantic_packet_reaudit_iid400/sample_400.jsonl",
+    "sha256": "0a4d6a4573cedf33c28bc451049ce1af22ab9cd893a0ce66bb84eab7023d9e3b"
+  },
+  "schema": "manual-semantic-packet-audit-report-v1",
+  "semantic_completeness": {
+    "estimate": 0.98,
+    "successes": 392,
+    "total": 400,
+    "wilson_95_percent": [
+      0.96103658423074,
+      0.9898316132083353
+    ]
+  }
+}

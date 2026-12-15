@@ -1,0 +1,65 @@
+{
+  "balanced_training": {
+    "components": 1413,
+    "n": 2476,
+    "nr": 1238,
+    "projects": 59,
+    "r": 1238,
+    "residual_fraction": 0.5
+  },
+  "cohort": {
+    "components": 31531,
+    "n": 68850,
+    "nr": 65943,
+    "projects": 368,
+    "r": 2907,
+    "residual_fraction": 0.042222222222222223
+  },
+  "complete": true,
+  "duration_seconds": 7.50542562128976,
+  "external_excluded": 22,
+  "feature_count": 19,
+  "feature_view": "product_metrics_and_four_product_ratios",
+  "folds": 5,
+  "full_training": {
+    "components": 25234,
+    "n": 55080,
+    "nr": 52755,
+    "projects": 359,
+    "r": 2325,
+    "residual_fraction": 0.042211328976034856
+  },
+  "language": "java",
+  "model": "xgb_d6",
+  "model_seed": 20260910,
+  "outputs": {
+    "membership.parquet": "6cfb09636bc993a5eea04396b6a93d0be0692a00bc8c6e3cf8ba8573be719d06",
+    "results.json": "9a88a0a7de5c9cb2782631bfe3fa698a39367fdac4043edd2b3c67724d22711b",
+    "test_predictions.parquet": "cfa5c0297181357798d2962afe10aa64931f9fef9ac9f0c1493ef57f042a8745"
+  },
+  "overlap": {
+    "event": 0,
+    "faulty_code_sha256": 0,
+    "row_id": 0
+  },
+  "parameters": {
+    "family": "xgb",
+    "learning_rate": 0.04,
+    "max_depth": 6,
+    "min_child_weight": 5,
+    "n_estimators": 700,
+    "reg_lambda": 10
+  },
+  "sampling_seed": 20260906,
+  "split_seed": 20261009,
+  "test": {
+    "components": 6297,
+    "n": 13770,
+    "nr": 13188,
+    "projects": 271,
+    "r": 582,
+    "residual_fraction": 0.04226579520697168
+  },
+  "test_fold": 0,
+  "threshold": 0.5
+}

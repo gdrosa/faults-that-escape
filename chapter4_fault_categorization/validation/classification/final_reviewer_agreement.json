@@ -1,0 +1,28 @@
+{
+  "schema": "post-remediation-two-reviewer-agreement-v1",
+  "interpretation": "pre-adjudication process reliability, not campaign accuracy",
+  "sample": {
+    "path": "consensus_remediation/validation_sample_400.jsonl",
+    "sha256": "b95dfee4198e2b48c258b83b373eab7d7b08919a1973455fbe06ca5bceeb7303",
+    "n": 400
+  },
+  "reviewer_a": {
+    "path": "consensus_remediation/final_reviewer_a.jsonl",
+    "sha256": "b42f6c87f8f2ff6656c27b1224a73b92712623e650bf80a68acdd3a0e4507205"
+  },
+  "reviewer_b": {
+    "path": "consensus_remediation/final_reviewer_b.jsonl",
+    "sha256": "21aa01ebb2793e45b3fd434f1879edd735bfadb43513cba3fca090f206cd23d0"
+  },
+  "fault_type": {
+    "n": 400,
+    "matches": 348,
+    "disagreements": 52,
+    "raw_agreement": 0.87,
+    "cohen_kappa": 0.8451816510483733,
+    "wilson_95_interval": [
+      0.8334921544792615,
+      0.8994687477133592
+    ]
+  }
+}

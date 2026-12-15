@@ -1,0 +1,48 @@
+% Each cell is residual count (column %) above non-residual count (column %).
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mechanism & C/C++ & Java & Python & All \\
+\midrule
+Algorithm/logic
+ & \shortstack{R: 90 (26.4)\\NR: 119 (21.1)}
+ & \shortstack{R: 131 (25.5)\\NR: 79 (16.2)}
+ & \shortstack{R: 378 (42.3)\\NR: 163 (27.4)}
+ & \shortstack{R: 599 (34.3)\\NR: 361 (22.0)} \\
+State/resource
+ & \shortstack{R: 70 (20.5)\\NR: 176 (31.3)}
+ & \shortstack{R: 109 (21.2)\\NR: 105 (21.6)}
+ & \shortstack{R: 139 (15.6)\\NR: 72 (12.1)}
+ & \shortstack{R: 318 (18.2)\\NR: 353 (21.5)} \\
+Interface/contract
+ & \shortstack{R: 97 (28.4)\\NR: 136 (24.2)}
+ & \shortstack{R: 139 (27.0)\\NR: 148 (30.4)}
+ & \shortstack{R: 197 (22.1)\\NR: 189 (31.8)}
+ & \shortstack{R: 433 (24.8)\\NR: 473 (28.8)} \\
+Checking/validation
+ & \shortstack{R: 57 (16.7)\\NR: 77 (13.7)}
+ & \shortstack{R: 64 (12.5)\\NR: 72 (14.8)}
+ & \shortstack{R: 111 (12.4)\\NR: 140 (23.6)}
+ & \shortstack{R: 232 (13.3)\\NR: 289 (17.6)} \\
+Concurrency/ordering
+ & \shortstack{R: 21 (6.2)\\NR: 47 (8.3)}
+ & \shortstack{R: 53 (10.3)\\NR: 73 (15.0)}
+ & \shortstack{R: 0 (0.0)\\NR: 18 (3.0)}
+ & \shortstack{R: 74 (4.2)\\NR: 138 (8.4)} \\
+Structure/capability
+ & \shortstack{R: 6 (1.8)\\NR: 8 (1.4)}
+ & \shortstack{R: 18 (3.5)\\NR: 10 (2.1)}
+ & \shortstack{R: 68 (7.6)\\NR: 12 (2.0)}
+ & \shortstack{R: 92 (5.3)\\NR: 30 (1.8)} \\
+\midrule
+Typed commits
+ & \shortstack{R: 341\\NR: 563}
+ & \shortstack{R: 514\\NR: 487}
+ & \shortstack{R: 893\\NR: 594}
+ & \shortstack{R: 1,748\\NR: 1,644} \\
+\bottomrule
+\end{tabular}
+\normalsize
+\renewcommand{\arraystretch}{1.0}

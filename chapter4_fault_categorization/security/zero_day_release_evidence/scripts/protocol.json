@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-10-12T15:23:12.329130+00:00",
+  "cutoff": "2026-10-12",
+  "candidates": 472,
+  "projectzero_cves": 411,
+  "original_dessert_cves": 68,
+  "overlap": 7,
+  "selection": "All valid CVE rows in the All worksheet with no future known patch date, plus the fixed original 68 CVEs",
+  "zero_day_provenance": "DESSERT source assertion and/or membership of the primary Google Project Zero in-the-wild tracker; kept distinct per case",
+  "admission": "Zero-day provenance plus an existing frozen NVD versioned vulnerable CPE, a new non-negated versioned vulnerable NVD CPE, or a separately documented primary-source version statement",
+  "primary_supplement": "CVE-2021-1048: upstream stable-version ranges explicitly documented by Google Project Zero; no inference of specific Android firmware versions",
+  "non_admission": "A CVE, exploitation flag, vulnerable product without version evidence, or patch commit alone does not establish admission",
+  "unit": "Unique CVE; code-recovery observations are a separate layer and do not multiply the CVE count",
+  "invariants": "No released taxonomy, residuality or prediction labels are changed; no enrichment estimate is recomputed from this externally selected positive collection",
+  "input_sha256": {
+    "material/experiments/security_release_expansion_20261012/expand_release_evidence.py": "a78a2597df59c379fe0ef0f3f66c4d5471fb2ed8eb4c877d24eb9643a024666c",
+    "material/experiments/security_release_expansion_20261012/inputs/projectzero_tracker.xlsx": "68510c432c0fae704de0133c530eaeb70f435ee2fcc2e65bafccc4a9f37508f4",
+    "material/experiments/security_release_expansion_20261012/inputs/candidates.csv": "ddcc5fe11a017a64d1f6f1d79a5fceb28211f3909d921a4faa40fe8aa2132d5a",
+    "residual-taxonomy-labeling/security_subclass/nvd_lifecycle_overlay.csv": "1a3ada69dd1d4e629a0bcf33cdd7de466d665ca238baebf27cee1af5e0891aef",
+    "residual-taxonomy-labeling/security_subclass/nvd_affected_version_evidence.csv": "02dbcbfdfc183f40f40785a82dc56899befe8d0fabffe964c2b63f5eb0f2b958",
+    "residual-taxonomy-labeling/security_subclass/nvd_lifecycle_snapshot.json": "d3d1e7a93fb80d210d100e55b63cd7d1feb78aea2e7da40e742b8f6023424419",
+    "material/datasets/zeroday/cpp/zeroday_cpp.csv": "d8cde41fedaee48d1e0035e6cb722b953fa09bcb92874c722f829b0039d1525e",
+    "material/datasets/zeroday/cpp/zeroday_cpp.parquet": "e8d8b261da8484b1bbf8031702dcc1c1b5ab0f0a5b0934f61536ae175f66462c",
+    "material/datasets/zeroday/java/zeroday_java.parquet": "5ad2ca51d7d3463f3863e75838e49dd9cd0da397abc5a873a1aacb2af39cb47f",
+    "material/datasets/zeroday/python/zeroday_python.parquet": "382417a7ed5af8662bb92538f3496112468b10400f08dfac9a8d358b2b005420"
+  },
+  "original_nvd_confirmed": 65,
+  "original_nvd_coverage_denominator": 68,
+  "scope": "Evidence expansion, not representative prevalence estimation or a statistical equivalence test"
+}

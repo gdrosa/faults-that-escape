@@ -1,0 +1,73 @@
+{
+  "schema": "frozen-balanced-consensus-remediated-ledger-v1",
+  "frozen_at_utc": "2026-08-08T14:03:18.748783+00:00",
+  "campaign_frozen_before_final_validation_sampling": true,
+  "pilot_used_only_for_protocol_development": true,
+  "inputs": {
+    "source_prepare_manifest": {
+      "path": "remediation_iid400/prepare_manifest.json",
+      "sha256": "b175d86d7dd9d3e058b2d4edb145e058e4f9133545e68b9de9120e87fd3d8712"
+    },
+    "consensus_prepare_manifest": {
+      "path": "consensus_remediation/prepare_manifest.json",
+      "sha256": "aae0c1f45e43e5e9d92c07098e4b4eb31c6ea3f628cc32c6c790e9e672bf9580"
+    },
+    "pass_agreement_manifest": {
+      "path": "consensus_remediation/pass_agreement_manifest.json",
+      "sha256": "f3a2cb54c8dcf2e64a957491b302c53ad5712ec7e5519f9aa2542db5658af5dc"
+    },
+    "codebook": {
+      "path": "codebook.json",
+      "sha256": "cedda9133171b84ba5b33ad91835737d8d5d5422f020e9ecda9093b90d91036a"
+    }
+  },
+  "consensus": {
+    "text_records": 4568,
+    "pass_agreements": 3541,
+    "pass_disagreements_adjudicated": 1027,
+    "unresolved": 0,
+    "second_pass_tree_sha256": "4034c3bc4c5e761e4e7d5cab4310b8c452c721e5e99cbe91b42716183fcb86c8",
+    "adjudication_tree_sha256": "5dfd96e470e2e3206b8027699aeae6101f7aedfcb932ce6c218c94013cc219a6"
+  },
+  "preservation": {
+    "inherited_residuality_modified": false,
+    "security_labels_preserved": 5568,
+    "pyresbugs_odc_labels_mechanically_verified_and_preserved": 1000,
+    "protected_fields_sha256_before": "5e29bd6719f394e64051cc849ae0d134749ae2036f8d19e97e0800e73e1865d8",
+    "protected_fields_sha256_after": "5e29bd6719f394e64051cc849ae0d134749ae2036f8d19e97e0800e73e1865d8"
+  },
+  "population": {
+    "n": 5568,
+    "strata": {
+      "residual:cpp": 568,
+      "non_residual:cpp": 1000,
+      "residual:java": 1000,
+      "non_residual:java": 1000,
+      "residual:python": 1000,
+      "non_residual:python": 1000
+    },
+    "mechanism_routes": {
+      "independent_text_classification": 4568,
+      "pyresbugs_odc_crosswalk": 1000
+    },
+    "fault_type_distribution": {
+      "algorithm_or_logic": 960,
+      "checking_or_validation": 521,
+      "concurrency_or_ordering": 212,
+      "interface_or_contract": 906,
+      "not_a_fault": 1278,
+      "state_or_resource_management": 671,
+      "structure_or_capability": 122,
+      "unknown": 898
+    },
+    "security_distribution": {
+      "not_reported_as_security": 5360,
+      "security_relevant": 100,
+      "unknown": 108
+    }
+  },
+  "ledger": {
+    "path": "consensus_remediation/frozen_remediated_ledger.jsonl",
+    "sha256": "706afb8eb7191806938ef8971eb4b8f64627fc7b6b2f750c70c1404f7b9e666d"
+  }
+}

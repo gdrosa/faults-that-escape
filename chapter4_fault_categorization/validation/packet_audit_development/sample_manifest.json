@@ -1,0 +1,61 @@
+{
+  "estimands": {
+    "decision_sufficiency": "proportion that retain enough information to support the same decisions and confidence as the complete admissible evidence",
+    "semantic_completeness": "proportion of classifier evidence packets that retain all non-redundant information relevant to fault type, security, scope, ambiguity, or abstention"
+  },
+  "inputs": {
+    "evidence": {
+      "path": "data/evidence_augmented.jsonl",
+      "sha256": "564752ed27d902ad4c9a8cdab7594b129f73a3ea1af0077ba0c3fa8aadbb9408"
+    },
+    "prompts": {
+      "path": "data/prompts_augmented.jsonl",
+      "sha256": "7bd82f3aa3d9cfa687dc108e27eb792eb7d79d4890f5826d10a98d78dd511f5c"
+    }
+  },
+  "outputs": {
+    "review_template_at_sampling": {
+      "path": "semantic_packet_audit_iid400/review.tsv",
+      "sha256": "0ed8a9f877ce455238f987236d8b46c6fdaab8c7ed361f9b809a750ab04567a4"
+    },
+    "sample": {
+      "path": "semantic_packet_audit_iid400/sample_400.jsonl",
+      "sha256": "fa965936f710e5bdb6df954700a8fdf199620ed8b228031655c721f076185b48"
+    }
+  },
+  "predeclared_adequacy_rule": {
+    "decision_sufficiency_point_estimate_at_least": 0.95,
+    "decision_sufficiency_wilson_lower_bound_at_least": 0.9
+  },
+  "rubric": {
+    "complete": "all non-redundant decision-relevant information is retained",
+    "decision_sufficient": "complete or sufficient_but_partial",
+    "insufficient": "an omission can change a decision, confidence, primary scope, or abstention",
+    "sufficient_but_partial": "relevant context is omitted but the same decisions and confidence remain supported"
+  },
+  "sampling": {
+    "design": "uniform simple random sample without replacement",
+    "population_n": 22493,
+    "requested_facets": {
+      "fault_type+security": 350,
+      "security": 50
+    },
+    "sample_n": 400,
+    "sampling_fraction": 0.017783310363224114,
+    "seed_fixed_before_draw": 2026081101,
+    "strata": {
+      "non_residual:cpp": 127,
+      "non_residual:java": 136,
+      "non_residual:python": 61,
+      "residual:cpp": 10,
+      "residual:java": 16,
+      "residual:python": 50
+    },
+    "worst_case_95_percent_margin_with_fpc": 0.04856254164230019
+  },
+  "schema": "manual-semantic-packet-audit-srswor-v1",
+  "scope": {
+    "excluded": "unknown-lifecycle records and deterministic ODC records with no classifier evidence packet",
+    "included": "residual and non-residual commit-level records with a non-empty classifier request"
+  }
+}

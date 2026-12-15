@@ -1,0 +1,10 @@
+language,residuality,label_status,observations,released_rows
+cpp,conflict,conflicting_source_labels,6,18
+cpp,non_residual,resolved_label,1633,1638
+cpp,residual,resolved_label,2411,4451
+cpp,unknown,unresolved_label,64539,68339
+java,non_residual,resolved_label,70250,70360
+java,residual,resolved_label,3055,3097
+java,unknown,unresolved_label,2290,2416
+python,non_residual,resolved_label,134219,134230
+python,residual,resolved_label,5287,5290

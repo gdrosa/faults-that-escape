@@ -1,0 +1,145 @@
+{
+  "inputs_sha256": {
+    "/home/giuseppe/characterization/repro_outputs/fullpop_characterization_analysis/pca_summary.csv": "563b614a6f23167636fdee86740b450de6603e00c93485eb239cdc9c8b132d03",
+    "/home/giuseppe/characterization/repro_outputs/fullpop_characterization_analysis/distribution_comparisons.csv": "8131be4bbfe7662e28aea4a9bd01fdc440c44f607fc6e4311fa4a26a2b437162",
+    "/home/giuseppe/characterization/repro_outputs/entropy_faulty_cv_chapter4_exact_dedup/entropy_summary.csv": "59e54c5004b56f921839ba3c19d55735197c275f9e932603acaafcf45d012bda",
+    "/home/giuseppe/characterization/repro_outputs/rq4_project_represented_20260910/report_v1/results.json": "8a802bc02b86e69b50afb22e2944d9f3f5ab9b94a86fb0179075479004471e49",
+    "/home/giuseppe/characterization/repro_outputs/rq4_project_represented_20260910/data_v1/audit.json": "20519576f79b9811621f80a679f2841a20355f796bb5d9708637dd6e6760fe66",
+    "/home/giuseppe/characterization/repro_outputs/rq4_project_represented_20260910/report_v1/provenance_audit.json": "4260344947537fe5c6a65341b24815406b110eb3eadbd3de029389ed3a4062b8",
+    "/home/giuseppe/characterization/repro_outputs/fixed_samples/C_CPP/PRE_RELEASE.csv": "e345e4411e5d405ac26b3f0bbc8bfc6369ac344adde837bc279e01a3394a20b6",
+    "/home/giuseppe/characterization/repro_outputs/fixed_samples/C_CPP/POST_RELEASE.csv": "0c3b05d2ed593e5250dcb2b07a80ec01e40999ed9f75f3680169293324b000e7",
+    "/home/giuseppe/characterization/repro_outputs/fixed_samples/JAVA/PRE_RELEASE.csv": "06391cd45f6669bc32c35ffe543a48488baf41b96adfd072df0ea6b5634b6f9a",
+    "/home/giuseppe/characterization/repro_outputs/fixed_samples/JAVA/POST_RELEASE.csv": "f9a384e8936e43d7f6940ec55bf706091d6f9da98d1c18df0e75722f7495849f",
+    "/home/giuseppe/characterization/python_analysis/python_effort_complexity.jsonl": "927dabd04be219f26a148501f0eeae46cd3bbe475847e6a1bb4b64c9a5f81d98",
+    "/home/giuseppe/characterization/repro_outputs/rq4_project_represented_20260910/final_v1/grid_cpp.csv": "2025c164b10379bd526b7beaf92663dedb196755aa71bca88882d1f2883dd32a",
+    "/home/giuseppe/characterization/repro_outputs/rq4_project_represented_20260910/final_v1/grid_java.csv": "2bac7e9046a00284990fe7c3f9b23af925d501828d5ba78750872a23d8e58665",
+    "/home/giuseppe/characterization/repro_outputs/rq4_project_represented_20260910/final_v1/grid_python.csv": "2d41222ece44b5e26b8402e6d0830299f392ffbc6f424ae26cd5f5d3f7082d15",
+    "/home/giuseppe/characterization/repro_outputs/rq4_improvement_20260906/results.csv": "74fdbc2b1f2deaa879b8f60f91ac4b7951354eb10aee09509a173cbadc100c4e",
+    "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/results/models/metrics.csv": "4657730f6831e11312c93de599bb27542a4a00e946e8d04849c0a916214eead9"
+  },
+  "correction_statistics": [
+    {
+      "language": "cpp",
+      "class": "NR",
+      "n": 4010,
+      "mean_abs_change": [
+        4.055860349127182,
+        0.5371571072319202,
+        4492.790063822067
+      ]
+    },
+    {
+      "language": "cpp",
+      "class": "R",
+      "n": 4010,
+      "mean_abs_change": [
+        2.2017456359102243,
+        0.27281795511221946,
+        2791.663128870074
+      ]
+    },
+    {
+      "language": "java",
+      "class": "NR",
+      "n": 3089,
+      "mean_abs_change": [
+        3.650372288766591,
+        0.5360958238912269,
+        2125.5667705838177
+      ]
+    },
+    {
+      "language": "java",
+      "class": "R",
+      "n": 3089,
+      "mean_abs_change": [
+        2.2292003884752347,
+        0.27549368727743606,
+        1192.05363525752
+      ]
+    },
+    {
+      "language": "python",
+      "class": "NR",
+      "n": 94,
+      "mean_abs_change": [
+        3.1914893617021276,
+        0.5638297872340425,
+        990.1120074761301
+      ]
+    },
+    {
+      "language": "python",
+      "class": "R",
+      "n": 120,
+      "mean_abs_change": [
+        23.283333333333335,
+        1.6,
+        11239.21383523317
+      ]
+    }
+  ],
+  "selected_views": {
+    "cpp": {
+      "metrics": [
+        0.6813725490196079,
+        0.7850746268656716,
+        0.7295423023578363,
+        0.555956678700361
+      ],
+      "metrics+embed": [
+        0.6274509803921569,
+        0.6925373134328359,
+        0.6705202312138728,
+        0.5487364620938628
+      ],
+      "metrics_noentropy": [
+        0.6633986928104575,
+        0.755223880597015,
+        0.7106741573033708,
+        0.5523465703971119
+      ]
+    },
+    "java": {
+      "metrics": [
+        0.725925925925926,
+        0.7306273062730627,
+        0.7279411764705882,
+        0.7211895910780669
+      ],
+      "metrics+embed": [
+        0.7611111111111111,
+        0.7749077490774908,
+        0.7650273224043715,
+        0.7472118959107806
+      ],
+      "metrics_noentropy": [
+        0.725925925925926,
+        0.8118081180811808,
+        0.7482993197278912,
+        0.6394052044609665
+      ]
+    },
+    "python": {
+      "metrics": [
+        0.8267651888341544,
+        0.8172413793103448,
+        0.817946505608283,
+        0.835423197492163
+      ],
+      "metrics+embed": [
+        0.8866995073891626,
+        0.8896551724137931,
+        0.882051282051282,
+        0.8840125391849529
+      ],
+      "metrics_noentropy": [
+        0.7660098522167488,
+        0.746551724137931,
+        0.7523892267593397,
+        0.7836990595611285
+      ]
+    }
+  },
+  "note": "Artifact replay and rendering only; no refitting or relabeling."
+}

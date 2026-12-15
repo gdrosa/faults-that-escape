@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-10-12T15:33:41.547383+00:00",
+  "phase": "Systematic follow-up of every v1 unresolved case",
+  "cves": [
+    "CVE-2014-8509",
+    "CVE-2015-5685",
+    "CVE-2015-6175",
+    "CVE-2020-11261",
+    "CVE-2021-1732",
+    "CVE-2021-1905",
+    "CVE-2021-1906",
+    "CVE-2021-28310",
+    "CVE-2021-39793",
+    "CVE-2023-33063",
+    "CVE-2023-33106",
+    "CVE-2023-33107",
+    "CVE-2024-29745",
+    "CVE-2024-32896",
+    "CVE-2024-43047",
+    "CVE-2024-44068",
+    "CVE-2025-21479",
+    "CVE-2025-21480",
+    "CVE-2025-27038",
+    "CVE-2026-21385"
+  ],
+  "cve_count": 20,
+  "rule": "Published official CNA record with status affected and a concrete numeric version or explicit numeric upper bound; no wildcard, unspecified, product-only or hardware-model inference",
+  "source": "Official CVE List V5 publisher CNA container; ADP containers are not used for admission",
+  "interpretation": "Additional affected-version documentary evidence, with a source different from the NVD configurations",
+  "input_sha256": {
+    "script": "372cccbe3d42270b0ffe718b85672ae97ce4a104bd79652de826b15a06fda2d8",
+    "catalogue": "4f55aebf043382527037fb31b7d1e1007ecd25fe8ecb4eb401498c7012567429",
+    "evidence": "bbc7311995590b879a6e4f591c2c31a04d9598867d7687c0b311f991427ed872"
+  }
+}

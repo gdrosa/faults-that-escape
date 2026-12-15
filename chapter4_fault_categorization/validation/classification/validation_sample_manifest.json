@@ -1,0 +1,56 @@
+{
+  "schema": "fresh-post-remediation-srs-validation-v1",
+  "selection_order": "remediated ledger frozen and hashed before sampling",
+  "remediated_manifest": {
+    "path": "consensus_remediation/remediated_manifest.json",
+    "sha256": "11077f21cd3afca354c4c596a275409197e73789f09e778675002dcd59ba7d2a"
+  },
+  "frozen_ledger": {
+    "path": "consensus_remediation/frozen_remediated_ledger.jsonl",
+    "sha256": "706afb8eb7191806938ef8971eb4b8f64627fc7b6b2f750c70c1404f7b9e666d"
+  },
+  "sampling": {
+    "design": "uniform simple random sample without replacement",
+    "seed_fixed_before_draw": 2026080804,
+    "target_ledger_n": 5568,
+    "population_n": 5168,
+    "sample_n": 400,
+    "sampling_fraction": 0.07739938080495357,
+    "duplicate_record_ids": 0,
+    "overlap_with_excluded_ids": 0,
+    "strata": {
+      "non_residual:cpp": 73,
+      "non_residual:java": 70,
+      "non_residual:python": 61,
+      "residual:cpp": 46,
+      "residual:java": 76,
+      "residual:python": 74
+    }
+  },
+  "development_exclusion": {
+    "path": "remediation_iid400/validation_sample_400.jsonl",
+    "sha256": "0234337fa582eecbe36f0acdf7f20af96619b2a06a0d4cf4900801ea6a63da86",
+    "n": 400,
+    "reason": "previously scored pilot records reserved for protocol development"
+  },
+  "precision": {
+    "confidence_level": 0.95,
+    "worst_case_two_sided_margin_with_fpc": 0.04706921899859092
+  },
+  "blindness": {
+    "sample_contains_campaign_labels": false,
+    "reviewers_see_each_other": false
+  },
+  "sample": {
+    "path": "consensus_remediation/validation_sample_400.jsonl",
+    "sha256": "b95dfee4198e2b48c258b83b373eab7d7b08919a1973455fbe06ca5bceeb7303"
+  },
+  "system": {
+    "path": "consensus_remediation/validation_system.txt",
+    "sha256": "4cfdc732d2ac85b5e428cd842a1c14f1a7db6729e4f22c4c5eb99ce2c70f1569"
+  },
+  "batches": {
+    "path": "consensus_remediation/validation_batches/manifest.json",
+    "sha256": "11fa57c6940c198fd13de5e963ef977afd5395d033f265291d5fc6a7f9ff21fe"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "accuracy": 0.8932676518883416,
+    "f1": 0.888507718696398,
+    "model": "hist_31",
+    "policy": "corrected",
+    "precision": 0.8839590443686007,
+    "recall": 0.8931034482758621,
+    "roc_auc": 0.9632985623175874,
+    "specificity": 0.8934169278996865,
+    "view": "metrics+embed"
+  },
+  {
+    "accuracy": 0.8981937602627258,
+    "f1": 0.8938356164383562,
+    "model": "xgb_d6",
+    "policy": "corrected",
+    "precision": 0.8877551020408163,
+    "recall": 0.9,
+    "roc_auc": 0.962063560696141,
+    "specificity": 0.896551724137931,
+    "view": "metrics+embed"
+  },
+  {
+    "accuracy": 0.7733990147783252,
+    "f1": 0.7628865979381443,
+    "model": "svm_c10_scale",
+    "policy": "corrected",
+    "precision": 0.7602739726027398,
+    "recall": 0.7655172413793103,
+    "roc_auc": 0.8482623500162144,
+    "specificity": 0.780564263322884,
+    "view": "metrics_noentropy"
+  },
+  {
+    "accuracy": 0.7824302134646962,
+    "f1": 0.7689625108979947,
+    "model": "svm_c10_scale",
+    "policy": "corrected",
+    "precision": 0.7777777777777778,
+    "recall": 0.7603448275862069,
+    "roc_auc": 0.8513809317911578,
+    "specificity": 0.8025078369905956,
+    "view": "metrics"
+  },
+  {
+    "accuracy": 0.8940886699507389,
+    "f1": 0.8900255754475703,
+    "model": "hist_31",
+    "policy": "replay",
+    "precision": 0.8802698145025295,
+    "recall": 0.9,
+    "roc_auc": 0.9639849745973408,
+    "specificity": 0.8887147335423198,
+    "view": "metrics+embed"
+  }
+]

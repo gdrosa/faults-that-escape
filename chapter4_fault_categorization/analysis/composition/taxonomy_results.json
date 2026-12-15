@@ -1,0 +1,359 @@
+{
+  "schema": "frozen-taxonomy-analysis-v1",
+  "unit": "distinct fixing commit",
+  "population_manifest": {
+    "path": "consensus_remediation/remediated_manifest.json",
+    "sha256": "11077f21cd3afca354c4c596a275409197e73789f09e778675002dcd59ba7d2a"
+  },
+  "ledger": {
+    "path": "consensus_remediation/frozen_remediated_ledger.jsonl",
+    "sha256": "706afb8eb7191806938ef8971eb4b8f64627fc7b6b2f750c70c1404f7b9e666d",
+    "n": 5568
+  },
+  "unknown_residuality_excluded_from_contrasts": 0,
+  "mechanism": {
+    "labels": [
+      "algorithm_or_logic",
+      "state_or_resource_management",
+      "interface_or_contract",
+      "checking_or_validation",
+      "concurrency_or_ordering",
+      "structure_or_capability"
+    ],
+    "tests": {
+      "cpp": {
+        "table": [
+          [
+            90,
+            70,
+            97,
+            57,
+            21,
+            6
+          ],
+          [
+            119,
+            176,
+            136,
+            77,
+            47,
+            8
+          ]
+        ],
+        "n_residual": 341,
+        "n_non_residual": 563,
+        "chi_square": 15.878469311100947,
+        "degrees_of_freedom": 5,
+        "raw_p": 0.007199752404365174,
+        "cramers_v": 0.13253180162317021,
+        "minimum_expected_cell": 5.280973451327434,
+        "holm_p": 0.007199752404365174
+      },
+      "java": {
+        "table": [
+          [
+            131,
+            109,
+            139,
+            64,
+            53,
+            18
+          ],
+          [
+            79,
+            105,
+            148,
+            72,
+            73,
+            10
+          ]
+        ],
+        "n_residual": 514,
+        "n_non_residual": 487,
+        "chi_square": 18.44924340356639,
+        "degrees_of_freedom": 5,
+        "raw_p": 0.0024330086342248935,
+        "cramers_v": 0.1357601288706497,
+        "minimum_expected_cell": 13.622377622377622,
+        "holm_p": 0.004866017268449787
+      },
+      "python": {
+        "table": [
+          [
+            378,
+            139,
+            197,
+            111,
+            0,
+            68
+          ],
+          [
+            163,
+            72,
+            189,
+            140,
+            18,
+            12
+          ]
+        ],
+        "n_residual": 893,
+        "n_non_residual": 594,
+        "chi_square": 111.83484000028614,
+        "degrees_of_freedom": 5,
+        "raw_p": 1.6774695428546586e-22,
+        "cramers_v": 0.27424143712693866,
+        "minimum_expected_cell": 7.1903160726294555,
+        "holm_p": 5.032408628563975e-22
+      }
+    },
+    "project_cluster_bootstrap": {
+      "cpp": {
+        "projects": 37,
+        "replicates": 5000,
+        "valid_replicates": 5000,
+        "residual_minus_non_residual_share": {
+          "algorithm_or_logic": {
+            "point": 0.052561945588932346,
+            "project_cluster_percentile_95": [
+              0.005209310952883152,
+              0.15421725887943852
+            ]
+          },
+          "state_or_resource_management": {
+            "point": -0.10733242005802598,
+            "project_cluster_percentile_95": [
+              -0.161177130738103,
+              -0.028667000584568808
+            ]
+          },
+          "interface_or_contract": {
+            "point": 0.04289442294369816,
+            "project_cluster_percentile_95": [
+              -0.05109091053619544,
+              0.10651451931428493
+            ]
+          },
+          "checking_or_validation": {
+            "point": 0.030388107280332116,
+            "project_cluster_percentile_95": [
+              -0.027741741158181107,
+              0.0588849515316518
+            ]
+          },
+          "concurrency_or_ordering": {
+            "point": -0.02189777219858008,
+            "project_cluster_percentile_95": [
+              -0.07928593096929924,
+              0.019305374978235996
+            ]
+          },
+          "structure_or_capability": {
+            "point": 0.003385716443643449,
+            "project_cluster_percentile_95": [
+              -0.006688710254429703,
+              0.029976044226044215
+            ]
+          }
+        }
+      },
+      "java": {
+        "projects": 152,
+        "replicates": 5000,
+        "valid_replicates": 5000,
+        "residual_minus_non_residual_share": {
+          "algorithm_or_logic": {
+            "point": 0.09264615409199498,
+            "project_cluster_percentile_95": [
+              0.02823982765797083,
+              0.15510627552207626
+            ]
+          },
+          "state_or_resource_management": {
+            "point": -0.0035434926773144637,
+            "project_cluster_percentile_95": [
+              -0.06506701970190537,
+              0.06590900351843006
+            ]
+          },
+          "interface_or_contract": {
+            "point": -0.033473421807460935,
+            "project_cluster_percentile_95": [
+              -0.12229189417523016,
+              0.03766676367889851
+            ]
+          },
+          "checking_or_validation": {
+            "point": -0.023330323828090666,
+            "project_cluster_percentile_95": [
+              -0.06830800076228477,
+              0.02932776076121472
+            ]
+          },
+          "concurrency_or_ordering": {
+            "point": -0.04678449012855648,
+            "project_cluster_percentile_95": [
+              -0.10901318769769403,
+              0.012491655274979726
+            ]
+          },
+          "structure_or_capability": {
+            "point": 0.01448557434942753,
+            "project_cluster_percentile_95": [
+              -0.008242009443523718,
+              0.03427856870295446
+            ]
+          }
+        }
+      },
+      "python": {
+        "projects": 51,
+        "replicates": 5000,
+        "valid_replicates": 5000,
+        "residual_minus_non_residual_share": {
+          "algorithm_or_logic": {
+            "point": 0.14888149882550777,
+            "project_cluster_percentile_95": [
+              0.05154334739991666,
+              0.2649229383906325
+            ]
+          },
+          "state_or_resource_management": {
+            "point": 0.03444297397264923,
+            "project_cluster_percentile_95": [
+              -0.03966428362589369,
+              0.08469865748583245
+            ]
+          },
+          "interface_or_contract": {
+            "point": -0.09757711493433777,
+            "project_cluster_percentile_95": [
+              -0.15584644861544977,
+              -0.013511982670861199
+            ]
+          },
+          "checking_or_validation": {
+            "point": -0.11139012370815284,
+            "project_cluster_percentile_95": [
+              -0.17439175728719977,
+              -0.06247357818378128
+            ]
+          },
+          "concurrency_or_ordering": {
+            "point": -0.030303030303030304,
+            "project_cluster_percentile_95": [
+              -0.07531452398693185,
+              -0.012144524617996623
+            ]
+          },
+          "structure_or_capability": {
+            "point": 0.05594579614736389,
+            "project_cluster_percentile_95": [
+              0.033072665560030266,
+              0.06911054929815971
+            ]
+          }
+        }
+      }
+    }
+  },
+  "security": {
+    "cpp": {
+      "security_residual": 11,
+      "decided_residual": 568,
+      "residual_prevalence": 0.01936619718309859,
+      "residual_wilson_95": [
+        0.01084753957976954,
+        0.034342361260905487
+      ],
+      "security_non_residual": 10,
+      "decided_non_residual": 999,
+      "non_residual_prevalence": 0.01001001001001001,
+      "non_residual_wilson_95": [
+        0.005446209466506142,
+        0.01832769677858551
+      ],
+      "odds_ratio": 1.9522586790556207,
+      "exact_95_interval": [
+        0.7474618714392256,
+        5.162819521636323
+      ],
+      "fisher_exact_p": 0.16837794405671347,
+      "holm_p": 0.33675588811342694
+    },
+    "java": {
+      "security_residual": 9,
+      "decided_residual": 1000,
+      "residual_prevalence": 0.009,
+      "residual_wilson_95": [
+        0.004742060667477063,
+        0.01701581616533807
+      ],
+      "security_non_residual": 13,
+      "decided_non_residual": 997,
+      "non_residual_prevalence": 0.013039117352056168,
+      "non_residual_wilson_95": [
+        0.007635773729665988,
+        0.022180595843849432
+      ],
+      "odds_ratio": 0.6875451976575833,
+      "exact_95_interval": [
+        0.25812147583957673,
+        1.7477640796329144
+      ],
+      "fisher_exact_p": 0.401653870679354,
+      "holm_p": 0.401653870679354
+    },
+    "python": {
+      "security_residual": 45,
+      "decided_residual": 898,
+      "residual_prevalence": 0.05011135857461024,
+      "residual_wilson_95": [
+        0.03766005914726057,
+        0.0663953243160449
+      ],
+      "security_non_residual": 12,
+      "decided_non_residual": 998,
+      "non_residual_prevalence": 0.012024048096192385,
+      "non_residual_wilson_95": [
+        0.006891456668647805,
+        0.020898827488156173
+      ],
+      "odds_ratio": 4.331678964192489,
+      "exact_95_interval": [
+        2.23557421542868,
+        9.057160211295908
+      ],
+      "fisher_exact_p": 1.1234961816046243e-06,
+      "holm_p": 3.370488544813873e-06
+    },
+    "all": {
+      "security_residual": 65,
+      "decided_residual": 2466,
+      "residual_prevalence": 0.026358475263584754,
+      "residual_wilson_95": [
+        0.020734440966741832,
+        0.03345586276417095
+      ],
+      "security_non_residual": 35,
+      "decided_non_residual": 2994,
+      "non_residual_prevalence": 0.01169004676018704,
+      "non_residual_wilson_95": [
+        0.008417548509495654,
+        0.016213993830219084
+      ],
+      "odds_ratio": 2.288405765073096,
+      "exact_95_interval": [
+        1.488991564568885,
+        3.570098495079262
+      ]
+    },
+    "mantel_haenszel": {
+      "common_odds_ratio": 2.257728278959973,
+      "robins_breslow_greenland_95_interval": [
+        1.489880858407389,
+        3.4213051015799816
+      ],
+      "two_sided_p": 0.00012307198000452405
+    }
+  }
+}

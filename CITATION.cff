@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the thesis."
+type: dataset
+title: "Understanding Faults That Escape: thesis material"
+authors:
+  - family-names: "De Rosa"
+    given-names: "Giuseppe"
+repository-code: "https://github.com/gdrosa/faults-that-escape"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: thesis
+  title: "Understanding Faults That Escape: Characterization, Prediction, and Emulation of Residual Software Defects"
+  authors:
+    - family-names: "De Rosa"
+      given-names: "Giuseppe"
+  institution:
+    name: "IMT School for Advanced Studies Lucca"
+  thesis-type: "PhD thesis"
+  year: 2026

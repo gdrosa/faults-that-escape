@@ -1,0 +1,951 @@
+schema_version: 2
+frozen_on: "2026-08-13"
+purpose: >-
+  Immutable execution contract for characterization and residual-fault
+  prediction after the authoritative three-language metric datasets have been
+  assembled. Paper-replication diagnostics and leakage-safe unified extensions
+  are named separately. This contract never authorizes source extraction.
+
+authoritative_inputs:
+  final_assembly_manifest:
+    path: manifests/08_final_dataset_assembly.json
+    required_stage: 08_final_dataset_assembly
+    required_complete: true
+    required_invariants:
+      preflight_ready: true
+      reviewed_custom_source_provenance_verified: true
+      end_to_end_custom_metric_provenance_verified: true
+      released_numeric_metrics_used: false
+      understand_used: false
+      numeric_missing_values_zero_filled: false
+      all_metric_status_maps_have_exact_union_keys: true
+  final_validation_manifest:
+    path: manifests/09_final_dataset_validation.json
+    required_stage: 09_final_dataset_validation
+    required_complete: true
+    required_report_valid: true
+    required_invariants:
+      final_datasets_modified: false
+      reviewed_custom_source_provenance_verified: true
+      end_to_end_custom_metric_provenance_verified: true
+      released_numeric_metrics_read: false
+      understand_used: false
+  metric_union:
+    path: config/paper_metric_union.yaml
+    sha256: d1f42d46a0c8b7e09eac5970b4548e8f267562d23d5ff5134d9f30ff19635333
+  datasets:
+    clean_unified:
+      assembly_output_key: clean_unified
+      expected_path: data/processed/clean_labelled_metrics_unified.parquet
+      unit: canonical_observation
+      expected_rows: 216855
+      expected_label_counts: {"0": 206102, "1": 10753}
+      required_columns:
+        - row_id
+        - observation_id
+        - language
+        - label_binary
+        - label_text
+        - repo_slug
+        - project
+        - observation_commit
+        - fixed_commit
+        - path_at_observation
+        - entity_qualified_name
+        - faulty_source_sha256
+        - source_faulty_matched_entity_source_sha256
+        - issue_url_canonical
+        - metric_status_map
+    python_predictor:
+      assembly_output_key: predictor
+      expected_path: data/processed/python_predictor_cohort_metrics.parquet
+      unit: released_python_predictor_row
+      expected_rows: 4505
+      required_columns:
+        - predictor_row_id
+        - predictor_native_index
+        - released_split
+        - language
+        - label_binary
+        - repo_slug
+        - observation_commit
+        - fixed_commit
+        - path_at_observation
+        - entity_qualified_name
+        - issue_url_canonical
+        - faulty_source_sha256
+        - source_faulty_matched_entity_source_sha256
+        - predictor_metric_join_status
+        - metric_status_map
+    repair_pairs:
+      assembly_output_key: repair_clean_pairs
+      expected_path: data/processed/repair_pairs_clean_observations.parquet
+      unit: canonical_observation_exact_faulty_fixed_pair
+      required_columns:
+        - row_id
+        - observation_id
+        - language
+        - label_binary
+        - repo_slug
+        - observation_commit
+        - fixed_commit
+        - repair_pair_status
+        - repair_pair_lineage_key
+        - repair_metric_status_map
+        - repair_metric_provenance
+        - source_faulty_selection_status
+        - source_fixed_selection_status
+        - source_faulty_selected_extraction_request_id
+        - source_fixed_selected_extraction_request_id
+        - source_faulty_source_input_locator
+        - source_fixed_source_input_locator
+        - source_faulty_source_sha256
+        - source_fixed_source_sha256
+        - source_faulty_matched_entity_qualified_name
+        - source_fixed_matched_entity_qualified_name
+        - source_faulty_matched_enclosing_class_qualified_name
+        - source_fixed_matched_enclosing_class_qualified_name
+        - source_faulty_matched_entity_start_line
+        - source_fixed_matched_entity_start_line
+        - source_faulty_matched_entity_end_line
+        - source_fixed_matched_entity_end_line
+        - source_faulty_matched_entity_start_byte
+        - source_fixed_matched_entity_start_byte
+        - source_faulty_matched_entity_end_byte
+        - source_fixed_matched_entity_end_byte
+        - source_faulty_matched_entity_source_sha256
+        - source_fixed_matched_entity_source_sha256
+
+source_documents:
+  python_prediction_pdf:
+    path: "mypapers/_DSN_2025__Will_It_Break_in_Production__Metric_Driven_Prediction_of_Residual_Defects_in_Python_Systems_FINAL_FILES (2).pdf"
+    sha256: 6d0cb02f7853fc0c62ae9b5ec75b282122903d46d89bff962bd9610250aa2775
+  characterization_pdf:
+    path: "mypapers/_DSN_2026__What_Makes_Software_Bugs_Escape_Testing__Evidence_from_a_Large_Scale_Empirical_Study_def (1).pdf"
+    sha256: 9ad235ecb357ffc40ccc3d9378c5922138fcaaf58bed79c9cccb55be8568f349
+  python_zenodo_archive:
+    path: material/source_archives/DSN2026_Python_rep_package.zip
+    sha256: 63a5d0b5ee7b9f0a14f417d7e3cef1cf8e032541f749cda1b0db5268c4585f78
+  characterization_zenodo_archive:
+    path: material/source_archives/DSN2026_C_CPP_Java_Artifact.zip
+    sha256: 0abf295f3862c484ba658a79ef2cb35bd886b916595ed1f5c744be1e50d6fee6
+
+labels:
+  target: label_binary
+  positive: 1
+  positive_text: residual
+  negative: 0
+  negative_text: non_residual
+  accepted_text: [residual, non_residual]
+
+language_groups:
+  c_cpp: [c, cpp]
+  java: [java]
+  python: [python]
+
+metric_sets:
+  # Table I prints 82 names although the prose calls the pool 83. CBO appears
+  # in the released 83-feature run but not in the printed table.
+  python_table_i_enumerated_82:
+    provenance: paper_table
+    expected_count: 82
+    metrics:
+      - product_cyclomatic
+      - product_maxnesting
+      - product_countpath
+      - product_halsteaddifficulty
+      - product_halsteadlength
+      - product_halsteadvocabulary
+      - product_halsteadvol
+      - product_halsteadeffort
+      - product_halsteadmaintainidx
+      - product_halsteaddistinctoperators
+      - product_halsteaddistinctoperands
+      - product_halsteadtotaloperators
+      - product_halsteadtotaloperands
+      - file_cyclomatic
+      - file_maxnesting
+      - file_countpathlog
+      - product_countline
+      - product_countlineblank
+      - product_countlinecodedecl
+      - product_countlinecodeexe
+      - product_countstmt
+      - product_countstmtdecl
+      - product_countstmtexe
+      - product_countinput
+      - product_countoutput
+      - product_countexit
+      - product_countearlyexit
+      - class_countline
+      - class_countlinecode
+      - class_countlinecodedecl
+      - class_countlinecodeexe
+      - class_countdeclmethod
+      - class_countdeclmethodall
+      - class_countdeclinstancevariable
+      - file_countline
+      - file_countlinecode
+      - file_countlineblank
+      - file_countstmt
+      - file_countstmtdecl
+      - file_countstmtexe
+      - product_countlinecomment
+      - product_ratiocommenttocode
+      - product_countlinecommentwithbefore
+      - product_ratiocommentswithbeforetocode
+      - class_countlinecomment
+      - class_ratiocommenttocode
+      - file_countlinecomment
+      - file_ratiocommenttocode
+      - product_fan_in
+      - product_fan_out
+      - product_componentreuse
+      - class_maxinheritancetree
+      - class_countclassbase
+      - class_countclassderived
+      - product_pymaxindent
+      - product_pymagicnumbers
+      - entropy
+      - process_age_days
+      - process_bug_density
+      - process_fix_commits
+      - process_avg_codechurn
+      - process_max_codechurn
+      - process_total_codechurn
+      - process_total_modified_statements
+      - process_total_commits
+      - process_commits_count
+      - process_max_commit_loc_changes
+      - process_avg_commit_loc_changes
+      - process_total_commit_churn
+      - process_commit_churn_added
+      - process_commit_churn_deleted
+      - process_change_pattern_count
+      - process_method_churn_added
+      - process_method_churn_deleted
+      - process_total_method_churn
+      - process_avg_method_loc_changes
+      - process_max_method_loc_changes
+      - process_distinct_authors
+      - process_avg_developer_experience
+      - process_distinct_commit_names
+      - process_avg_commits_per_author
+      - process_avg_code_churn_per_author
+
+  python_released_83:
+    provenance: released_feature_list
+    expected_count: 83
+    derive:
+      from: all_pre_outcome_union
+      exclude: [entropy, process_fix_commits, process_total_modified_statements]
+
+  characterization_candidates_44:
+    provenance: characterization_table_ii
+    expected_count: 44
+    metrics:
+      - product_halsteaddifficulty
+      - product_halsteadvocabulary
+      - product_halsteadvol
+      - product_halsteadeffort
+      - product_halsteadtotaloperators
+      - product_halsteadtotaloperands
+      - product_halsteaddistinctoperators
+      - product_halsteaddistinctoperands
+      - product_cyclomatic
+      - product_countpath
+      - product_componentreuse
+      - product_fan_in
+      - product_fan_out
+      - product_countlineblank
+      - product_countlinecomment
+      - product_ratiocommenttocode
+      - class_maxinheritancetree
+      - product_loc
+      - product_countstmt
+      - product_countstmtdecl
+      - product_countlinecodedecl
+      - product_countlinecodeexe
+      - process_age_days
+      - process_avg_codechurn
+      - process_max_codechurn
+      - process_total_codechurn
+      - process_commit_churn_added
+      - process_commits_count
+      - process_max_commit_loc_changes
+      - process_avg_commit_loc_changes
+      - process_total_commit_churn
+      - process_commit_churn_deleted
+      - process_change_pattern_count
+      - process_total_commits
+      - process_bug_density
+      - process_total_method_churn
+      - process_method_churn_added
+      - process_method_churn_deleted
+      - process_avg_method_loc_changes
+      - process_max_method_loc_changes
+      - process_distinct_authors
+      - process_avg_developer_experience
+      - process_avg_commits_per_author
+      - entropy
+
+  characterization_executed_cpp_36:
+    provenance: released_analysis_scripts
+    expected_count: 36
+    metrics:
+      - process_age_days
+      - process_avg_developer_experience
+      - process_avg_method_loc_changes
+      - process_bug_density
+      - process_distinct_authors
+      - process_fix_commits
+      - process_max_method_loc_changes
+      - process_method_churn_added
+      - process_method_churn_deleted
+      - process_total_commits
+      - process_total_method_churn
+      - product_componentreuse
+      - product_countline
+      - product_countlineblank
+      - product_countlinecodedecl
+      - product_countlinecodeexe
+      - product_countlinecomment
+      - product_countpath
+      - product_countstmt
+      - product_countstmtdecl
+      - product_cyclomatic
+      - product_fan_in
+      - product_fan_out
+      - product_halsteaddifficulty
+      - product_halsteaddistinctoperands
+      - product_halsteaddistinctoperators
+      - product_halsteadeffort
+      - product_halsteadlength
+      - product_halsteadtotaloperands
+      - product_halsteadtotaloperators
+      - product_halsteadvocabulary
+      - product_halsteadvol
+      - product_loc
+      - product_maxnesting
+      - product_ratiocommenttocode
+      - entropy
+
+  characterization_executed_java_36:
+    provenance: released_analysis_scripts
+    expected_count: 36
+    derive:
+      from: characterization_executed_cpp_36
+      remove: [product_componentreuse]
+      add: [product_halsteadmaintainidx]
+
+  unified_common_84:
+    provenance: unified_extension
+    expected_count: 84
+    derive:
+      from: all_pre_outcome_union
+      exclude: [product_pymaxindent, product_pymagicnumbers]
+
+  python_union_86:
+    provenance: unified_extension
+    expected_count: 86
+    derive:
+      from: all_pre_outcome_union
+
+feature_families:
+  function_product: {prefix: product_}
+  file_product: {prefix: file_}
+  class_product: {prefix: class_}
+  process: {prefix: process_}
+  statistical: {exact: [entropy]}
+
+predictor_admissibility:
+  permitted_metric_names_only: true
+  forbidden_exact:
+    - row_id
+    - observation_id
+    - predictor_row_id
+    - label_binary
+    - label_text
+    - residuality
+    - classification_reason
+    - split
+    - released_split
+    - issue_time_to_close_days
+    - issue_users_to_close
+    - issue_avg_developer_experience
+  forbidden_prefixes:
+    - issue_
+    - delta_
+    - repair_
+    - source_fixed_
+  forbidden_suffixes:
+    - _fixed
+    - _status
+    - _status_map
+    - _sha256
+    - _manifest
+    - _url
+    - _commit
+    - _timestamp
+  forbidden_substrings:
+    - provenance
+    - classification
+    - source_code
+    - faulty_code
+    - fixed_code
+  policy: >-
+    Predictors must be exact members of a named metric set. Issue lifecycle,
+    fixed-side, repair, label, split, identifier, source, and provenance fields
+    can never be inferred as features by dtype or prefix scanning.
+
+row_eligibility:
+  metric_statuses_accepted: [ok, ok_exact_revision]
+  lower_bound_sensitivity_statuses:
+    - syntactic_lower_bound_unresolved_symbols
+    - resolved_lower_bound
+  primary_policy: >-
+    Values with a non-accepted status are changed to missing before any split.
+    Missingness filtering and imputation are fit on training partitions only.
+  minimum_train_nonmissing_fraction: 0.50
+  zero_fill: forbidden
+
+leakage_controls:
+  component_keys:
+    project: repo_slug
+    revision: [repo_slug, observation_commit]
+    fixed_revision: [repo_slug, fixed_commit]
+    code:
+      first_available:
+        - source_faulty_matched_entity_source_sha256
+        - faulty_source_sha256
+    entity: [repo_slug, path_at_observation, entity_qualified_name]
+    issue: issue_url_canonical
+  component_rule: >-
+    Construct transitive connected components: rows sharing any nonblank
+    project, faulty/fixed revision, exact-code, entity, or issue key cannot
+    cross train/test. A project key intentionally dominates all its revisions;
+    identical code or a shared issue can connect two projects. The released
+    Python external question alone permits project overlap, but still builds
+    transitive components over every other key.
+  split_assignment:
+    algorithm: deterministic_greedy_component_stratification
+    seed: 42
+    folds: 5
+    balance_cells: [language_group, label_binary]
+  inner_validation:
+    folds: 3
+    group: leakage_component_id
+    transforms_fit_inside_fold: true
+  audit:
+    require_zero_project_overlap: true
+    require_zero_revision_overlap: true
+    require_zero_code_overlap: true
+    require_zero_component_overlap: true
+
+characterization:
+  analysis_unit: canonical_observation
+  cohorts:
+    project_matched_balanced:
+      provenance: characterization_paper_balanced_subset_reconstruction
+      labels: [residual, non_residual]
+      policy: >-
+        Within each language group, restrict both labels to the shared pool of
+        projects that contain at least one residual and one non-residual
+        observation, then deterministically sample the maximum equal number
+        from each label. This reproduces the paper's balanced same-project-pool
+        design without fabricating rows when one local label pool is smaller.
+      seed: 42
+    full_population:
+      provenance: unified_full_population_extension
+      policy: retain_every_clean_labelled_observation
+  paper_primary_cohort: project_matched_balanced
+  extension_primary_cohort: full_population
+  primary_metric_set: characterization_candidates_44
+  paper_executed_metric_sets:
+    c_cpp: characterization_executed_cpp_36
+    java: characterization_executed_java_36
+  extension_metric_sets: [unified_common_84, python_union_86]
+  pca_metric_categories:
+    aggregation: [sum_absolute_loadings, sum_signed_loadings, mean_absolute_loadings]
+    paper_display_components: [1, 2]
+    categories:
+      complexity:
+        - product_halsteaddifficulty
+        - product_halsteadvocabulary
+        - product_halsteadvol
+        - product_halsteadeffort
+        - product_halsteadlength
+        - product_halsteadmaintainidx
+        - product_halsteadtotaloperators
+        - product_halsteadtotaloperands
+        - product_halsteaddistinctoperators
+        - product_halsteaddistinctoperands
+        - product_cyclomatic
+        - product_countpath
+        - product_maxnesting
+      coupling: [product_componentreuse, product_fan_in, product_fan_out]
+      documentation:
+        - product_countlineblank
+        - product_countlinecomment
+        - product_ratiocommenttocode
+      inheritance: [class_maxinheritancetree]
+      size:
+        - product_loc
+        - product_countline
+        - product_countstmt
+        - product_countstmtdecl
+        - product_countlinecodedecl
+        - product_countlinecodeexe
+      temporal:
+        - process_age_days
+        - process_avg_codechurn
+        - process_max_codechurn
+        - process_total_codechurn
+      commit_based:
+        - process_commit_churn_added
+        - process_commits_count
+        - process_max_commit_loc_changes
+        - process_avg_commit_loc_changes
+        - process_total_commit_churn
+        - process_commit_churn_deleted
+        - process_change_pattern_count
+        - process_total_commits
+        - process_fix_commits
+        - process_bug_density
+      method_based:
+        - process_total_method_churn
+        - process_method_churn_added
+        - process_method_churn_deleted
+        - process_avg_method_loc_changes
+        - process_max_method_loc_changes
+      developer_based:
+        - process_distinct_authors
+        - process_avg_developer_experience
+        - process_avg_commits_per_author
+      statistical: [entropy]
+    unmapped_extension_policy: prefix_with_extension_feature_family
+  cells: [language_group, label_binary]
+  descriptive_statistics:
+    - rows
+    - numeric_nonmissing
+    - missing_fraction
+    - mean
+    - standard_deviation
+    - minimum
+    - p25
+    - median
+    - p75
+    - maximum
+    - mode_smallest_on_tie
+  univariate:
+    sample_order: [residual, non_residual]
+    tests: [two_sided_ks]
+    effect: signed_cliffs_delta_residual_minus_non_residual
+    cliffs_implementation: mann_whitney_u_tie_aware
+    effect_thresholds:
+      negligible: 0.147
+      small: 0.33
+      medium: 0.474
+      large: 1.0
+    confidence_interval:
+      method: project_cluster_percentile_bootstrap
+      level: 0.95
+      replicates: 1000
+      seed: 42
+      provenance: unified_extension_paper_does_not_report_characterization_intervals
+    multiplicity:
+      method: benjamini_hochberg
+      alpha: 0.05
+      scope: [analysis_view, language_group]
+      raw_p_value_retained: true
+  correlations:
+    method: spearman_pairwise_complete
+    minimum_pair_rows: 30
+    per: [language_group, label_binary, analysis_view]
+    report_n_pairs: true
+  pca:
+    per: [language_group, label_binary, analysis_view]
+    missingness_filter_fit_within_cell: true
+    imputer: median
+    scaler: standard
+    solver: full
+    report_variance_thresholds: [0.80, 0.95]
+    report_all_loadings: true
+    complete_case_deletion: forbidden
+  clustering:
+    paper_diagnostic:
+      provenance: paper_method_reconstructed_archive_lacks_code
+      input: median_imputed_standard_scaled_row_by_metric_matrix_transposed
+      distance: euclidean
+      linkage: ward
+    correlation_extension:
+      provenance: unified_extension
+      distance: one_minus_absolute_spearman
+      linkage: average
+    per: [language_group, label_binary, analysis_view]
+  repair:
+    metric_ids_from: metric_union.repair_protocol.base_metric_ids
+    inputs: [faulty, fixed, signed_delta, absolute_delta]
+    primary_comparison: signed_delta
+    absolute_delta_role: magnitude_sensitivity_extension
+    signed_summaries_required: true
+    require_exact_metric_status_on_both_sides: true
+    require_fixed_minus_faulty_formula: true
+    tests_and_effects: same_as_univariate
+  issue_effort:
+    deduplicate_key: issue_url_canonical
+    conflict_policy: require_identical_issue_snapshot_or_exclude
+    paper_metrics: [issue_time_to_close_days, issue_users_to_close]
+    supplemental_metrics: [issue_avg_developer_experience]
+    descriptive_focus: [median, mode_smallest_on_tie, p25, p75]
+    tests_and_effects: same_as_univariate
+  released_diagnostic_models:
+    provenance: characterization_zenodo_scripts
+    split: stratified_row_random_70_30
+    seed: 42
+    leakage_status: paper_diagnostic_not_primary
+    legacy_execution_status: >-
+      reference_only_not_executed_because_row_random_split_violates_the_frozen
+      project_revision_code_leakage_gate
+    preprocessing_defect: global_median_before_split
+    authoritative_replay_policy: train_only_median_instead
+    corrected_scenario: characterization_diagnostic_group_cv
+    models:
+      logistic_regression: {penalty: l2, C: 1.0, max_iter: 2000, random_state: 42}
+      xgboost:
+        n_estimators: 500
+        max_depth: 7
+        learning_rate: 0.05
+        subsample: 0.9
+        colsample_bytree: 0.8
+        eval_metric: logloss
+        random_state: 42
+        n_jobs: 1
+        tree_method: hist
+
+prediction:
+  threshold: 0.5
+  positive_class: residual
+  scenarios:
+    within_language_group_cv:
+      provenance: unified_extension
+      dataset: clean_unified
+      languages: [c_cpp, java, python]
+      feature_set: unified_common_84
+      outer_folds: 5
+      split: strict_leakage_component
+    pooled_group_cv:
+      provenance: unified_extension
+      dataset: clean_unified
+      languages: [c_cpp, java, python]
+      feature_set: unified_common_84
+      outer_folds: 5
+      split: strict_leakage_component
+    leave_one_language_out:
+      provenance: unified_extension
+      dataset: clean_unified
+      held_out_languages: [c_cpp, java, python]
+      feature_set: unified_common_84
+      split: language_holdout_then_purge_project_revision_code_overlap
+    characterization_diagnostic_group_cv:
+      provenance: characterization_paper_models_with_leakage_safe_split_extension
+      dataset: clean_unified
+      cohort: project_matched_balanced
+      languages: [c_cpp, java]
+      feature_sets:
+        c_cpp: characterization_executed_cpp_36
+        java: characterization_executed_java_36
+      models: [logistic_regression, xgboost]
+      outer_folds: 5
+      split: strict_leakage_component
+    python_external_paper_corrected:
+      provenance: python_paper_released_split_with_leakage_fixed
+      dataset: python_predictor
+      train_splits: [train, dev]
+      test_splits: [test]
+      feature_set: python_released_83
+      split: frozen_released_split
+      project_overlap: report_not_purge_to_preserve_paper_question
+      require_zero_revision_overlap: true
+      require_zero_code_overlap: true
+      true_label_imputation: forbidden
+    python_external_strict:
+      provenance: unified_extension
+      dataset: python_predictor
+      train_splits: [train, dev]
+      test_splits: [test]
+      feature_set: python_released_83
+      split: frozen_test_then_purge_project_revision_code_overlap
+      require_zero_project_overlap: true
+      require_zero_revision_overlap: true
+      require_zero_code_overlap: true
+
+  feature_views:
+    full: {include_families: [function_product, file_product, class_product, process, statistical]}
+    without_function_product: {exclude_families: [function_product]}
+    without_file_product: {exclude_families: [file_product]}
+    without_class_product: {exclude_families: [class_product]}
+    without_process: {exclude_families: [process]}
+    without_entropy: {exclude_families: [statistical]}
+    product_only: {include_families: [function_product, file_product, class_product]}
+    process_only: {include_families: [process]}
+
+  feature_view_execution:
+    full_view_scenarios: all
+    ablation_scenarios: [pooled_group_cv, python_external_paper_corrected]
+    ablation_views_by_scenario:
+      pooled_group_cv:
+        - without_function_product
+        - without_file_product
+        - without_class_product
+        - without_process
+        - without_entropy
+        - product_only
+        - process_only
+      python_external_paper_corrected:
+        - without_function_product
+        - without_file_product
+        - without_class_product
+        - without_process
+        - process_only
+    omitted_noop_aliases:
+      python_external_paper_corrected:
+        without_entropy: full
+        product_only: without_process
+    tuning_reuse: >-
+      Every non-full view reuses the full-view hyperparameters from the same
+      scenario, outer fold, and model. No ablation is allowed to tune on its
+      held-out predictions.
+
+  preprocessing:
+    order: [finite_to_missing, train_missingness_filter, train_median_imputer, standard_scaler]
+    tree_scaling: retain_for_paper_alignment
+    fit_scope: innermost_training_fold_only
+    class_conditional_imputation: forbidden
+    target_available_to_transformer: false
+
+  supervised_models:
+    logistic_regression:
+      provenance: characterization_paper_baseline_and_unified_extension
+      tune: false
+      parameters:
+        penalty: l2
+        C: 1.0
+        class_weight: balanced
+        max_iter: 2000
+        random_state: 42
+    random_forest:
+      provenance: python_released_grid
+      scoring: f1
+      parameters: {class_weight: balanced, random_state: 42, n_jobs: 1}
+      grid:
+        n_estimators: [200, 300, 500]
+        max_depth: [null, 10, 20]
+        min_samples_split: [2, 5]
+        min_samples_leaf: [1, 2]
+    xgboost:
+      provenance: python_released_grid
+      scoring: f1
+      parameters: {eval_metric: logloss, random_state: 42, n_jobs: 1, tree_method: hist}
+      grid:
+        n_estimators: [200, 300, 500]
+        max_depth: [4, 6]
+        learning_rate: [0.05, 0.1]
+        subsample: [0.8, 1.0]
+        colsample_bytree: [0.8, 1.0]
+        scale_pos_weight: [1.0, training_negative_to_positive_ratio]
+    catboost:
+      provenance: python_released_grid
+      scoring: f1
+      parameters:
+        auto_class_weights: Balanced
+        task_type: CPU
+        thread_count: 1
+        random_seed: 42
+        verbose: false
+      grid:
+        iterations: [300, 500]
+        depth: [4, 6, 8]
+        learning_rate: [0.03, 0.05]
+        l2_leaf_reg: [3, 5, 7]
+
+  unified_extension_fixed_models:
+    provenance: frozen_runtime_feasible_extension_parameters_no_data_driven_tuning
+    logistic_regression:
+      {penalty: l2, C: 1.0, class_weight: balanced, max_iter: 2000, random_state: 42}
+    random_forest:
+      {n_estimators: 300, max_depth: null, min_samples_split: 2,
+       min_samples_leaf: 1, class_weight: balanced, random_state: 42, n_jobs: 1}
+    xgboost:
+      {n_estimators: 300, max_depth: 6, learning_rate: 0.05, subsample: 0.9,
+       colsample_bytree: 0.9, scale_pos_weight: training_negative_to_positive_ratio,
+       eval_metric: logloss, random_state: 42, n_jobs: 1, tree_method: hist}
+    catboost:
+      {iterations: 500, depth: 6, learning_rate: 0.05, l2_leaf_reg: 5,
+       auto_class_weights: Balanced, task_type: CPU, thread_count: 1,
+       random_seed: 42, verbose: false}
+
+  one_class_models:
+    paper_mixed_training_diagnostic:
+      provenance: python_released_defaults
+      fit_rows: all_training_labels
+      applicability: [python_external_paper_corrected]
+      leakage_status: conceptually_unsupervised_but_mixed_training
+    clean_only_extension:
+      provenance: unified_extension
+      fit_rows: non_residual_training_only
+      maximum_fit_rows: 5000
+      sampling: deterministic_leakage_component_round_robin
+      evaluation_rows: all_held_out_rows
+      applicability:
+        - within_language_group_cv
+        - pooled_group_cv
+        - leave_one_language_out
+        - python_external_strict
+    models:
+      isolation_forest:
+        n_estimators: 300
+        contamination: auto
+        random_state: 42
+        n_jobs: 1
+      one_class_svm: {kernel: rbf, nu: 0.05, gamma: scale}
+      local_outlier_factor:
+        n_neighbors: 35
+        contamination: auto
+        novelty: true
+        algorithm: kd_tree
+        n_jobs: 1
+
+  evaluation:
+    metrics:
+      - accuracy
+      - balanced_accuracy
+      - precision
+      - recall
+      - specificity
+      - f1
+      - roc_auc
+      - average_precision
+      - confusion_matrix
+    confidence_intervals:
+      method: leakage_component_cluster_percentile_bootstrap
+      level: 0.95
+      replicates: 2000
+      seed: 42
+      provenance: unified_extension_paper_reports_95_percent_ci_without_released_ci_code
+    paired_tests:
+      method: exact_two_sided_mcnemar_binomial
+      correction: benjamini_hochberg
+      alpha: 0.05
+      scope: identical_scenario_feature_view_test_rows
+      raw_p_value_retained: true
+    descriptive_model_summary:
+      ranking_metric: f1
+      tie_breakers: [balanced_accuracy, roc_auc, model, model_kind]
+      comparison_scope: [scenario, feature_view]
+      status: post_hoc_descriptive_comparison_only
+      unbiased_model_selection_estimate: false
+      permitted_for_model_selection: false
+    explainability:
+      model_importance: normalized_to_sum_one
+      shap: [mean_absolute_shap, signed_mean_shap]
+      shap_method: tree_explainer_interventional_check_additivity_false
+      shap_required_for:
+        - scenario: python_external_paper_corrected
+          feature_view: full
+          model_kind: supervised
+          models: [random_forest, xgboost, catboost]
+      shap_background_max_rows: 1000
+      shap_evaluation_max_rows: 2000
+      seed: 42
+    row_predictions_required: true
+    fold_assignments_required: true
+    hyperparameter_trials_required: true
+
+  archived_nonmetric_diagnostics:
+    execution_policy: reference_only_unless_prediction_rows_and_embeddings_are_manifest_bound
+    closed_models: [Gemini_3_Pro, Claude_4_5_Sonnet, GPT_4_1]
+    fine_tuned_models: [CodeLlama_7B, CodeT5Plus_770M, DeepSeek_Coder_1_3B]
+    pairwise_test: exact_two_sided_mcnemar_binomial
+    embeddings:
+      model: CodeLlama
+      layer: penultimate
+      pooling: token_mean
+      dimensions: 4096
+      preprocessing: standard_scaler
+      reduction: PCA_more_than_95_percent_variance
+      associations: [absolute_spearman, CCA_first_20]
+    hybrid_and_redundancy_ablation:
+      provenance: paper_claim_without_complete_frozen_artifact_protocol
+      status: not_exactly_reproducible_from_metric_dataset_alone
+
+resumability:
+  output_root: results/full_population_analysis
+  checkpoint_root: results/full_population_analysis/checkpoints
+  plan: results/full_population_analysis/analysis_plan.parquet
+  characterization_cohorts: results/full_population_analysis/characterization_cohort_membership.parquet
+  stage_manifests: manifests/full_population_analysis
+  resume_key:
+    - protocol_sha256
+    - final_assembly_manifest_sha256
+    - final_validation_manifest_sha256
+    - implementation_sha256
+    - job_id
+  rule: >-
+    A completed job is reused only when its checkpoint binds the exact protocol,
+    assembly manifest, input Parquet hashes, feature list, split assignment,
+    implementation hash, and random seed. Otherwise it is stale and execution
+    fails until an explicit --restart-job is supplied.
+  atomic_publication: true
+
+outputs:
+  preflight_manifest: manifests/full_population_analysis_preflight.json
+  plan_manifest: manifests/full_population_analysis/01_analysis_plan.json
+  characterization_manifest: manifests/full_population_analysis/02_characterization.json
+  prediction_manifest: manifests/full_population_analysis/03_prediction.json
+  final_manifest: manifests/full_population_analysis/04_complete.json
+
+runtime_dependencies:
+  required_modules:
+    numpy: "numeric arrays"
+    pandas: "dataframes"
+    pyarrow: "Parquet metadata and I/O"
+    yaml: "protocol"
+    scipy: "KS, Mann-Whitney, clustering, McNemar binomial"
+    sklearn: "preprocessing, PCA, CV, LR/RF/one-class models"
+    xgboost: "XGBoost paper model"
+    catboost: "CatBoost paper model"
+    shap: "paper explainability outputs"
+
+completion_gate:
+  require_preflight_ready: true
+  require_all_configured_jobs: true
+  require_zero_leakage_overlap_primary_scenarios: true
+  require_exact_output_hashes: true
+  require_row_predictions: true
+  require_raw_and_adjusted_p_values: true
+  require_confidence_intervals: true
+  require_runtime_benchmark_target_met: true
+  require_posthoc_model_summary_disclaimer: true
+  allow_paper_diagnostic_leakage_only_when_explicitly_named: true
+  understand_used: false
+  released_numeric_metrics_used: false
+
+runtime_budget:
+  wall_clock_target_hours: 24
+  benchmark_output: results/validation/full_population_analysis_runtime_benchmark.json
+  parallel_execution:
+    recommended_workers: 4
+    maximum_workers: 8
+    scheduler: bounded_thread_pool_independent_checkpoint_jobs
+    dependency_order: full_view_tuning_parent_before_parameter_reuse_ablations
+    estimator_internal_threads: 1
+  conservative_allowances:
+    multivariate_characterization_seconds_per_job: 180
+    shap_io_checkpoint_hours: 2.5
+  execution_policy: >-
+    Preserve the full released Python grids only for the corrected released
+    external split. Unified scenarios use frozen model parameters, and
+    ablations reuse their matching full-view hyperparameters. Statistical
+    cluster bootstraps use exact weighted resampling rather than repeated
+    dataframe materialization.

@@ -1,0 +1,220 @@
+{
+  "schema": "security-subclass-analysis-v3",
+  "generated_by": "security_subclass/analyze.py",
+  "seed": 20260807,
+  "bootstrap_replicates": 20000,
+  "input_sha256": {
+    "class_labels": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/labels/classes/data/class_final_labels.csv",
+      "sha256": "aa37a89050c580d70da04cff06e02343e6ce87680a94fe3d7594527c0f841da5"
+    },
+    "class_summary": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/labels/classes/data/class_summary.json",
+      "sha256": "31d80b0545d6838be1cf94c7dd2a6e4d2b9f289dc9d88fd5baa30b6ba0cdc826"
+    },
+    "pyresbugs": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/source_archives/PyResBugs.xlsx",
+      "sha256": "3178046379570806b69b2e4d5afd261e7200a21ea0e4b0440902d585f67c4016"
+    },
+    "cpp_cves": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/datasets/zeroday/cpp/zeroday_cpp.csv",
+      "sha256": "d8cde41fedaee48d1e0035e6cb722b953fa09bcb92874c722f829b0039d1525e"
+    },
+    "java_cves": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/datasets/zeroday/java/zeroday_java.csv",
+      "sha256": "5f890ffa754830ad142fda0c99ee17c8020351c459c4b9aecb8f3fd4c4aeb226"
+    },
+    "python_cves": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/datasets/zeroday/python/zeroday_python.csv",
+      "sha256": "58fdc8e970cb9c17d7e9ce8f78974d017ab4ca2292202006368bf597f19fdedb"
+    },
+    "zero_day_odc": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/labels/odc/data/zeroday_odc_summary.json",
+      "sha256": "8e7512aaff33fc6a34614a1f63ce6107f3b4a912a63985ce185d1da63340830e"
+    },
+    "equivalence": {
+      "path": "/mnt/ssd/giuseppe/tesi/material/labels/odc/data/equivalence_rebuild_status.json",
+      "sha256": "90a210482d6b5fa04f597f587ad476f03495c397ff272dc7c63c852219bb7320"
+    },
+    "nvd_lifecycle_overlay": {
+      "path": "/mnt/ssd/giuseppe/tesi/residual-taxonomy-labeling/security_subclass/nvd_lifecycle_overlay.csv",
+      "sha256": "eb14470e406ff7979ae57a2910bae11d215b61ebb55c45dd411c31b433abc5bd"
+    },
+    "nvd_lifecycle_snapshot": {
+      "path": "/mnt/ssd/giuseppe/tesi/residual-taxonomy-labeling/security_subclass/nvd_lifecycle_snapshot.json",
+      "sha256": "d3d1e7a93fb80d210d100e55b63cd7d1feb78aea2e7da40e742b8f6023424419"
+    }
+  },
+  "lifecycle_label_invariant": {
+    "labels_modified": false,
+    "statement": "Existing residual/prerelease labels are immutable inputs. The CVE file is an independent provenance overlay."
+  },
+  "security_enrichment": {
+    "unit": "fixing commit",
+    "sample_records": 2160,
+    "method": "Inverse-probability weighted prevalence; both lifecycle sides retained within each project; 20,000 paired project-cluster bootstrap replicates; language-standardized risk difference and Mantel-Haenszel common odds ratio.",
+    "per_language": {
+      "cpp": {
+        "weighted_security_residual": 10.13758865248227,
+        "weighted_total_residual": 584.0,
+        "weighted_security_prerelease": 21.28846153846154,
+        "weighted_total_prerelease": 4004.0,
+        "residual_prevalence": 0.017358884678907997,
+        "prerelease_prevalence": 0.0053167985860293554,
+        "risk_difference": 0.012042086092878643,
+        "stored_project_cluster_ci90_risk_difference": [
+          -0.0034599999999999995,
+          0.03181
+        ],
+        "raw_security_residual": 6,
+        "raw_security_prerelease": 2
+      },
+      "java": {
+        "weighted_security_residual": 14.724025974025974,
+        "weighted_total_residual": 1080.0,
+        "weighted_security_prerelease": 10.05084745762712,
+        "weighted_total_prerelease": 3113.0,
+        "residual_prevalence": 0.013633357383357383,
+        "prerelease_prevalence": 0.0032286692764622936,
+        "risk_difference": 0.010404688106895089,
+        "stored_project_cluster_ci90_risk_difference": [
+          0.00135,
+          0.02231
+        ],
+        "raw_security_residual": 5,
+        "raw_security_prerelease": 1
+      },
+      "python": {
+        "weighted_security_residual": 141.50100334448157,
+        "weighted_total_residual": 3177.0,
+        "weighted_security_prerelease": 22.666666666666668,
+        "weighted_total_prerelease": 5241.0,
+        "residual_prevalence": 0.04453918896584248,
+        "prerelease_prevalence": 0.004324874387839471,
+        "risk_difference": 0.040214314578003015,
+        "stored_project_cluster_ci90_risk_difference": [
+          0.01871,
+          0.09154999999999999
+        ],
+        "raw_security_residual": 46,
+        "raw_security_prerelease": 2
+      }
+    },
+    "pooled_sensitivity": {
+      "equal_language_risk_difference": {
+        "point": 0.02088702959259225,
+        "ci95_project_cluster_percentile": [
+          0.009953223496786607,
+          0.045848510451550854
+        ],
+        "ci90_project_cluster_percentile": [
+          0.011661683853505403,
+          0.040015812028670404
+        ],
+        "valid_replicates": 20000,
+        "infinite_replicates": 0
+      },
+      "population_weighted_risk_difference": {
+        "point": 0.02999521880610158,
+        "ci95_project_cluster_percentile": [
+          0.014600621511820027,
+          0.05562859666458529
+        ],
+        "ci90_project_cluster_percentile": [
+          0.016691145341530413,
+          0.050710943397961616
+        ],
+        "valid_replicates": 20000,
+        "infinite_replicates": 0
+      },
+      "mantel_haenszel_odds_ratio": {
+        "point": 8.02202338078538,
+        "ci95_project_cluster_percentile": [
+          2.8714127904031668,
+          53.33935084304069
+        ],
+        "ci90_project_cluster_percentile": [
+          3.3986716110453927,
+          35.473002361502196
+        ],
+        "valid_replicates": 20000,
+        "infinite_replicates": 107
+      }
+    },
+    "security_audit_agreement": {
+      "audited_n": 60,
+      "agree": 55,
+      "agreement": 0.9167,
+      "label": "audited_agreement_ge20",
+      "small_n": false,
+      "wilson_95": [
+        0.8193105798166559,
+        0.9638795433982693
+      ]
+    },
+    "label_validity_caveat": "All panel, adjudication, and audit class labels are LLM decisions pending author confirmation; not yet a human-validated gold standard."
+  },
+  "residual_cve_census": {
+    "source": "/mnt/ssd/giuseppe/tesi/material/source_archives/PyResBugs.xlsx",
+    "explicit_cve_rows": 125,
+    "explicit_cve_fixing_commits": 114,
+    "explicit_unique_cves": 108,
+    "explicit_cve_projects": 50,
+    "source_security_fixing_commits": 148,
+    "interpretation": "These are source-explicit CVEs inside an existing residual corpus; no zero-day status is inferred from CVE assignment."
+  },
+  "cve_overlay": {
+    "rows": 1009,
+    "by_language": {
+      "cpp": 68,
+      "java": 771,
+      "python": 170
+    },
+    "source_asserted_ex_zero_day_cves": 68,
+    "general_cves_with_unverified_zero_day_status": 941,
+    "release_affected_zero_day_cves": 65,
+    "version_level_unverified_source_asserted_zero_day_cves": 3,
+    "nvd_version_evidence_coverage": {
+      "numerator": 65,
+      "denominator": 68,
+      "proportion": 0.9558823529411765,
+      "wilson_95": [
+        0.8781280481750361,
+        0.9848833802919585
+      ],
+      "interpretation": "Coverage of the fixed DESSERT CVE collection by explicit NVD affected-version evidence; not a population-sampling interval."
+    },
+    "classification_rule": "DESSERT source-asserted zero-day provenance plus at least one NVD vulnerable CPE with a concrete version or explicit version boundary.",
+    "release_boundary_caveat": "DESSERT supplies historical zero-day provenance. NVD vulnerable-CPE applicability supplies concrete affected versions or version ranges for 65 of 68 CVEs; those 65 are classified only in this external overlay as release-affected zero-days. The remaining three have product-level CPEs without version evidence and remain unverified."
+  },
+  "zero_day_mechanism_overlay": {
+    "cves": 44,
+    "families_observed": 6,
+    "family_counts": {
+      "Checking": 27,
+      "Algorithm": 7,
+      "Timing": 5,
+      "Interface": 2,
+      "Assignment": 2,
+      "Documentation": 1
+    },
+    "interpretation": "The ex-zero-day subset spans six ODC families; security status is therefore a cross-cutting tag, not a defect-type family."
+  },
+  "cve_vs_nonsecurity_residual_process": {
+    "fault_counts": {
+      "cve_proxy": 162,
+      "nonsecurity_residual": 314
+    },
+    "pooled_cliffs_delta": {
+      "age": 0.103,
+      "churn": 0.037,
+      "commits": 0.028,
+      "authors": 0.09
+    },
+    "joint_equivalent": false,
+    "strict_zero_day_verified_in_this_process_subset": false,
+    "interpretation": "Negligible pooled point effects corroborate compatibility with the residual population, but the failed joint equivalence test is not evidence of statistical identity or set membership."
+  },
+  "supported_claim": "Within residual faults, security relevance defines the cross-cutting subclass S_R = R intersection S. The frozen external overlay identifies 65 DESSERT source-asserted zero-days with explicit NVD affected-version evidence; all 65 are release-affected members of S_R. Zero-day status is not a defect mechanism.",
+  "unsupported_claim": "The data do not establish that all CVEs, the three version-unverified DESSERT cases, or the general Java and Python vulnerability cases crossed the thesis release boundary; nor do they imply statistical equivalence between zero-days and the full residual-fault population."
+}

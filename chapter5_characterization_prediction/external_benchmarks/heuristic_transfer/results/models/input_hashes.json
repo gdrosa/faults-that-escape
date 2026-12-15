@@ -1,0 +1,10 @@
+{
+  "/home/giuseppe/tesi/overleaf/mainmatter/5/experiments/rq4_heuristic_benchmarks/evaluate.py": "3c83c19a35065a285714b32f7ac1b3391c4a883ffe2b175da0fde70dbe37d364",
+  "/home/giuseppe/characterization/repro_outputs/rq4_heuristic_benchmarks_20260908/replay_v1/manifest.json": "bf3dc8fe66a51ac74c4cff676f8a5692a01afee1aa875754083b0ea98c5888c9",
+  "/home/giuseppe/characterization/repro_outputs/rq4_ood_hybrid_20260908/strict_hybrid/cpp_current/membership.csv": "778f4d80739f0b6e18be2b22a19f99845cd0cba2cb4678dc69efdaad63a98c18",
+  "/home/giuseppe/characterization/repro_outputs/rq4_ood_hybrid_20260908/strict_hybrid/cpp_current/features.parquet": "474766a5c776bba4e4ebf86c08a64e2c57784fd186c31cc55a746105a9c3b314",
+  "/home/giuseppe/characterization/repro_outputs/rq4_ood_hybrid_20260908/strict_hybrid/java_current/membership.csv": "1aa126c129db7d28721b603a82236391b843841598869dac63838170f4846dd4",
+  "/home/giuseppe/characterization/repro_outputs/rq4_ood_hybrid_20260908/strict_hybrid/java_current/features.parquet": "bacaa1457fb40da3f2133b5182dbd0c750c37b6ec42bc078ae075979dbd57b71",
+  "/home/giuseppe/characterization/repro_outputs/rq4_ood_hybrid_20260908/strict_hybrid/python_current/membership.csv": "1ad3bd6f27c56584df50ecc7aba8bdb0ee1318baaaf4d5bcfc9a07f32849f746",
+  "/home/giuseppe/characterization/repro_outputs/rq4_ood_hybrid_20260908/strict_hybrid/python_current/features.parquet": "72bb230144f9b38d69ad1af4818081e35ff6f0e83dcff75b9cd47da253a606d6"
+}

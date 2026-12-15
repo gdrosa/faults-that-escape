@@ -1,0 +1,154 @@
+schema_version: 2
+engine: custom_project_index
+revision_scope: >-
+  Every index is assembled from the exact Git tree at a fully resolved faulty
+  commit. No default-branch, latest-version, nearest-version, or cross-revision
+  substitution is allowed.
+
+reuse_strategy:
+  tree: >-
+    Cache the language-filtered path/blob manifest for each
+    repository+resolved revision.
+  blob: >-
+    Parse each immutable Git blob once per language/parser version. Assemble
+    revision symbol tables from content-addressed blob facts. This preserves
+    exact revision semantics while reusing unchanged files across revisions.
+  network: >-
+    The metric indexer is not a hidden downloader and disables lazy fetching.
+    Before a final run, project_source_coverage.py inventories every
+    language-relevant exact-tree blob, deduplicates missing OIDs by repository,
+    and may fetch them from the configured promisor remote in bounded batches.
+    Its complete manifest requires zero missing blob paths in every requested
+    group. Targeted production refuses an absent/incomplete proof and rechecks
+    local availability. A Git-OID-verified upstream target cache remains valid
+    for interim analysis, but cannot satisfy final 100-percent repository
+    source coverage. Coverage gaps produce lower bounds and make final
+    consolidation complete=false. Exact Git wire bytes are not exposed; the
+    prefetch manifest records OID cardinality and compressed object-store byte
+    delta separately.
+  temporal_index: >-
+    After the complete-coverage gate, union immutable source blob OIDs across
+    every requested revision for each repository and language. Parse every
+    unique blob once into content-addressed declaration/call/type-reference
+    facts and build a SQLite exact-identifier-to-blob posting index. Register
+    every exact revision tree digest and blob-set digest. Compose a revision
+    candidate set by intersecting repository-temporal postings with that exact
+    tree; unchanged blobs are never rescanned per revision. Unicode identifier
+    spellings and C/C++ universal-character-name spellings are included in a
+    conservative lexical superset, so false positives may add parser work but
+    false negatives may not be hidden. Never truncate high-cardinality results
+    by input order.
+
+exact_completeness:
+  source_gate: >-
+    ok_exact_revision is possible in targeted mode only when source coverage is
+    100 percent, the repository-temporal index and exact revision snapshot are
+    hash-verified, all identifier queries complete without errors or
+    cardinality truncation, the fixed-point iteration converges, and parsing
+    has no error or recovery. Dynamic, unresolved, or ambiguous symbol evidence
+    can still make an individual metric a resolved lower bound.
+  final_manifest: >-
+    A project override manifest cannot set complete=true when any output row was
+    computed from an index lacking source_coverage_complete=true or
+    temporal_index_valid=true.
+  canonical_source_binding: >-
+    Production targets are selected once by the canonical static-source
+    selector, then bound by exact source side, row and extraction identity,
+    requested and resolved path/revision/blob, full-file SHA-256 and size,
+    declaration line/byte span, and exact entity-byte SHA-256. The project
+    extractor never rematches a production target by name or snippet.
+  terminal_selection: >-
+    A uniquely selected source that is not a verifiable full file is retained
+    as one explicit project request and one all-null project result carrying
+    canonical_source_not_full_file or canonical_source_binding_invalid. Such a
+    row needs no Git/tree/temporal prerequisite, but it must retain the signed
+    canonical binding and current worker identity.
+
+identity:
+  function: >-
+    repository revision, file path, qualified declaration name, normalized
+    parameter signature/arity, and source start line. Overloads remain distinct.
+  class: >-
+    repository revision, file path, and fully qualified class name. Duplicate
+    definitions are ambiguous rather than merged by file order.
+
+resolution:
+  ordering:
+    - exact fully qualified symbol after import/alias expansion
+    - exact receiver type plus member signature
+    - exact lexical class or namespace/module/package member
+    - unique compatible imported symbol
+    - unique compatible project-wide simple name
+  rule: >-
+    The first nonempty tier is decisive. One candidate resolves; multiple
+    candidates are ambiguous. The resolver never selects the first/last or a
+    fuzzy nearest symbol and never falls through an ambiguous higher tier.
+  arity: >-
+    Java/C/C++ calls require compatible declared arity (including a frozen
+    variadic rule). Python calls use required/minimum and maximum positional
+    arity plus varargs; dynamic star expansion is flagged.
+  dynamic_calls: >-
+    Calls whose runtime receiver/callee cannot be determined remain unresolved.
+    Resolved fan metrics are still emitted with unresolved and ambiguous
+    fractions and a lower-bound status.
+
+metrics:
+  product_fan_out: >-
+    Number of distinct exact project function/method entities resolved from
+    direct calls or explicit function/method references in the target entity.
+  product_fan_in: >-
+    Number of distinct exact project function/method entities whose direct call
+    or explicit reference resolves to the target entity.
+  class_countclassderived: >-
+    Number of distinct project classes whose immediate declared base resolves
+    exactly to the target class.
+  class_maxinheritancetree: >-
+    Maximum inheritance-edge distance from the target class to a root. An
+    unresolved/external base contributes one known edge and makes the result a
+    flagged lower bound. Cycles are flagged and never recursed indefinitely.
+  class_countdeclmethodall: >-
+    Distinct local method signatures plus transitive inherited non-constructor
+    signatures. Local constructors count locally; constructors are not inherited;
+    overrides and diamond paths are deduplicated by normalized signature.
+  class_countclasscoupled: >-
+    Distinct other exact project classes whose type, data, or member is used by
+    any method or declaration in the class; repeated couplings count once.
+    Uses include annotations/declarations, construction, explicit type
+    references, calls and references, member owners, and statically inferred
+    receivers. Self, every transitively resolved base class, and every
+    transitively nested descendant are excluded. The emitted
+    coupling_resolution_coverage records candidate-use, resolved-use,
+    unresolved-use, ambiguous-use, excluded-base, excluded-nested, and
+    excluded-self counts plus representative evidence. Any unresolved or
+    ambiguous candidate use makes the numeric count resolved_lower_bound; the
+    extractor never reports the project-resolved count silently as complete.
+  product_componentreuse: >-
+    Number of resolved incoming call/reference sites to the target function.
+    Repeated sites in the same caller count repeatedly, unlike fan-in, which
+    counts distinct caller functions. This is the frozen cross-language
+    operationalization for C/C++/Java/Python of the official SciTools C/C++
+    definition, "number of times a function or class is reused" through CallBy
+    or Typedby references
+    (https://docs.scitools.com/metrics/ComponentReuse.html). Typedby is
+    applicable to class/type targets, not this dataset's function target.
+    Unresolved, dynamic, or ambiguous potential sites make the numeric result a
+    lower bound.
+
+statuses:
+  successful_exact: ok_exact_revision
+  successful_partial: resolved_lower_bound
+  unavailable:
+    - repository_unavailable
+    - revision_unresolved
+    - tree_unavailable
+    - missing_blob_prerequisite
+    - parser_error
+    - target_file_not_in_revision
+    - target_source_unavailable
+    - entity_not_found
+    - ambiguous_entity
+    - not_applicable
+    - canonical_source_not_full_file
+    - canonical_source_binding_invalid
+    - canonical_entity_binding_mismatch
+    - canonical_entity_binding_ambiguous

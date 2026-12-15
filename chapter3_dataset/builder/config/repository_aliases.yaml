@@ -1,0 +1,24 @@
+schema_version: 1
+policy: >-
+  An alias may replace an unavailable fork only when every revision required by
+  the source ledger is verified to exist byte-identically in the named public
+  upstream or authoritative mirror. The requested repository identity remains
+  unchanged in all row keys and outputs; clone_url_used records the substitution.
+
+aliases:
+  aimtyaem/ipython:
+    canonical_slug: ipython/ipython
+    clone_url: https://github.com/ipython/ipython.git
+    reason: deleted fork; all 1 required fixing revisions verified through the GitHub commit API
+  prividentity/tensorflow:
+    canonical_slug: tensorflow/tensorflow
+    clone_url: https://github.com/tensorflow/tensorflow.git
+    reason: deleted fork; all 9 required fixing revisions verified through the GitHub commit API
+  tankuanhong/healthchecks:
+    canonical_slug: healthchecks/healthchecks
+    clone_url: https://github.com/healthchecks/healthchecks.git
+    reason: deleted fork; the single required fixing revision verified through the GitHub commit API
+  bminor/binutils-gdb:
+    canonical_slug: gnu/binutils-gdb
+    clone_url: https://gnu.googlesource.com/binutils-gdb
+    reason: unavailable GitHub mirror; authoritative mirror of the Sourceware binutils-gdb repository

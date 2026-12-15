@@ -1,0 +1,4 @@
+# inference (GPU cluster). Install a vLLM build matching your CUDA stack.
+# Schema-constrained JSON decoding works on both current vLLM
+# (StructuredOutputsParams) and older releases (GuidedDecodingParams).
+vllm>=0.8

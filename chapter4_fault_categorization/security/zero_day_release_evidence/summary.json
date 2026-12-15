@@ -1,0 +1,23 @@
+{
+  "cutoff": "2026-10-12",
+  "candidate_cves": 472,
+  "confirmed_release_cves": 454,
+  "original_cves": 68,
+  "original_nvd_confirmed": 65,
+  "original_now_release_confirmed": 66,
+  "new_candidate_cves": 404,
+  "new_confirmed_cves": 388,
+  "unresolved_cves": 18,
+  "confirmed_projectzero_cves": 395,
+  "projectzero_dessert_overlap": 7,
+  "new_patch_code_cves": 5,
+  "new_patch_functions": 19,
+  "new_patch_functions_by_language": {
+    "cpp": 17,
+    "java": 2
+  },
+  "confirmed_source_code_cves": 71,
+  "nvd_confirmed_cves": 451,
+  "cna_confirmed_cves": 2,
+  "primary_rca_confirmed_cves": 1
+}

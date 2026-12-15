@@ -1,0 +1,33 @@
+{
+  "schema": "fresh-fully-adjudicated-mechanism-reference-v1",
+  "reference_frozen_before_accuracy_comparison": true,
+  "sample": {
+    "path": "consensus_remediation/validation_sample_400.jsonl",
+    "sha256": "b95dfee4198e2b48c258b83b373eab7d7b08919a1973455fbe06ca5bceeb7303",
+    "n": 400
+  },
+  "reviewer_a": {
+    "path": "consensus_remediation/final_reviewer_a.jsonl",
+    "sha256": "b42f6c87f8f2ff6656c27b1224a73b92712623e650bf80a68acdd3a0e4507205"
+  },
+  "reviewer_b": {
+    "path": "consensus_remediation/final_reviewer_b.jsonl",
+    "sha256": "21aa01ebb2793e45b3fd434f1879edd735bfadb43513cba3fca090f206cd23d0"
+  },
+  "root_adjudications": {
+    "path": "consensus_remediation/final_root_adjudications.jsonl",
+    "sha256": "19586a7d2ce461ee2a89dec2f8f5744563c31792d0a798bff61a23d78704504d",
+    "records": 52
+  },
+  "resolution": {
+    "fault_type_disagreements": 52,
+    "unresolved_disagreements": 0,
+    "disagreements_count_as_campaign_errors": false,
+    "deterministic_odc_reference_records": 74
+  },
+  "reference": {
+    "path": "consensus_remediation/final_adjudicated_reference.jsonl",
+    "sha256": "bd0642458dec4fc01ad819232a3b436f87a9885f1d891440827f25e06fb8c96f",
+    "n": 400
+  }
+}

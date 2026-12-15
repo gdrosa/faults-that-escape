@@ -1,0 +1,100 @@
+schema_version: 1
+metric: entropy
+scope: function
+
+entity_source:
+  authoritative_input: canonical_source_metrics_faulty_and_fixed
+  policy: canonical_exact_matched_byte_spans_only
+  requirement: >-
+    A source side is eligible only when candidate selection is uniquely exact,
+    source_scope is full_file, the local source bytes reproduce source_sha256
+    and source_size_bytes, and the parser-recorded [start_byte,end_byte) slice
+    reproduces matched_entity_source_sha256. Ledger faulty_code/fixed_code
+    snippets and the former snippet-trained models are forbidden inputs.
+  unresolved_policy: null_with_explicit_status
+
+# The two papers describe incompatible naturalness models.  The C/C++--Java
+# artifact ships an executable fixed-code cross-validation protocol, whereas
+# the Python paper describes an ETH Py150 model but does not release that model
+# or its training corpus.  The authoritative union therefore applies the open,
+# leakage-controlled protocol uniformly and keeps released values reference-only.
+protocol:
+  model_family: modified_kneser_ney_kenlm
+  order: 5
+  folds: 5
+  seed: 42
+  split_unit: canonical_repository
+  model_partition: language
+  training_side: fixed
+  test_sides: [faulty, fixed]
+  percentile: 90.0
+  probability_log_base: 10
+  reported_unit: bits_per_token
+  bos_eos: true
+  token_denominator: lexical_tokens_plus_bos_eos
+  lmplz_flags: [--discount_fallback]
+
+normalization:
+  remove_comments: true
+  preserve_physical_nonempty_lines: true
+  string_placeholder: "<STR>"
+  number_placeholder: "<NUM>"
+  preserve_identifiers: true
+  identifier_role_normalization: false
+  java_literal_lexing: >-
+    Java character and ordinary string literals are replaced atomically. Text
+    blocks are recognized only with the JLS opening delimiter (three quotes,
+    optional horizontal whitespace, then a line terminator); quote and comment
+    markers inside the block never become code tokens. Physical line boundaries
+    are retained while literal contents are discarded.
+  c_cpp_literal_lexing: >-
+    Character and string literals with u8, u, U, or L encoding prefixes are
+    replaced atomically. C++ raw strings recognize the optional encoding prefix,
+    R marker, exact d-char delimiter of at most 16 characters, and matching
+    closing delimiter; quotes and comment markers in the raw body never become
+    code tokens. Physical line boundaries are retained while contents are
+    discarded.
+  note: >-
+    The C/C++--Java paper mentions role-aware identifier normalization, but
+    its released executable does not implement it.  This protocol follows the
+    executable behavior and records that discrepancy instead of inventing a
+    mapping.
+
+fold_assignment:
+  algorithm: deterministic_largest_group_first
+  detail: >-
+    Within each language, repositories are sorted by descending eligible-row
+    count, with SHA-256(seed, repository) as a deterministic tie-breaker, and
+    greedily assigned to the fold with the fewest rows.  A repository occurs
+    in exactly one held-out fold.
+
+missingness:
+  canonical_selection_not_unique_exact: null
+  non_full_file_or_unavailable_source: null
+  source_or_entity_hash_mismatch: null
+  empty_faulty_exact_entity: null
+  empty_fixed_exact_entity: excluded_from_training_and_fixed_score
+  empty_normalized_exact_entity: null
+  model_or_query_failure: fail_stage_without_publication
+  diagnostics_for_unscored_side: null
+  zero_fill: forbidden
+
+reproducibility:
+  implementation_binding: sha256_of_exact_stage_and_normalizer
+  normalization_runtime_binding: >-
+    Python implementation/version/executable digest plus NumPy, pandas,
+    PyArrow, and PyYAML versions and installed-distribution RECORD digests.
+  kenlm_runtime_binding: >-
+    SHA-256 of lmplz, build_binary, query, and every file in the pinned Boost
+    runtime directory, plus the resolved shared-library closure of each KenLM
+    executable; locale is fixed to C.
+  partial_language_publication: >-
+    A --language candidate run may use only explicitly non-canonical output and
+    manifest paths. It cannot overwrite either canonical publication target.
+
+outputs:
+  primary: entropy
+  primary_definition: faulty source scored by the held-out fixed-code model
+  repair_companion: entropy_fixed
+  repair_delta: entropy_repair_delta
+  repair_delta_definition: entropy_fixed minus entropy

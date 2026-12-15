@@ -1,0 +1,159 @@
+schema_version: 1
+frozen_on: "2026-08-13"
+purpose: >-
+  Explicit, fail-closed input and output contract for assembling the final
+  three-language metric datasets. All paths are relative to the experiment
+  directory unless experiment_root is set to an absolute path.
+
+contracts:
+  metric_union: config/paper_metric_union.yaml
+  metric_pipeline: config/metric_pipeline_artifacts.yaml
+  entropy_semantics: config/entropy_metric_semantics.yaml
+  issue_semantics: config/issue_lifecycle_semantics.yaml
+
+population_snapshot:
+  ledger_rows: 294351
+  extractable_rows: 289839
+  observation_rows: 283690
+  predictor_rows: 4505
+  predictor_candidate_rows: 4517
+  clean_labelled_observations: 216855
+  clean_residual_observations: 10753
+  clean_non_residual_observations: 206102
+
+omitted_inputs:
+  - roles: [project_fixed, project_requests_fixed]
+    decided_on: "2026-08-15"
+    decision: >-
+      The project-index engine runs on the faulty side only. Producing the
+      fixed side additionally requires fetching at least 4.3 million further
+      Git blobs (5,527,132 initially missing minus the 1,228,861 unique blobs
+      the faulty full-pass fetched, an upper bound on the overlap), which under
+      the measured faulty-side rate is roughly 19 hours holding the exclusive
+      object-store lease, plus a temporal index and a metric run over 193,065
+      requests. That serialized cost blocks process/history production for over
+      a day.
+    exact_cost: >-
+      Of the seven project-index metrics, only product_fan_out is a repair base
+      metric, so exactly three assembled columns lose their values:
+      product_fan_out_fixed, delta_product_fan_out_signed and
+      delta_product_fan_out_absolute. The other six project metrics have no
+      fixed-side counterpart in the schema. No value is zero-filled: the fixed
+      side simply carries null with its explicit per-metric status, and
+      repair_metric_inputs_present records product_fan_out as absent on every
+      row.
+    forbidden_substitute: >-
+      A fixed-side override table must never be synthesized to satisfy this
+      contract. Its manifest would have to declare a temporal-index binding
+      that was never built, which forges a proof rather than recording a gap.
+
+inputs:
+  ledger:
+    path: data/interim/source_record_ledger.parquet
+    manifest: manifests/01_source_record_ledger.json
+    rows: 294351
+    manifest_complete_required: false
+  row_observation_map:
+    path: data/interim/row_observation_map.parquet
+    manifest: manifests/07_observation_ledger.json
+    rows: 289839
+    manifest_complete_required: true
+  observations:
+    path: data/interim/observation_ledger.parquet
+    manifest: manifests/07_observation_ledger.json
+    rows: 283690
+    manifest_complete_required: true
+  predictor_membership:
+    path: data/interim/python_predictor_membership_summary.parquet
+    manifest: manifests/06_python_predictor_membership.json
+    rows: 4505
+    manifest_complete_required: true
+  predictor_candidates:
+    path: data/interim/python_predictor_membership_candidates.parquet
+    manifest: manifests/06_python_predictor_membership.json
+    rows: 4517
+    manifest_complete_required: true
+  source_faulty:
+    path: data/processed/canonical_source_metrics_faulty.parquet
+    manifest: manifests/canonical_source_metrics_faulty.json
+    rows: 289839
+    source_side: faulty
+    manifest_complete_required: true
+    baseline_partition_manifest: manifests/static_metric_partitions_faulty.json
+    recovery_manifest: manifests/python_artifact_encoding_recovery_faulty.json
+    reviewed_custom_provenance_required: true
+  source_fixed:
+    path: data/processed/canonical_source_metrics_fixed.parquet
+    manifest: manifests/canonical_source_metrics_fixed.json
+    rows: 289839
+    source_side: fixed
+    manifest_complete_required: true
+    baseline_partition_manifest: manifests/static_metric_partitions_fixed.json
+    recovery_manifest: manifests/python_artifact_encoding_recovery_fixed.json
+    reviewed_custom_provenance_required: true
+  project_faulty:
+    path: data/processed/canonical_project_metric_overrides_faulty.parquet
+    manifest: manifests/canonical_project_metric_overrides_faulty.json
+    source_side: faulty
+    manifest_complete_required: true
+    temporal_index_manifest: manifests/project_temporal_index_faulty.json
+  project_requests_faulty:
+    path: data/production/project_metric_requests_faulty.parquet
+    manifest: manifests/canonical_project_metric_overrides_faulty.json
+    source_side: faulty
+    manifest_complete_required: true
+  process:
+    path: data/processed/canonical_process_metrics.parquet
+    manifest: manifests/canonical_process_metrics.json
+    rows: 289839
+    manifest_complete_required: true
+  entropy:
+    path: data/processed/canonical_entropy_metrics.parquet
+    manifest: manifests/canonical_entropy_metrics.json
+    rows: 289839
+    manifest_complete_required: true
+    fold_assignments: data/interim/entropy_metrics/fold_assignments.parquet
+    fold_assignments_sha256: aab6df36a940400db5831fc1d5d004af2c179bbd494fd36bef845d3e3aa9ef9f
+    exact_entity_source_required: true
+  issue:
+    path: data/processed/issue_lifecycle_metrics_by_row.parquet
+    manifest: manifests/07_issue_lifecycle_extract.json
+    provenance_attestation: manifests/07_issue_lifecycle_provenance_attestation.json
+    rows: 294351
+    manifest_complete_required: true
+    completion_contract: >-
+      The issue extractor must set complete=true only after its resumable
+      request plan has no retrievable main/comment/timeline page left pending.
+      A structurally row-complete offline-cache or request-capped snapshot is
+      an interim artifact and must not pass final assembly.
+
+language_views:
+  c_cpp: [c, cpp]
+  java: [java]
+  python: [python]
+
+outputs:
+  row_preserving: data/processed/full_population_metrics_by_row.parquet
+  observation_deduplicated: data/processed/full_population_metrics_by_observation.parquet
+  clean_unified: data/processed/clean_labelled_metrics_unified.parquet
+  clean_c_cpp: data/processed/clean_labelled_metrics_c_cpp.parquet
+  clean_java: data/processed/clean_labelled_metrics_java.parquet
+  clean_python: data/processed/clean_labelled_metrics_python.parquet
+  predictor: data/processed/python_predictor_cohort_metrics.parquet
+  repair_by_row: data/processed/repair_metrics_by_row.parquet
+  repair_clean_pairs: data/processed/repair_pairs_clean_observations.parquet
+  schema: data/processed/final_dataset_schema.json
+  coverage: results/coverage/final_dataset_metric_coverage.csv
+  view_counts: results/coverage/final_dataset_view_counts.csv
+  preflight: results/coverage/final_dataset_assembly_preflight.json
+  preflight_manifest: manifests/final_dataset_assembly_preflight.json
+  manifest: manifests/08_final_dataset_assembly.json
+
+policies:
+  require_exact_metric_status_keys: true
+  released_numeric_fallback: forbidden
+  project_override: replace_only_the_seven_frozen_project_metrics
+  observation_representative: observation_ledger.canonical_row_id
+  predictor_ambiguous_membership: preserve_row_and_null_all_joined_metrics
+  unknown_or_conflicting_labels: retain_outside_clean_labelled_views
+  overwrite_existing_outputs: false

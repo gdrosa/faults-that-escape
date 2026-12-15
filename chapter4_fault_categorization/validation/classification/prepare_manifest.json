@@ -1,0 +1,56 @@
+{
+  "schema": "consensus-remediation-prepare-v1",
+  "prepared_at_utc": "2026-08-08T12:29:04.858879+00:00",
+  "purpose": "second independent blind text pass after diagnostic validation",
+  "pilot_is_development_only": true,
+  "scope": {
+    "balanced_target": 5568,
+    "text_records": 4568,
+    "deterministic_odc_records": 1000,
+    "strata": {
+      "residual:cpp": 568,
+      "non_residual:cpp": 1000,
+      "residual:java": 1000,
+      "non_residual:java": 1000,
+      "residual:python": 1000,
+      "non_residual:python": 1000
+    }
+  },
+  "preservation": {
+    "inherited_residuality_modified": false,
+    "security_modified": false,
+    "odc_mechanism_modified": false
+  },
+  "blindness": {
+    "second_pass_contains_first_pass_labels": false,
+    "second_pass_contains_pilot_or_reference_labels": false
+  },
+  "inputs": {
+    "source_prepare_manifest": {
+      "path": "remediation_iid400/prepare_manifest.json",
+      "sha256": "b175d86d7dd9d3e058b2d4edb145e058e4f9133545e68b9de9120e87fd3d8712"
+    },
+    "target_source_ledger": {
+      "path": "remediation_iid400/target_source_ledger.jsonl",
+      "sha256": "3e05d56fc8a800b9be3857a16e61ec6bad022fd0ec907957d3d73219dcddadad"
+    },
+    "codebook": {
+      "path": "codebook.json",
+      "sha256": "cedda9133171b84ba5b33ad91835737d8d5d5422f020e9ecda9093b90d91036a"
+    }
+  },
+  "outputs": {
+    "blind_text_records": {
+      "path": "consensus_remediation/blind_text_records.jsonl",
+      "sha256": "5267f289da31ea5f9f6ba03b892e0b12355fbfcd43760724ece41ab285d594e1"
+    },
+    "system": {
+      "path": "consensus_remediation/classification_system.txt",
+      "sha256": "0a755961585b86ca9e02f97477429e434c7bbd1ce3245d5da278ed4e3368e8e6"
+    },
+    "batch_manifest": {
+      "path": "consensus_remediation/classification_batches_manifest.json",
+      "sha256": "cce2c0d6f7e308268e5aab578a5d99242683f64066a1a5be38c1820bfd524c08"
+    }
+  }
+}

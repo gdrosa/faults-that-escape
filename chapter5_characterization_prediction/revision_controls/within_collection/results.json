@@ -1,0 +1,158 @@
+{
+  "adequate_projects": [
+    "antirez/redis",
+    "apache/incubator-doris"
+  ],
+  "candidate_event_counts": {
+    "non_residual": 274,
+    "residual": 124
+  },
+  "candidate_rows_after_project_gate": 1286,
+  "conflicting_body_hashes": 0,
+  "eligible_deduplicated_rows": 1572,
+  "events_by_project_class": [
+    {
+      "non_residual": 13,
+      "project": "01org/tpm2.0-tools",
+      "residual": 0
+    },
+    {
+      "non_residual": 0,
+      "project": "adrienverge/openfortivpn",
+      "residual": 2
+    },
+    {
+      "non_residual": 2,
+      "project": "aircrack-ng/aircrack-ng",
+      "residual": 0
+    },
+    {
+      "non_residual": 35,
+      "project": "antirez/redis",
+      "residual": 63
+    },
+    {
+      "non_residual": 239,
+      "project": "apache/incubator-doris",
+      "residual": 61
+    },
+    {
+      "non_residual": 1,
+      "project": "apache/trafficserver",
+      "residual": 3
+    },
+    {
+      "non_residual": 2,
+      "project": "bagder/curl",
+      "residual": 0
+    },
+    {
+      "non_residual": 1,
+      "project": "bareos/bareos",
+      "residual": 0
+    },
+    {
+      "non_residual": 3,
+      "project": "exiv2/exiv2",
+      "residual": 0
+    },
+    {
+      "non_residual": 2,
+      "project": "jbeder/yaml-cpp",
+      "residual": 0
+    },
+    {
+      "non_residual": 43,
+      "project": "mbed-tls/mbedtls",
+      "residual": 0
+    },
+    {
+      "non_residual": 4,
+      "project": "ntop/ndpi",
+      "residual": 0
+    },
+    {
+      "non_residual": 11,
+      "project": "opensc/opensc",
+      "residual": 0
+    },
+    {
+      "non_residual": 33,
+      "project": "osgeo/gdal",
+      "residual": 0
+    },
+    {
+      "non_residual": 6,
+      "project": "osgeo/proj",
+      "residual": 0
+    },
+    {
+      "non_residual": 1,
+      "project": "pcre2project/pcre2",
+      "residual": 0
+    },
+    {
+      "non_residual": 0,
+      "project": "perl/perl5",
+      "residual": 4
+    },
+    {
+      "non_residual": 0,
+      "project": "powerdns/pdns",
+      "residual": 1
+    },
+    {
+      "non_residual": 2,
+      "project": "virustotal/yara",
+      "residual": 2
+    },
+    {
+      "non_residual": 0,
+      "project": "zlmediakit/zlmediakit",
+      "residual": 5
+    }
+  ],
+  "explicit_ledger_counts": {
+    "non_residual": 1634,
+    "residual": 453
+  },
+  "gate": "3 projects each with >=5 observed fix components/class; >=20 components/class overall",
+  "gate_passed": false,
+  "ledger_sha256": "13ade963591ed342f309ae0d6a502edd1138d6ddd587cdf4978468e179cb414b",
+  "metric_admission": [
+    {
+      "class": "non_residual",
+      "eligibility": "eligible_exact_full_source_entity",
+      "rows": 1295
+    },
+    {
+      "class": "non_residual",
+      "eligibility": "ineligible_artifact_snippet_function_only",
+      "rows": 154
+    },
+    {
+      "class": "non_residual",
+      "eligibility": "nan",
+      "rows": 185
+    },
+    {
+      "class": "residual",
+      "eligibility": "eligible_exact_full_source_entity",
+      "rows": 303
+    },
+    {
+      "class": "residual",
+      "eligibility": "ineligible_artifact_snippet_function_only",
+      "rows": 73
+    },
+    {
+      "class": "residual",
+      "eligibility": "nan",
+      "rows": 77
+    }
+  ],
+  "metric_input_sha256": "c0f6874817cc5dfe0b23bca7d251228021241c59ffd2e51c274a27d54b89c1b6",
+  "result": "No model fitted: admission gate failed; source-label coexistence is not sufficient.",
+  "script_sha256": "9742911f6a978ff089dceb42c6e976aa82e126dd72e38715d5b0e1e5f701d4a9",
+  "target": "explicit source-ledger label within one acquisition collection, not independently verified release status"
+}

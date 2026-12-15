@@ -1,0 +1,150 @@
+schema_version: 1
+frozen_on: "2026-08-13"
+purpose: >-
+  Fail-closed, post-assembly validation policy for final metric datasets and
+  predictor feature allowlists. The validator is read-only with respect to all
+  upstream and final datasets; it may write only its report and manifest.
+
+assembly:
+  configuration: config/final_dataset_assembly.yaml
+  manifest: manifests/08_final_dataset_assembly.json
+  required_stage: 08_final_dataset_assembly
+  required_complete: true
+  required_invariants:
+    preflight_ready: true
+    row_id_unique: true
+    observation_id_unique: true
+    predictor_rows_preserved: true
+    predictor_ambiguous_membership_not_selected: true
+    reviewed_custom_source_provenance_verified: true
+    end_to_end_custom_metric_provenance_verified: true
+    released_numeric_metrics_used: false
+    understand_used: false
+    numeric_missing_values_zero_filled: false
+    all_metric_status_maps_have_exact_union_keys: true
+
+contracts:
+  metric_union: config/paper_metric_union.yaml
+  metric_pipeline: config/metric_pipeline_artifacts.yaml
+  analysis_protocol: config/full_population_analysis_protocol.yaml
+
+authoritative_key_sources:
+  row_population:
+    assembly_input: ledger
+    key: row_id
+    filter_column: included_in_extractable_universe
+    filter_value: true
+  observations:
+    assembly_input: observations
+    key: observation_id
+  clean_observations:
+    assembly_input: observations
+    key: observation_id
+    filter_column: included_in_labelled_analysis
+    filter_value: true
+  predictor_rows:
+    assembly_input: predictor_membership
+    key: predictor_row_id
+
+datasets:
+  row_preserving:
+    output_key: row_preserving
+    role: metric_base
+    key: row_id
+    expected_rows_from: extractable_rows
+    expected_key_source: row_population
+  observation_deduplicated:
+    output_key: observation_deduplicated
+    role: metric_observation
+    key: observation_id
+    expected_rows_from: observation_rows
+    expected_key_source: observations
+  clean_unified:
+    output_key: clean_unified
+    role: metric_clean
+    key: observation_id
+    expected_rows_from: clean_labelled_observations
+    expected_key_source: clean_observations
+  clean_c_cpp:
+    output_key: clean_c_cpp
+    role: metric_language_view
+    key: observation_id
+    languages: [c, cpp]
+  clean_java:
+    output_key: clean_java
+    role: metric_language_view
+    key: observation_id
+    languages: [java]
+  clean_python:
+    output_key: clean_python
+    role: metric_language_view
+    key: observation_id
+    languages: [python]
+  predictor:
+    output_key: predictor
+    role: metric_predictor
+    key: predictor_row_id
+    expected_rows_from: predictor_rows
+    expected_key_source: predictor_rows
+  repair_by_row:
+    output_key: repair_by_row
+    role: repair_base
+    key: row_id
+    expected_rows_from: extractable_rows
+    expected_key_source: row_population
+  repair_clean_pairs:
+    output_key: repair_clean_pairs
+    role: repair_clean
+    key: observation_id
+
+status_value_policy:
+  exact_value_statuses:
+    - ok
+    - ok_exact_revision
+  explicitly_partial_value_statuses:
+    - parsed_with_recovery
+    - syntactic_approximation_unresolved_symbols
+    - syntactic_approximation_dynamic_python
+    - resolved_lower_bound
+  forbidden_status_exact:
+    - pending
+    - missing_status
+    - extractor_internal_error
+    - status_missing_internal_error
+    - extractor_exception
+  forbidden_status_regex:
+    - "(^|_)pending($|_)"
+    - "internal_error"
+    - "extractor_exception"
+    - "retryable"
+  python_only_non_python_status: not_applicable
+  require_numeric_metric_values: true
+  require_finite_metric_values: true
+
+repair_status_value_policy:
+  exact_value_statuses: [ok, ok_exact_revision]
+  explicitly_partial_value_statuses:
+    - parsed_with_recovery
+    - syntactic_approximation_unresolved_symbols
+    - syntactic_approximation_dynamic_python
+    - resolved_lower_bound
+  explicitly_partial_value_status_regex:
+    - "^computed_with_status_"
+  forbidden_status_regex:
+    - "(^|_)pending($|_)"
+    - "internal_error"
+    - "extractor_exception"
+    - "retryable"
+
+manifest_chain:
+  verify_all_assembly_outputs: true
+  verify_all_configured_inputs: true
+  verify_nested_path_sha256_descriptors: true
+  verify_generator_hashes_when_resolvable: true
+
+reports:
+  preflight: results/validation/final_dataset_validation_preflight.json
+  preflight_manifest: manifests/final_dataset_validation_preflight.json
+  validation: results/validation/final_dataset_validation.json
+  validation_manifest: manifests/09_final_dataset_validation.json
+  maximum_retained_errors: 200

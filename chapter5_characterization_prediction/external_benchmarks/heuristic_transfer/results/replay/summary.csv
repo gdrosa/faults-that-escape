@@ -1,0 +1,9 @@
+benchmark,scope,view,total_available,rows,negative,positive,groups,projects,metadata_available,unusable
+manybugs,catalogue,full,185,84,30,54,79,2,84,101
+manybugs,catalogue,balanced,185,75,30,45,70,2,84,101
+manybugs,metrics,full,92,59,20,39,57,2,59,33
+manybugs,metrics,balanced,92,50,20,30,48,2,59,33
+defects4j,catalogue,full,833,795,177,618,756,17,798,38
+defects4j,catalogue,balanced,833,442,177,265,403,17,798,38
+defects4j,metrics,full,532,526,110,416,508,16,526,6
+defects4j,metrics,balanced,532,275,110,165,262,16,526,6

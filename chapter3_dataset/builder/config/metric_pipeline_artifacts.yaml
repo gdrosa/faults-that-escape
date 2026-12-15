@@ -1,0 +1,223 @@
+schema_version: 1
+population:
+  canonical_rows: source_record_ledger rows where included_in_extractable_universe is true
+  expected_snapshot_rows: 289839
+  key: row_id
+  sides: [faulty, fixed]
+
+candidate_requests:
+  faulty_directory: data/production/source_metric_requests/faulty/shards
+  fixed_directory: data/production/source_metric_requests/fixed/shards
+  partition: "uint64(sha256(extraction_request_id)[0:16], 16) modulo shard_count"
+  uniqueness: [extraction_request_id, source_side]
+  required_columns:
+    - row_id
+    - extraction_request_id
+    - source_side
+    - language
+    - repo_slug
+    - faulty_revision
+    - fixing_commit_sha
+    - candidate_rank
+    - candidate_count
+    - candidate_path
+    - function_name
+    - class_name
+    - faulty_code
+    - fixed_code
+    - candidate_preparation_status
+  source_columns:
+    faulty: [cache_path, source_request_id]
+    fixed: [fixed_cache_path, fixed_source_request_id, fixed_candidate_path]
+
+static_partition_outputs:
+  faulty_root: data/production/source_metric_outputs/faulty
+  fixed_root: data/production/source_metric_outputs/fixed
+  directory_per_request_shard: true
+  worker_input_scan: exactly one prepared Parquet shard
+  resume_key: [extraction_request_id, source_side]
+  launch_manifest_name: partition_run_manifest.json
+  benchmark_report: results/validation/static_metric_partition_benchmark.json
+  benchmark_gate: full_launch_recommended is true
+
+fixed_source_retrieval:
+  requests: data/interim/fixed_source_file_requests.parquet
+  status: data/interim/fixed_source_download_status.parquet
+  cache: cache/fixed_source_files
+
+post_selection_source_metrics:
+  faulty: data/processed/canonical_source_metrics_faulty.parquet
+  fixed: data/processed/canonical_source_metrics_fixed.parquet
+  manifest_faulty: manifests/canonical_source_metrics_faulty.json
+  manifest_fixed: manifests/canonical_source_metrics_fixed.json
+  cardinality: exactly one row for every canonical population row
+  uniqueness: [row_id, source_side]
+  selection_provenance_columns:
+    - selection_status
+    - selected_extraction_request_id
+    - candidate_output_count
+    - candidate_exact_match_count
+  source_provenance_columns:
+    - source_retrieval_status
+    - source_input_locator
+    - source_sha256
+    - source_size_bytes
+    - parser_status
+    - entity_match_status
+    - entity_match_evidence
+    - matched_entity_qualified_name
+    - matched_enclosing_class_qualified_name
+    - matched_entity_start_line
+    - matched_entity_end_line
+    - matched_entity_start_byte
+    - matched_entity_end_byte
+    - matched_entity_source_sha256
+  status_columns: [metric_status_map, family_status_map]
+  contract: >-
+    A unique matched_exact candidate is copied with its complete 60-key
+    metric_status_map. Zero or multiple exact candidates produce one canonical
+    row with all 60 metric values null and an explicit candidate-selection
+    status; no candidate rank or file order is a tie-breaker.
+
+project_requests:
+  faulty: data/production/project_metric_requests_faulty.parquet
+  fixed: data/production/project_metric_requests_fixed.parquet
+  cardinality: one row for each uniquely selected source candidate only
+  uniqueness: [row_id, source_side]
+  partitioned_faulty_directory: data/production/project_metric_request_shards/faulty
+  partitioned_fixed_directory: data/production/project_metric_request_shards/fixed
+  partition_manifest_faulty: manifests/project_metric_request_partitions_faulty.json
+  partition_manifest_fixed: manifests/project_metric_request_partitions_fixed.json
+  partition: "uint64(sha256('repo:' + lower(repo_slug))[0:16], 16) modulo shard_count"
+  invariant: every nonempty repo_slug occurs in exactly one shard
+
+project_partition_outputs:
+  faulty_root: data/production/project_metric_outputs/faulty
+  fixed_root: data/production/project_metric_outputs/fixed
+  directory_per_repository_shard: true
+  index_mode: targeted
+  resume_key: [extraction_request_id, source_side]
+  launch_manifest_name: partition_run_manifest.json
+  benchmark_report_faulty: results/validation/project_index_stratified_benchmark_faulty.json
+  benchmark_report_fixed: results/validation/project_index_stratified_benchmark_fixed.json
+  benchmark_gate: full_launch_recommended is true after canonical post-selection rerun
+
+project_source_coverage:
+  faulty_directory: data/production/project_source_coverage/faulty
+  fixed_directory: data/production/project_source_coverage/fixed
+  manifest_faulty: manifests/project_source_coverage_faulty.json
+  manifest_fixed: manifests/project_source_coverage_fixed.json
+  exact_gate: >-
+    complete=true, source_coverage_complete=true, zero final missing source
+    blob paths, zero incomplete revision groups, and every production request
+    shard/hash covered
+  fetch_policy: bounded OID batches deduplicated per repository
+  repository_access_lock: data/interim/repository_object_store_access.lock
+  lock_modes: {inventory: shared, fetch_missing: exclusive}
+
+project_temporal_index:
+  faulty_directory: data/production/project_temporal_index/faulty
+  fixed_directory: data/production/project_temporal_index/fixed
+  manifest_faulty: manifests/project_temporal_index_faulty.json
+  manifest_fixed: manifests/project_temporal_index_fixed.json
+  cache: cache/project_index
+  exact_gate: >-
+    complete=true, every source-covered repository/language has exactly one
+    hash-verified SQLite blob-union index, every requested resolved revision
+    registers its exact tree and blob-set digest, and job_failure_count=0
+  reuse: >-
+    Parse every unique immutable source blob once per language/parser version;
+    compose revision query candidates by intersecting identifier-to-blob
+    postings with the cached exact revision tree.
+
+project_metric_overrides:
+  faulty: data/processed/canonical_project_metric_overrides_faulty.parquet
+  fixed: data/processed/canonical_project_metric_overrides_fixed.parquet
+  manifest_faulty: manifests/canonical_project_metric_overrides_faulty.json
+  manifest_fixed: manifests/canonical_project_metric_overrides_fixed.json
+  uniqueness: [row_id, source_side]
+  required_metrics:
+    - product_fan_in
+    - product_fan_out
+    - product_componentreuse
+    - class_countdeclmethodall
+    - class_countclassderived
+    - class_countclasscoupled
+    - class_maxinheritancetree
+  required_columns:
+    - row_id
+    - source_side
+    - extraction_request_id
+    - repo_slug
+    - requested_revision
+    - resolved_revision
+    - entity_match_status
+    - project_metric_status_map
+    - project_index_diagnostics
+    - matched_entity_qualified_name
+    - matched_enclosing_class_qualified_name
+    - matched_entity_path
+    - matched_entity_blob_sha
+    - matched_entity_start_line
+    - matched_entity_end_line
+    - matched_entity_start_byte
+    - matched_entity_end_byte
+    - matched_entity_source_sha256
+    - source_input_locator
+    - source_git_blob_sha
+    - source_sha256
+    - source_size_bytes
+  contract: >-
+    This is a sparse, merge-ready override table for uniquely selected source
+    rows. The final assembler left-joins it onto the canonical source table by
+    row_id and source_side and replaces only the seven project-index metric
+    values/statuses. Absence is not zero and must retain an explicit project
+    prerequisite/selection status.
+  completeness_proof: >-
+    Each manifest must set complete=true only after every row in the
+    corresponding post-selection project request table has exactly one override
+    row or one explicit row-level project failure status. The manifest records
+    request_rows, output_rows, unique_row_side_count, missing_request_rows,
+    duplicate_row_side_count, input/output hashes, implementation/contracts,
+    and the seven-key project status-map invariant. The final assembler must
+    refuse absent manifests, complete=false, nonzero missing/duplicates, or
+    cardinality mismatch.
+
+exact_entity_entropy:
+  implementation: scripts/entropy_metrics_exact_sources.py
+  faulty_canonical_source: data/processed/canonical_source_metrics_faulty.parquet
+  fixed_canonical_source: data/processed/canonical_source_metrics_fixed.parquet
+  frozen_fold_assignments: data/interim/entropy_metrics/fold_assignments.parquet
+  work_directory: data/production/entropy_exact_sources
+  output: data/processed/canonical_entropy_metrics.parquet
+  manifest: manifests/canonical_entropy_metrics.json
+  entity_source_policy: canonical_exact_matched_byte_spans_only
+  training_source_policy: exact_fixed_entities_outside_heldout_fold
+  forbidden_inputs:
+    - data/interim/source_record_ledger.parquet:faulty_code
+    - data/interim/source_record_ledger.parquet:fixed_code
+    - data/interim/entropy_metrics/models
+  exact_gate: >-
+    Both current canonical source Parquets and selector manifests are hash
+    bound; the pre-existing repository-disjoint folds are used without
+    recomputation; every non-null score comes from a hash-verified exact entity
+    byte span; all language/fold models are newly trained from held-out fixed
+    entities; and all 289839 rows are emitted with explicit missingness.
+
+selection:
+  accepted_candidate_status: matched_exact
+  canonical_success_status: selected_unique_exact
+  repair_eligibility: >-
+    Both canonical faulty and fixed rows must have
+    selection_status=selected_unique_exact. A one-sided exact selection is not
+    repair-comparison eligible.
+  unique_rule: exactly one accepted candidate per row and side
+  forbidden_tiebreakers: [candidate_rank, input_order, lexical_path_order, first, last]
+  unresolved_statuses:
+    - candidate_selection_no_exact_match
+    - candidate_selection_multiple_exact_matches
+    - candidate_output_missing
+  project_order: >-
+    Run project indexing only after source candidate selection, using the
+    emitted project request table. Never project-index every expanded path
+    candidate and then select by value availability.

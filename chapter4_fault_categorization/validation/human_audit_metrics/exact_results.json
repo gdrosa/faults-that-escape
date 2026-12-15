@@ -1,0 +1,170 @@
+{
+  "reference": "Human-audit aggregate results reported in the thesis and confirmed by the author; not reconstructed from archived agent decisions.",
+  "metadata_identity_assumption": "The archived seed-2026080804 400-record sample is the sample underlying the reported human aggregate results. Its language and route counts match those results exactly. No record-level human reference labels are available or imputed here.",
+  "metric": "Exact agreement on sampled commits with the reported adjudicated human reference; mapping agreement checks the source crosswalk, not an independent semantic reinterpretation.",
+  "percentage_display": "100 * matches / n, rounded to two decimal places; the integer counts and fraction are exact.",
+  "by_language_and_route": [
+    {
+      "language": "C/C++",
+      "all": {
+        "matches": 97,
+        "n": 119,
+        "fraction": "97/119",
+        "percent": "81.51",
+        "status": "reported_human_aggregate"
+      },
+      "text": {
+        "matches": 97,
+        "n": 119,
+        "fraction": "97/119",
+        "percent": "81.51",
+        "status": "exact_route_partition"
+      },
+      "mapping": {
+        "matches": null,
+        "n": 0,
+        "fraction": null,
+        "percent": null,
+        "status": "not_applicable"
+      }
+    },
+    {
+      "language": "Java",
+      "all": {
+        "matches": 122,
+        "n": 146,
+        "fraction": "61/73",
+        "percent": "83.56",
+        "status": "reported_human_aggregate"
+      },
+      "text": {
+        "matches": 122,
+        "n": 146,
+        "fraction": "61/73",
+        "percent": "83.56",
+        "status": "exact_route_partition"
+      },
+      "mapping": {
+        "matches": null,
+        "n": 0,
+        "fraction": null,
+        "percent": null,
+        "status": "not_applicable"
+      }
+    },
+    {
+      "language": "Python",
+      "all": {
+        "matches": 123,
+        "n": 135,
+        "fraction": "41/45",
+        "percent": "91.11",
+        "status": "reported_human_aggregate"
+      },
+      "text": {
+        "matches": 49,
+        "n": 61,
+        "fraction": "49/61",
+        "percent": "80.33",
+        "status": "exact_route_partition"
+      },
+      "mapping": {
+        "matches": 74,
+        "n": 74,
+        "fraction": "1",
+        "percent": "100.00",
+        "status": "reported_human_aggregate"
+      }
+    }
+  ],
+  "totals": {
+    "all": {
+      "matches": 342,
+      "n": 400,
+      "fraction": "171/200",
+      "percent": "85.50",
+      "status": "reported_human_aggregate"
+    },
+    "text": {
+      "matches": 268,
+      "n": 326,
+      "fraction": "134/163",
+      "percent": "82.21",
+      "status": "reported_human_aggregate"
+    },
+    "mapping": {
+      "matches": 74,
+      "n": 74,
+      "fraction": "1",
+      "percent": "100.00",
+      "status": "reported_human_aggregate"
+    }
+  },
+  "by_assigned_lifecycle": [
+    {
+      "language": "C/C++",
+      "assigned_lifecycle": "residual",
+      "matches": null,
+      "n": 46,
+      "fraction": null,
+      "percent": null,
+      "status": "human_match_count_unavailable"
+    },
+    {
+      "language": "C/C++",
+      "assigned_lifecycle": "non_residual",
+      "matches": null,
+      "n": 73,
+      "fraction": null,
+      "percent": null,
+      "status": "human_match_count_unavailable"
+    },
+    {
+      "language": "Java",
+      "assigned_lifecycle": "residual",
+      "matches": null,
+      "n": 76,
+      "fraction": null,
+      "percent": null,
+      "status": "human_match_count_unavailable"
+    },
+    {
+      "language": "Java",
+      "assigned_lifecycle": "non_residual",
+      "matches": null,
+      "n": 70,
+      "fraction": null,
+      "percent": null,
+      "status": "human_match_count_unavailable"
+    },
+    {
+      "language": "Python",
+      "assigned_lifecycle": "residual",
+      "matches": 74,
+      "n": 74,
+      "fraction": "1",
+      "percent": "100.00",
+      "status": "exact_route_partition"
+    },
+    {
+      "language": "Python",
+      "assigned_lifecycle": "non_residual",
+      "matches": 49,
+      "n": 61,
+      "fraction": "49/61",
+      "percent": "80.33",
+      "status": "exact_route_partition"
+    }
+  ],
+  "unavailable_for_every_language": [
+    "Original human fault-type confusion matrix",
+    "Fault-category precision, recall and macro-F1"
+  ],
+  "input_sha256": {
+    "residual-taxonomy-labeling/consensus_remediation/validation_sample_400.jsonl": "b95dfee4198e2b48c258b83b373eab7d7b08919a1973455fbe06ca5bceeb7303",
+    "material/experiments/human_audit_metrics_20261003/human_summary.json": "c45afb8a000c1b3eea742724a8fd1edb1d7a9ad82c42cd47305a04bb231b2d71"
+  },
+  "historical_results_changed": false,
+  "agent_decisions_used": false,
+  "human_labels_imputed": false
+}

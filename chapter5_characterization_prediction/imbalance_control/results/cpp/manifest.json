@@ -1,0 +1,63 @@
+{
+  "balanced_training": {
+    "components": 1051,
+    "n": 2334,
+    "nr": 1167,
+    "projects": 23,
+    "r": 1167,
+    "residual_fraction": 0.5
+  },
+  "cohort": {
+    "components": 21180,
+    "n": 67267,
+    "nr": 65325,
+    "projects": 49,
+    "r": 1942,
+    "residual_fraction": 0.028870025421083145
+  },
+  "complete": true,
+  "duration_seconds": 7.098801269661635,
+  "external_excluded": 0,
+  "feature_count": 19,
+  "feature_view": "product_metrics_and_four_product_ratios",
+  "folds": 5,
+  "full_training": {
+    "components": 16981,
+    "n": 53811,
+    "nr": 52258,
+    "projects": 49,
+    "r": 1553,
+    "residual_fraction": 0.02886027020497668
+  },
+  "language": "cpp",
+  "model": "hist_7",
+  "model_seed": 20260910,
+  "outputs": {
+    "membership.parquet": "eaa3173dcaa67c8255bc232636efd8cbbec622c01817332547646a5b8ff17e76",
+    "results.json": "1c7e096488a2d98854a52236780a4e33a96ab89c46fd90c2418aff68fa67f4d5",
+    "test_predictions.parquet": "8a52c2a9966de8cf6300aafa02eeebb82ccb16f2a44ffca00b90b16fb976b117"
+  },
+  "overlap": {
+    "event": 0,
+    "faulty_code_sha256": 0,
+    "row_id": 0
+  },
+  "parameters": {
+    "family": "hist",
+    "l2_regularization": 5,
+    "max_iter": 400,
+    "max_leaf_nodes": 7
+  },
+  "sampling_seed": 20260906,
+  "split_seed": 20261009,
+  "test": {
+    "components": 4199,
+    "n": 13456,
+    "nr": 13067,
+    "projects": 43,
+    "r": 389,
+    "residual_fraction": 0.028909036860879905
+  },
+  "test_fold": 0,
+  "threshold": 0.5
+}

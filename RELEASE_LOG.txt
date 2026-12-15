@@ -1,0 +1,27 @@
+chapter3_dataset/ledger/source_record_ledger.parquet: kept 152097, withheld 142254 pool rows
+chapter4_fault_categorization/ledger/frozen_remediated_ledger.jsonl: kept 3568, withheld 2000
+chapter4_fault_categorization/validation/classification/pass_agreements.jsonl: kept 1989, withheld 1552
+chapter4_fault_categorization/validation/classification/pass_disagreements.jsonl: kept 579, withheld 448
+chapter4_fault_categorization/validation/classification/validation_sample_400.jsonl: kept 257, withheld 143
+chapter4_fault_categorization/validation/classification/final_reviewer_a.jsonl: kept 257, withheld 143
+chapter4_fault_categorization/validation/classification/final_reviewer_b.jsonl: kept 257, withheld 143
+chapter4_fault_categorization/validation/classification/final_text_disagreements.jsonl: kept 27, withheld 25
+chapter4_fault_categorization/validation/classification/final_root_adjudications.jsonl: kept 27, withheld 25
+chapter4_fault_categorization/validation/classification/final_root_choices.jsonl: kept 27, withheld 25
+chapter4_fault_categorization/validation/classification/final_adjudicated_reference.jsonl: kept 257, withheld 143
+chapter4_fault_categorization/validation/classification/final_scored_records.jsonl: kept 257, withheld 143
+chapter4_fault_categorization/validation/packet_audit_development/review.tsv: kept 137, withheld 263
+chapter4_fault_categorization/validation/packet_audit_development/sample_400.jsonl: kept 137, withheld 263
+chapter4_fault_categorization/validation/packet_audit_confirmatory/review.tsv: kept 154, withheld 246
+chapter4_fault_categorization/validation/packet_audit_confirmatory/sample_400.jsonl: kept 154, withheld 246
+chapter4_fault_categorization/security/subclass_overlay/cve_provenance_overlay.csv: kept 1009, withheld 0
+chapter4_fault_categorization/security/subclass_overlay/nvd_lifecycle_overlay.csv: kept 68, withheld 0
+chapter4_fault_categorization/security/subclass_overlay/nvd_affected_version_evidence.csv: kept 789, withheld 0
+chapter4_fault_categorization/ledger/fault_type_ledger.jsonl: masked 22 email addresses
+chapter4_fault_categorization/validation/packet_audit_confirmatory/sample_400.jsonl: masked 23 email addresses
+chapter4_fault_categorization/validation/classification/validation_sample_400.jsonl: masked 2 email addresses
+chapter4_fault_categorization/validation/packet_audit_development/sample_400.jsonl: masked 38 email addresses
+chapter5_characterization_prediction/external_benchmarks/heuristic_transfer/results/replay/manybugs_metrics_full.csv: masked 3 email addresses
+chapter5_characterization_prediction/external_benchmarks/heuristic_transfer/results/replay/manybugs_metrics_balanced.csv: masked 3 email addresses
+chapter5_characterization_prediction/external_benchmarks/heuristic_transfer/results/replay/manybugs_catalogue_full.csv: masked 3 email addresses
+chapter5_characterization_prediction/external_benchmarks/heuristic_transfer/results/replay/manybugs_catalogue_balanced.csv: masked 3 email addresses

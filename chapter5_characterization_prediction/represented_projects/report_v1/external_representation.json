@@ -1,0 +1,197 @@
+{
+  "cpp": {
+    "rows": 92,
+    "positives": 92,
+    "benchmark_projects": 3,
+    "represented_projects": [],
+    "unrepresented_projects": [
+      "gzip",
+      "libtiff",
+      "php"
+    ],
+    "rows_represented": 0,
+    "policies": {
+      "f1": {
+        "recall_represented": NaN,
+        "recall_unrepresented": 0.532608695652174,
+        "difference": NaN
+      },
+      "transfer": {
+        "recall_represented": NaN,
+        "recall_unrepresented": 0.31521739130434784,
+        "difference": NaN
+      },
+      "reference_RF": {
+        "recall_represented": NaN,
+        "recall_unrepresented": 0.3695652173913043,
+        "difference": NaN
+      },
+      "reference_XGB": {
+        "recall_represented": NaN,
+        "recall_unrepresented": 0.5652173913043478,
+        "difference": NaN
+      },
+      "reference_CatBoost": {
+        "recall_represented": NaN,
+        "recall_unrepresented": 0.5760869565217391,
+        "difference": NaN
+      }
+    }
+  },
+  "java": {
+    "rows": 532,
+    "positives": 532,
+    "benchmark_projects": 16,
+    "represented_projects": [
+      "gson",
+      "jackson-databind",
+      "joda-time",
+      "mockito"
+    ],
+    "unrepresented_projects": [
+      "closure-compiler",
+      "commons-cli",
+      "commons-codec",
+      "commons-collections",
+      "commons-compress",
+      "commons-csv",
+      "commons-jxpath",
+      "commons-lang",
+      "commons-math",
+      "jackson-core",
+      "jackson-dataformat-xml",
+      "jsoup"
+    ],
+    "rows_represented": 107,
+    "policies": {
+      "f1": {
+        "recall_represented": 0.4392523364485981,
+        "recall_unrepresented": 0.17411764705882352,
+        "difference": 0.2651346893897746,
+        "replicates_valid": 7930,
+        "interval": [
+          -0.1486728442412527,
+          0.433176353042507
+        ]
+      },
+      "transfer": {
+        "recall_represented": 0.32710280373831774,
+        "recall_unrepresented": 0.1411764705882353,
+        "difference": 0.18592633315008245,
+        "replicates_valid": 7930,
+        "interval": [
+          -0.16560106699181207,
+          0.3358178921568627
+        ]
+      },
+      "reference_RF": {
+        "recall_represented": 0.2803738317757009,
+        "recall_unrepresented": 0.17882352941176471,
+        "difference": 0.1015503023639362,
+        "replicates_valid": 7930,
+        "interval": [
+          -0.1746194908183681,
+          0.22437672245002158
+        ]
+      },
+      "reference_XGB": {
+        "recall_represented": 0.35514018691588783,
+        "recall_unrepresented": 0.17647058823529413,
+        "difference": 0.1786695986805937,
+        "replicates_valid": 7930,
+        "interval": [
+          -0.17477969916769018,
+          0.33741935814456836
+        ]
+      },
+      "reference_CatBoost": {
+        "recall_represented": 0.3177570093457944,
+        "recall_unrepresented": 0.1388235294117647,
+        "difference": 0.17893347993402967,
+        "replicates_valid": 7930,
+        "interval": [
+          -0.15944040375472016,
+          0.3169624835352816
+        ]
+      }
+    }
+  },
+  "python": {
+    "rows": 505,
+    "positives": 284,
+    "benchmark_projects": 16,
+    "represented_projects": [
+      "ansible",
+      "black",
+      "cookiecutter",
+      "fastapi",
+      "keras",
+      "luigi",
+      "matplotlib",
+      "pandas",
+      "pysnooper",
+      "sanic",
+      "scrapy",
+      "spacy",
+      "tornado",
+      "tqdm",
+      "youtube-dl"
+    ],
+    "unrepresented_projects": [
+      "httpie"
+    ],
+    "rows_represented": 503,
+    "policies": {
+      "f1": {
+        "recall_represented": 0.46808510638297873,
+        "recall_unrepresented": 0.5,
+        "difference": -0.03191489361702127,
+        "replicates_valid": 5151,
+        "interval": [
+          -0.08620689655172414,
+          0.04120345385860763
+        ]
+      },
+      "transfer": {
+        "recall_represented": 0.36879432624113473,
+        "recall_unrepresented": 1.0,
+        "difference": -0.6312056737588653,
+        "replicates_valid": 5151,
+        "interval": [
+          -0.6949959644874899,
+          -0.584833091436865
+        ]
+      },
+      "reference_RF": {
+        "recall_represented": 0.36524822695035464,
+        "recall_unrepresented": 0.5,
+        "difference": -0.13475177304964536,
+        "replicates_valid": 5151,
+        "interval": [
+          -0.1574774842957693,
+          -0.05555555555555558
+        ]
+      },
+      "reference_XGB": {
+        "recall_represented": 0.3900709219858156,
+        "recall_unrepresented": 0.5,
+        "difference": -0.10992907801418439,
+        "replicates_valid": 5151,
+        "interval": [
+          -0.1440677966101695,
+          -0.023809523809523836
+        ]
+      },
+      "reference_CatBoost": {
+        "recall_represented": 0.40425531914893614,
+        "recall_unrepresented": 0.5,
+        "difference": -0.09574468085106386,
+        "replicates_valid": 5151,
+        "interval": [
+          -0.12962962962962965,
+          0.03731343283582089
+        ]
+      }
+    }
+  }
+}
