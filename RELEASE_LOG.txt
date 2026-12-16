@@ -17,6 +17,8 @@ chapter4_fault_categorization/validation/packet_audit_confirmatory/sample_400.js
 chapter4_fault_categorization/security/subclass_overlay/cve_provenance_overlay.csv: kept 1009, withheld 0
 chapter4_fault_categorization/security/subclass_overlay/nvd_lifecycle_overlay.csv: kept 68, withheld 0
 chapter4_fault_categorization/security/subclass_overlay/nvd_affected_version_evidence.csv: kept 789, withheld 0
+chapter5_characterization_prediction/revision_controls/run_prediction.py: 2 archive path(s) adapted to the release layout
+chapter5_characterization_prediction/imbalance_control/run_ablation.py: 1 archive path(s) adapted to the release layout
 chapter4_fault_categorization/ledger/fault_type_ledger.jsonl: masked 22 email addresses
 chapter4_fault_categorization/validation/packet_audit_confirmatory/sample_400.jsonl: masked 23 email addresses
 chapter4_fault_categorization/validation/classification/validation_sample_400.jsonl: masked 2 email addresses

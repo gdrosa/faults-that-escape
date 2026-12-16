@@ -36,7 +36,11 @@ Material that belongs to papers under revision is not redistributed here: the Bu
 
 Aggregate result files (counts, agreement, effect sizes, model metrics) cover the complete study populations. The withheld rows are available on request, as are the restricted records.
 
-Some scripts and configuration files refer to the author's workspace through absolute paths. Adjust them before rerunning a stage.
+## Running the tests
+
+Run `pytest` from the repository root or from any folder; the tests were run with Python 3.13 and pytest 9, with the packages that each folder's code imports. Tests that read withheld rows, namely the prediction cohorts and the complete Chapter 4 validation sample, are skipped with that reason, as is one Chapter 3 test that hashes the source papers of the analysis protocol; [`conftest.py`](conftest.py) lists them.
+
+Some scripts and configuration files refer to the author's workspace through absolute or workspace-relative paths, and rerunning a complete stage requires its inputs. The archive paths of `chapter5_characterization_prediction/revision_controls/run_prediction.py` and `chapter5_characterization_prediction/imbalance_control/run_ablation.py` are adapted to this layout so that their tests run.
 
 ## Licenses
 

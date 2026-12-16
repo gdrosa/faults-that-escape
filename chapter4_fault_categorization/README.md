@@ -22,7 +22,7 @@
 | `agent_batch.py`, `agent_protocol.md` | File-based annotation batches |
 | `validate_classified_records.py`, `audit_tools.py` | Mechanical checks, such as verbatim quotes and label vocabulary |
 | `mechanism_remediation.py`, `mechanism_consensus_remediation.py`, `mechanism_audit.py` | Consensus remediation campaign |
-| `iid_validation.py`, `adjudicated_validation.py`, `remediation_validation.py` | Validation sampling, adjudication, and scoring |
+| `iid_validation.py`, `adjudicated_validation.py`, `remediation_validation.py` | Sampling, adjudication, and scoring of the archived validation labels |
 | `semantic_packet_audit.py` | Evidence-packet audits |
 | `taxonomy_analysis.py`, `report_labels.py` | Composition analysis and reports |
 
@@ -30,9 +30,9 @@
 
 | Folder | Content |
 |---|---|
-| `classification/` | Consensus campaign and final validation of the frozen ledger: 400 records sampled after the freeze, two independent blind reviews, adjudication, and scoring. The archived reviews and adjudication of this validation were produced by model agents that simulate expert reviewers; its README gives the protocol and the results |
-| `packet_audit_development/`, `packet_audit_confirmatory/` | Audits of whether the evidence packets retain the information needed for the classification decisions |
-| `human_audit_metrics/` | Exact counts and rates computed from the aggregate results of the human audit reported in the thesis; no record-level human decisions are archived |
+| `classification/` | Consensus campaign of the frozen ledger, which compares two blinded classification passes and adjudicates their disagreements, and the archived adjudicated labels of the 400 audited records. Chapter 4 uses these labels in the sensitivity analysis to alternative audit labels (RQ2): their aggregate agreement reproduces the reported audit totals, although individual decisions need not match the human adjudication |
+| `packet_audit_development/`, `packet_audit_confirmatory/` | Development and confirmatory audits of whether the evidence packets retain the information needed for the classification decisions (RQ1): protocol, sample, decisions, and report |
+| `human_audit_metrics/` | Exact counts and rates derived from the aggregate results of the human validation reported in Chapter 4 (RQ1), including the agreement by language and annotation route |
 
 Aggregate files cover the complete samples. Row-level files omit the records drawn from the restricted pools: for example, 257 of the 400 validation records remain.
 

@@ -546,7 +546,7 @@ def test_exact_cutoff_prime_never_derives_older_raw_history_from_later_cutoff(
     )
     assert history_repo["future"] not in {item.info.sha for item in older}
     assert history_repo["future"] in {item.info.sha for item in newer}
-    assert (tmp_path / "raw-cache" / "raw-v7").is_dir()
+    assert (tmp_path / "raw-cache" / "raw-v9").is_dir()
 
     fresh = pm.GitRepository(
         Path(history_repo["bare"]), tmp_path / "raw-cache", "synthetic/repo"
@@ -566,7 +566,7 @@ def test_exact_cutoff_prime_never_derives_older_raw_history_from_later_cutoff(
     # A syntactically valid cache edit is not authoritative without the signed
     # canonical payload hash.
     future_cache = next(
-        path for path in (tmp_path / "raw-cache" / "raw-v7").rglob("*.json")
+        path for path in (tmp_path / "raw-cache" / "raw-v9").rglob("*.json")
         if json.loads(path.read_text(encoding="utf-8"))["revision"]
         == str(history_repo["future"])
     )

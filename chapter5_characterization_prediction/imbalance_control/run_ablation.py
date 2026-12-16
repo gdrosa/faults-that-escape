@@ -23,7 +23,7 @@ from threadpoolctl import threadpool_limits
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PRIOR = ROOT / "material/experiments/thesis_revision_experiments_20261002"
-ARCHIVE = PRIOR / "archive/rq4_project_represented"
+ARCHIVE = HERE.parent / "represented_projects"  # release layout
 sys.path.insert(0, str(ARCHIVE / "code"))
 from model import numeric_frame, PRODUCT, PROCESS, AGE
 from prepare import components

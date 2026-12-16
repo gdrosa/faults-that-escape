@@ -21,13 +21,13 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-ARCHIVE = HERE / "archive/rq4_project_represented"
+ARCHIVE = HERE.parent / "represented_projects"  # release layout
 sys.path.insert(0, str(ARCHIVE / "code"))
 import refine
 from model import numeric_frame
 import final as historical
 
-ENTROPY_SCRIPT = ROOT / "material/experiments/full_population_metrics/scripts/entropy_metrics.py"
+ENTROPY_SCRIPT = HERE.parents[1] / "chapter3_dataset/builder/scripts/entropy_metrics.py"  # release layout
 spec = importlib.util.spec_from_file_location("archived_entropy", ENTROPY_SCRIPT)
 entropy = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = entropy
